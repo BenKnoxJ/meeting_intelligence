@@ -2,11 +2,13 @@ CREATE EXTENSION IF NOT EXISTS vector;
 
 -- One row per uploaded transcript. held_at, participants and duration come
 -- from the transcript itself at ingest; created_at is when it was uploaded.
+-- participants is a jsonb array of {name, email} so meetings can be looked
+-- up by attendee email as well as name.
 CREATE TABLE IF NOT EXISTS meetings (
   id serial PRIMARY KEY,
   title text NOT NULL,
   held_at timestamptz,
-  participants text[] NOT NULL DEFAULT '{}',
+  participants jsonb NOT NULL DEFAULT '[]',
   duration_seconds integer,
   source_filename text,
   created_at timestamptz NOT NULL DEFAULT now()
