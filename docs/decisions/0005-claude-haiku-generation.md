@@ -1,0 +1,5 @@
+# ADR 005 - Claude Haiku 4.5 for answer generation
+
+Decision: Chosen Claude Haiku 4.5 for the model that analyses and generates the answers. We set the model name in the config so we can change it in the future if needed. Also considered Claude Sonnet, Claude Haiku 3, Amazon Nova Pro and the lower end Nova models.
+
+Reason: Because we are setting up RAG, we need to ensure the AI is accurate and doesn't hallucinate. With a small subset of calls and data, if a question is asked where the retrieval context is weak, we don't want it to hallucinate and make things up, so the model has to be cheap enough to be cost effective at scale, but good enough that it doesn't give inaccurate answers. I ran a similar eval against candidate models in a real scenario for a similar application, and Haiku 4.5 refused to make up answers in place of blank returns, while Nova tried to fabricate data in order to fill the blanks. Haiku 3 is ruled out as it is deprecated and now past its retirement date. That is also the reason we keep the model name in config so we can change it quickly, in case Haiku 4.5 gets deprecated and we need to swap it out fast (a lesson learned in production).
