@@ -46,10 +46,12 @@ const documentSchema = z.object({
     title: z.string().trim().min(1),
     held_at: z
       .string()
-      .refine((s) => !Number.isNaN(Date.parse(s)), "must be an ISO 8601 date-time")
+      .refine((s) => !Number.isNaN(Date.parse(s)), "must be a valid date time")
       .optional(),
     participants: z
-      .array(z.object({ name: z.string().trim().min(1), email: z.email().optional() }))
+      .array(
+        z.object({ name: z.string().trim().min(1), email: z.email().nullable().optional() }),
+      )
       .optional(),
     duration_seconds: z.number().int().positive().optional(),
   }),
@@ -86,9 +88,12 @@ export function parseTranscript(raw: string): ParsedTranscript {
     }))
     .sort((a, b) => a.startTime - b.startTime);
 
-  const participants: Participant[] =
-    doc.meeting.participants?.map((p) => ({ name: p.name, email: p.email ?? null })) ??
-    [...new Set(utterances.map((u) => u.speaker))].map((name) => ({ name, email: null }));
+  // An absent OR empty participants list falls back to deriving attendees
+  // from who actually spoke.
+  const listed = doc.meeting.participants ?? [];
+  const participants: Participant[] = listed.length
+    ? listed.map((p) => ({ name: p.name, email: p.email ?? null }))
+    : [...new Set(utterances.map((u) => u.speaker))].map((name) => ({ name, email: null }));
 
   return {
     title: doc.meeting.title,
@@ -96,7 +101,7 @@ export function parseTranscript(raw: string): ParsedTranscript {
     participants,
     durationSeconds:
       doc.meeting.duration_seconds ??
-      Math.ceil(Math.max(...utterances.map((u) => u.endTime))),
+      Math.ceil(utterances.reduce((max, u) => (u.endTime > max ? u.endTime : max), 0)),
     utterances,
   };
 }

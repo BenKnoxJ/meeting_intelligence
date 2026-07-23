@@ -56,6 +56,27 @@ describe("parseTranscript", () => {
     ]);
   });
 
+  it("accepts an explicit null email and treats an empty participants list as absent", () => {
+    const parsed = parseTranscript(
+      validDoc({
+        meeting: {
+          title: "Standup",
+          participants: [{ name: "Sarah Chen", email: null }],
+        },
+      }),
+    );
+    expect(parsed.participants).toEqual([{ name: "Sarah Chen", email: null }]);
+
+    const derived = parseTranscript(validDoc({ meeting: { title: "Standup", participants: [] } }));
+    expect(derived.participants.map((p) => p.name)).toEqual(["Sarah Chen", "James Okafor"]);
+  });
+
+  it("rejects an unreadable held_at date", () => {
+    expect(() =>
+      parseTranscript(validDoc({ meeting: { title: "Standup", held_at: "next tuesday" } })),
+    ).toThrow(/held_at/);
+  });
+
   it("derives duration from the last utterance when metadata omits it", () => {
     const parsed = parseTranscript(validDoc({ meeting: { title: "Standup" } }));
     expect(parsed.durationSeconds).toBe(25);
