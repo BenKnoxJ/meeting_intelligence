@@ -1,0 +1,19 @@
+{
+  "meeting": {
+    "title": "Postmortem — API Outage 12 July"
+  },
+  "transcript": [
+    { "speaker": "Tom Whitfield", "start_time": 3.1, "end_time": 19.6, "text": "Thanks for making time everyone. This is the postmortem for Saturday's API outage, forty-seven minutes of downtime from 14:03 to 14:50. Blameless as always, we're here for the timeline and the fixes." },
+    { "speaker": "Ana Petrova", "start_time": 20.2, "end_time": 48.7, "text": "I'll walk through the timeline. At 14:03 the payment provider's webhook started retrying with a malformed payload. Our handler threw on every retry, and because the errors weren't rate limited they filled the worker pool. By 14:07 the API was returning five hundreds across the board." },
+    { "speaker": "Dev Kapoor", "start_time": 49.3, "end_time": 71.5, "text": "The alert fired at 14:06 but it went to the old on-call channel that nobody watches since the Slack migration. I only saw it at 14:24 when a customer tweeted at us. That's seventeen minutes of detection time we should have had for free." },
+    { "speaker": "Tom Whitfield", "start_time": 72.1, "end_time": 84.9, "text": "So two separate failures. The handler crash on bad input, and the alerting pointing at a dead channel. Let's take them one at a time." },
+    { "speaker": "Ana Petrova", "start_time": 85.6, "end_time": 112.3, "text": "For the handler, the root cause is that we trusted the webhook schema completely. The fix is validation at the boundary, reject bad payloads with a four hundred instead of throwing, and rate limit retries per source. I can have that done by Wednesday." },
+    { "speaker": "Tom Whitfield", "start_time": 112.9, "end_time": 121.4, "text": "Good. Ana owns the handler fix, due Wednesday the sixteenth. What about the alerting?" },
+    { "speaker": "Dev Kapoor", "start_time": 122.0, "end_time": 146.8, "text": "I'll migrate all alert routes to the new channel and add a weekly synthetic test alert so a dead route can never go unnoticed again. That's half a day of work, I'll have it finished tomorrow. Longer term we should look at proper paging software instead of Slack alerts." },
+    { "speaker": "Tom Whitfield", "start_time": 147.4, "end_time": 166.2, "text": "Agreed, Dev owns the alert migration, done by tomorrow, and the synthetic test with it. On paging software, decision is to trial one next month rather than debate it now. I'll set up two vendor demos." },
+    { "speaker": "Ana Petrova", "start_time": 166.9, "end_time": 189.5, "text": "One more thing for the report. The status page was never updated during the incident, customers found out from Twitter. We should make updating it part of the incident checklist, first five minutes, whoever is on call." },
+    { "speaker": "Tom Whitfield", "start_time": 190.1, "end_time": 212.7, "text": "Added. So actions are, Ana fixes the webhook handler with validation and rate limiting by Wednesday. Dev migrates alerting and adds the synthetic alert by tomorrow. I arrange the paging vendor demos and update the incident checklist with the status page step by Friday." },
+    { "speaker": "Dev Kapoor", "start_time": 213.3, "end_time": 218.0, "text": "Sounds right. I'll post the full timeline in the incident doc after this." },
+    { "speaker": "Ana Petrova", "start_time": 218.6, "end_time": 224.1, "text": "And I'll link the handler fix pull request there once it's up." }
+  ]
+}

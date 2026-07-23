@@ -1,0 +1,34 @@
+{
+  "meeting": {
+    "title": "Product Sync — Q3 Roadmap",
+    "held_at": "2026-07-14T09:30:00Z",
+    "participants": [
+      { "name": "Sarah Chen", "email": "sarah.chen@meridianapps.io" },
+      { "name": "James Okafor", "email": "james.okafor@meridianapps.io" },
+      { "name": "Priya Nair", "email": "priya.nair@meridianapps.io" }
+    ],
+    "duration_seconds": 1840
+  },
+  "speakers": {
+    "speaker_1": "Sarah Chen",
+    "speaker_2": "James Okafor",
+    "speaker_3": "Priya Nair"
+  },
+  "transcript": [
+    { "speaker": "speaker_1", "start_time": 4.2, "end_time": 16.8, "text": "Right, let's get started. Main goal today is to lock the Q3 roadmap, and the big open question is still the reporting dashboard versus the mobile app. We can't do both this quarter." },
+    { "speaker": "speaker_2", "start_time": 17.5, "end_time": 41.3, "text": "From the engineering side the dashboard is the safer bet. The data layer for it is mostly built from the analytics work last quarter. The mobile app means hiring or contracting, we don't have React Native experience in the team right now." },
+    { "speaker": "speaker_3", "start_time": 42.0, "end_time": 63.9, "text": "Design-wise I'd agree. We already have dashboard wireframes from the discovery sprint. Mobile would mean starting research from scratch, and honestly the customer interviews didn't show strong demand for mobile yet." },
+    { "speaker": "speaker_1", "start_time": 64.4, "end_time": 78.1, "text": "Okay, that settles it then. Decision: the reporting dashboard is the Q3 priority, and mobile moves to Q4 at the earliest. I'll take that to the leadership review on Thursday." },
+    { "speaker": "speaker_2", "start_time": 78.9, "end_time": 102.6, "text": "One caveat on timing. The dashboard depends on the data warehouse migration finishing first. That's about three weeks of work, and I'd rather not run them in parallel after what happened with the billing release." },
+    { "speaker": "speaker_1", "start_time": 103.2, "end_time": 118.0, "text": "Fair. So the migration is the first milestone. James, can you own that and have it done by the eighth of August?" },
+    { "speaker": "speaker_2", "start_time": 118.6, "end_time": 131.4, "text": "Yes, August the eighth works. I'll put the plan together this week and flag any risk by Friday." },
+    { "speaker": "speaker_3", "start_time": 132.1, "end_time": 155.7, "text": "While that's running I can finalise the dashboard designs. The one thing I need is a decision on whether we're including the export to PDF feature in version one, because it changes the layout quite a lot." },
+    { "speaker": "speaker_1", "start_time": 156.3, "end_time": 174.9, "text": "Let's keep PDF export out of version one. Customers asked for scheduled email reports far more often. Priya, note that as a version two candidate." },
+    { "speaker": "speaker_3", "start_time": 175.5, "end_time": 183.2, "text": "Noted. Designs without PDF export, final versions to you both by the twenty-fifth of July." },
+    { "speaker": "speaker_2", "start_time": 183.8, "end_time": 207.4, "text": "On budget, the migration needs about two thousand a month extra on the warehouse while we run both systems side by side. Roughly two months, so four thousand total. I need sign-off before I can kick it off." },
+    { "speaker": "speaker_1", "start_time": 208.0, "end_time": 224.6, "text": "That's within my approval limit, so consider it signed off. I'll confirm it in writing after this call so finance has the paper trail." },
+    { "speaker": "speaker_1", "start_time": 225.3, "end_time": 246.8, "text": "Let's recap the actions. James owns the warehouse migration, done by August the eighth, risk flagged by this Friday. Priya delivers final dashboard designs by July the twenty-fifth. I take the roadmap decision to leadership Thursday and confirm the budget sign-off today." },
+    { "speaker": "speaker_3", "start_time": 247.4, "end_time": 252.1, "text": "All clear on my side." },
+    { "speaker": "speaker_2", "start_time": 252.7, "end_time": 258.9, "text": "Same here. I'll get the migration plan started this afternoon." }
+  ]
+}
