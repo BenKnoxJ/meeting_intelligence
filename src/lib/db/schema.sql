@@ -1,0 +1,34 @@
+CREATE EXTENSION IF NOT EXISTS vector;
+
+-- One row per uploaded transcript. held_at, participants and duration come
+-- from the transcript itself at ingest; created_at is when it was uploaded.
+CREATE TABLE IF NOT EXISTS meetings (
+  id serial PRIMARY KEY,
+  title text NOT NULL,
+  held_at timestamptz,
+  participants text[] NOT NULL DEFAULT '{}',
+  duration_seconds integer,
+  source_filename text,
+  created_at timestamptz NOT NULL DEFAULT now()
+);
+
+-- One row per chunk of transcript. Speakers and timestamps live on the chunk
+-- so an answer can cite them without extra lookups. The embedding dimension
+-- (1024) matches voyage-4-lite's default output.
+CREATE TABLE IF NOT EXISTS chunks (
+  id serial PRIMARY KEY,
+  meeting_id integer NOT NULL REFERENCES meetings(id) ON DELETE CASCADE,
+  chunk_index integer NOT NULL,
+  speakers text[] NOT NULL,
+  start_seconds integer NOT NULL,
+  end_seconds integer NOT NULL,
+  content text NOT NULL,
+  content_tsv tsvector GENERATED ALWAYS AS (to_tsvector('english', content)) STORED,
+  embedding vector(1024),
+  UNIQUE (meeting_id, chunk_index),
+  CHECK (end_seconds >= start_seconds)
+);
+
+-- Keyword search index and vector similarity index for hybrid retrieval.
+CREATE INDEX IF NOT EXISTS chunks_tsv_idx ON chunks USING gin (content_tsv);
+CREATE INDEX IF NOT EXISTS chunks_embedding_idx ON chunks USING hnsw (embedding vector_cosine_ops);
