@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { BRAND } from "../lib/brand";
 import { ChatPanel, type Exchange } from "./ui/ChatPanel";
 import { MeetingsPanel, type MeetingRow } from "./ui/MeetingsPanel";
@@ -8,23 +8,47 @@ import { MeetingsPanel, type MeetingRow } from "./ui/MeetingsPanel";
 export default function Home() {
   const [meetings, setMeetings] = useState<MeetingRow[]>([]);
   const [scope, setScope] = useState<number | null>(null);
-  const [exchanges, setExchanges] = useState<Exchange[]>(() => {
-    // Restored synchronously so the save effect can never race it (React
-    // StrictMode runs effects twice in dev). Only finished exchanges count.
-    if (typeof window === "undefined") return [];
+  const [exchanges, setExchanges] = useState<Exchange[]>([]);
+  // Restore happens in an effect so server and first client render agree
+  // (no hydration mismatch); the ref stops the save effect wiping the
+  // saved chat before the restore has run (StrictMode-safe).
+  const restored = useRef(false);
+  const skipSave = useRef(false);
+  const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    // The save effect runs in this same commit with the stale initial state;
+    // the skip flag stops it writing [] over the saved chat (StrictMode runs
+    // this pair twice, so the flag is set on every restore run).
+    skipSave.current = true;
     try {
       const saved = JSON.parse(localStorage.getItem("meeting-intelligence-chat") ?? "[]");
-      return Array.isArray(saved)
-        ? saved.filter((x) => x && typeof x.question === "string" && (x.answer !== undefined || x.error))
-        : [];
+      if (Array.isArray(saved)) {
+        // eslint-disable-next-line react-hooks/set-state-in-effect -- restoring persisted state on mount; runs once, after paint
+        setExchanges(
+          saved.filter(
+            (x) =>
+              x &&
+              typeof x.question === "string" &&
+              (x.answer !== undefined || x.error) &&
+              (x.citations === undefined || Array.isArray(x.citations)) &&
+              (x.retrieved === undefined || Array.isArray(x.retrieved)),
+          ),
+        );
+      }
     } catch {
-      return [];
+      // an unreadable saved chat starts fresh
     }
-  });
-  const [busy, setBusy] = useState(false);
+    restored.current = true;
+  }, []);
 
   // The conversation lives in this browser only. Nothing on the server.
   useEffect(() => {
+    if (!restored.current) return;
+    if (skipSave.current) {
+      skipSave.current = false;
+      return;
+    }
     try {
       localStorage.setItem(
         "meeting-intelligence-chat",
@@ -105,6 +129,13 @@ export default function Home() {
         {scopedMeeting && (
           <p className="ml-auto font-mono text-xs text-accent">asking: {scopedMeeting.title}</p>
         )}
+        <button
+          onClick={() => setExchanges([])}
+          disabled={busy}
+          className={`${scopedMeeting ? "" : "ml-auto "}rounded-lg border bg-surface px-3 py-1.5 text-xs font-medium text-foreground-muted shadow-sm transition-colors hover:border-accent hover:text-accent disabled:opacity-50`}
+        >
+          New chat
+        </button>
       </header>
       <main className="flex min-h-0 flex-1 flex-col md:flex-row">
         <MeetingsPanel
@@ -120,7 +151,6 @@ export default function Home() {
           hasMeetings={meetings.length > 0}
           scoped={scopedMeeting ?? null}
           onAsk={ask}
-          onNewChat={() => setExchanges([])}
         />
       </main>
     </div>

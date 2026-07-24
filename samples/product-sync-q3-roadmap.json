@@ -3,9 +3,9 @@
     "title": "Product Sync — Q3 Roadmap",
     "held_at": "2026-07-14T09:30:00Z",
     "participants": [
-      { "name": "Sarah Chen", "email": "sarah.chen@meridianapps.io" },
-      { "name": "James Okafor", "email": "james.okafor@meridianapps.io" },
-      { "name": "Priya Nair", "email": "priya.nair@meridianapps.io" }
+      { "name": "Sarah Chen", "email": "sarah.chen@meridianapps.example" },
+      { "name": "James Okafor", "email": "james.okafor@meridianapps.example" },
+      { "name": "Priya Nair", "email": "priya.nair@meridianapps.example" }
     ],
     "duration_seconds": 1840
   },

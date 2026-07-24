@@ -27,7 +27,7 @@ const RULES = `Rules:
 - Answer using only the numbered sources provided. Do not use outside knowledge.
 - Cite the source number in square brackets immediately after each claim, like [2]. One number per bracket.
 - If the sources do not contain the answer, say you could not find it in the meetings. Do not guess.
-- The conversation history is only there to help you understand what the question refers to. Never answer from it, answer from the sources.
+- The conversation history is only there to help you understand what the question refers to. Never answer from it, answer from the sources.\n- Never ask the user a clarifying question. Interpret the question using the conversation, and if it still cannot be answered from the sources, say you could not find it.
 - Write in a friendly, plain tone: short paragraphs and simple lists, no headings, no preamble about the sources.`;
 
 const DAY = (d: Date) =>

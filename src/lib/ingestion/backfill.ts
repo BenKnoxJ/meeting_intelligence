@@ -17,11 +17,12 @@ export async function backfillRecords(files: string[]): Promise<boolean> {
       const updated = await sql`
         update meetings
         set summary = ${record.summary},
-            decisions = ${JSON.stringify(record.decisions)}::jsonb,
-            action_items = ${JSON.stringify(record.actionItems)}::jsonb
+            decisions = ${JSON.stringify(record.decisions)}::text::jsonb,
+            action_items = ${JSON.stringify(record.actionItems)}::text::jsonb
         where title = ${parsed.title}`;
+      if (updated.count === 0) allOk = false;
       console.log(
-        `${parsed.title}: ${record.decisions.length} decisions, ${record.actionItems.length} action items (${updated.count} row)`,
+        `${parsed.title}: ${record.decisions.length} decisions, ${record.actionItems.length} action items (${updated.count} row${updated.count === 0 ? " — no matching meeting" : ""})`,
       );
     } catch (err) {
       allOk = false;

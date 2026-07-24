@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { GET, POST, MAX_UPLOAD_BYTES, declaredOversized } from "./route";
+import { GET, POST } from "./route";
+import { declaredOversized, MAX_UPLOAD_BYTES } from "../../../lib/limits";
 import { TranscriptParseError } from "../../../lib/transcript/parse";
 
 // Holder pattern: hooks never touch a mock object directly (doing so in

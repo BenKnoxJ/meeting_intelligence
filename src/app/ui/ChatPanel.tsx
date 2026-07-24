@@ -229,14 +229,12 @@ export function ChatPanel({
   hasMeetings,
   scoped,
   onAsk,
-  onNewChat,
 }: {
   exchanges: Exchange[];
   busy: boolean;
   hasMeetings: boolean;
   scoped: MeetingRow | null;
   onAsk: (question: string) => void;
-  onNewChat: () => void;
 }) {
   const [draft, setDraft] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -256,17 +254,6 @@ export function ChatPanel({
   return (
     <section className="flex min-h-0 flex-1 flex-col">
       <div ref={scrollRef} className="flex-1 space-y-6 overflow-y-auto p-5 md:p-8">
-        {exchanges.length > 0 && (
-          <div className="mx-auto flex max-w-2xl justify-end">
-            <button
-              onClick={onNewChat}
-              disabled={busy}
-              className="rounded-lg border bg-surface px-3 py-1.5 text-xs font-medium text-foreground-muted shadow-sm transition-colors hover:border-accent hover:text-accent disabled:opacity-50"
-            >
-              New chat
-            </button>
-          </div>
-        )}
         {scoped && <MeetingBrief key={scoped.id} meeting={scoped} />}
         {exchanges.length === 0 && (
           <div className="mx-auto max-w-md pt-12 text-center">

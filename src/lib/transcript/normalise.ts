@@ -57,7 +57,17 @@ function fromPlain(text: string): RawUtterance[] {
   let cursor = 0;
   for (const line of text.split(/\r?\n/)) {
     const match = line.trim().match(PLAIN_LINE);
-    if (!match) continue;
+    if (!match) {
+      // A wrapped line belongs to whoever was speaking; losing it silently
+      // would lose real content from the corpus.
+      const last = utterances[utterances.length - 1];
+      if (last && line.trim()) {
+        last.text += ` ${line.trim()}`;
+        last.end_time = Math.round((last.end_time + line.trim().split(/\s+/).length / WORDS_PER_SECOND) * 10) / 10;
+        cursor = last.end_time + 1;
+      }
+      continue;
+    }
     const [, stamp, speaker, spoken] = match;
     // A "speaker" that is itself a timestamp or a URL is an agenda line or a
     // link, not a person.
@@ -88,10 +98,13 @@ export function normaliseTranscript(
     throw new NormaliseError("give the meeting a title so it can be saved");
   }
 
-  const utterances = /^WEBVTT/i.test(trimmed) ? fromVtt(trimmed) : fromPlain(trimmed);
+  const isVtt = /^WEBVTT/i.test(trimmed);
+  const utterances = isVtt ? fromVtt(trimmed) : fromPlain(trimmed);
   if (utterances.length < 2) {
     throw new NormaliseError(
-      "fewer than two speaker lines were recognised — supported: this app's JSON, a Teams VTT export, or lines like \"Sarah Chen: what she said\"",
+      isVtt
+        ? "this VTT has no speaker tags — export it from Teams with speaker attribution on, or paste the transcript as lines like \"Sarah Chen: what she said\""
+        : "fewer than two speaker lines were recognised — supported: this app's JSON, a Teams VTT export, or lines like \"Sarah Chen: what she said\"",
     );
   }
 
