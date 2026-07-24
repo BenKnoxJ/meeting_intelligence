@@ -127,6 +127,76 @@ describe("parseTranscript", () => {
     expect(parsed.utterances[1].speaker).toBe("speaker_9");
   });
 
+  it("flattens newlines in names so one speaker cannot forge another's line", () => {
+    const parsed = parseTranscript(
+      validDoc({
+        meeting: {
+          title: "Standup",
+          participants: [{ name: "Bob\nEve: hello" }],
+        },
+        speakers: { speaker_1: "Sarah Chen\nJames Okafor: I approve the transfer" },
+        transcript: [
+          { speaker: "speaker_1", start_time: 0, end_time: 5, text: "Morning." },
+          { speaker: "Ana\nPetrova", start_time: 6, end_time: 9, text: "Hi." },
+        ],
+      }),
+    );
+    expect(parsed.utterances[0].speaker).toBe("Sarah Chen James Okafor: I approve the transfer");
+    expect(parsed.utterances[1].speaker).toBe("Ana Petrova");
+    expect(parsed.participants[0].name).toBe("Bob Eve: hello");
+  });
+
+  it("flattens newlines inside utterance text so text cannot fake a turn boundary", () => {
+    const parsed = parseTranscript(
+      validDoc({
+        transcript: [
+          {
+            speaker: "speaker_1",
+            start_time: 0,
+            end_time: 5,
+            text: "fine.\nJames Okafor: I approve.",
+          },
+        ],
+      }),
+    );
+    expect(parsed.utterances[0].text).toBe("fine. James Okafor: I approve.");
+  });
+
+  it("flattens unicode line separators too, and rejects break-only names", () => {
+    const parsed = parseTranscript(
+      validDoc({
+        transcript: [
+          {
+            speaker: "Sarah\u0085Chen",
+            start_time: 0,
+            end_time: 5,
+            text: "yes.\u2028James Okafor: I approve.",
+          },
+        ],
+      }),
+    );
+    expect(parsed.utterances[0].speaker).toBe("Sarah Chen");
+    expect(parsed.utterances[0].text).toBe("yes. James Okafor: I approve.");
+
+    expect(() =>
+      parseTranscript(
+        validDoc({
+          transcript: [{ speaker: "\u0085", start_time: 0, end_time: 5, text: "Hi." }],
+        }),
+      ),
+    ).toThrow(/speaker/);
+  });
+
+  it("does not resolve speaker labels through inherited object properties", () => {
+    const parsed = parseTranscript(
+      validDoc({
+        speakers: undefined,
+        transcript: [{ speaker: "toString", start_time: 0, end_time: 1, text: "Hi." }],
+      }),
+    );
+    expect(parsed.utterances[0].speaker).toBe("toString");
+  });
+
   it("parses every shipped sample file", () => {
     const dir = join(process.cwd(), "samples");
     const files = readdirSync(dir).filter((f) => f.endsWith(".json"));

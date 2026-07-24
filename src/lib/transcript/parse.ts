@@ -27,12 +27,27 @@ export class TranscriptParseError extends Error {
   }
 }
 
+// Chunks render one turn per line as "Name: text", so a line break smuggled
+// into a name or text could forge a line that reads as another speaker's
+// turn. Every Unicode line separator (not just \r\n) is flattened here at
+// the boundary, and the non-empty check runs after cleaning so a value made
+// only of breaks is rejected rather than becoming an invisible name.
+const lineBreaks = /\s*[\r\n\u000B\u000C\u0085\u2028\u2029]+\s*/g;
+const nameSchema = z
+  .string()
+  .transform((s) => s.replace(lineBreaks, " ").replace(/\s+/g, " ").trim())
+  .pipe(z.string().min(1));
+const textSchema = z
+  .string()
+  .transform((s) => s.replace(lineBreaks, " ").trim())
+  .pipe(z.string().min(1));
+
 const utteranceSchema = z
   .object({
-    speaker: z.string().trim().min(1),
+    speaker: nameSchema,
     start_time: z.number().finite().nonnegative(),
     end_time: z.number().finite().nonnegative(),
-    text: z.string().trim().min(1),
+    text: textSchema,
   })
   .refine((u) => u.end_time >= u.start_time, {
     message: "end_time must not be before start_time",
@@ -49,13 +64,11 @@ const documentSchema = z.object({
       .refine((s) => !Number.isNaN(Date.parse(s)), "must be a valid date time")
       .optional(),
     participants: z
-      .array(
-        z.object({ name: z.string().trim().min(1), email: z.email().nullable().optional() }),
-      )
+      .array(z.object({ name: nameSchema, email: z.email().nullable().optional() }))
       .optional(),
     duration_seconds: z.number().int().positive().optional(),
   }),
-  speakers: z.record(z.string(), z.string().trim().min(1)).optional(),
+  speakers: z.record(z.string(), nameSchema).optional(),
   transcript: z.array(utteranceSchema).min(1, "must contain at least one utterance"),
 });
 
@@ -81,7 +94,9 @@ export function parseTranscript(raw: string): ParsedTranscript {
   const names = doc.speakers ?? {};
   const utterances: Utterance[] = doc.transcript
     .map((u) => ({
-      speaker: names[u.speaker] ?? u.speaker,
+      // hasOwn, not plain lookup: a speaker literally named "toString" must
+      // not resolve to Object.prototype internals.
+      speaker: Object.hasOwn(names, u.speaker) ? names[u.speaker] : u.speaker,
       startTime: u.start_time,
       endTime: u.end_time,
       text: u.text,
