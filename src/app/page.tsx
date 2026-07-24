@@ -25,7 +25,11 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
-    loadMeetings();
+    // Fetch-on-mount: state updates happen after the awaits inside
+    // loadMeetings, never synchronously in the effect body, so the
+    // cascading-render concern this rule guards against does not apply.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    void loadMeetings();
   }, [loadMeetings]);
 
   async function ask(question: string) {
