@@ -1,0 +1,20 @@
+[
+  { "id": "vendor-price", "type": "fact", "question": "How much does Corvane charge per message?", "expectMeetings": ["SMS Vendor Selection"], "expectFacts": [["0.028"]] },
+  { "id": "vendor-sla", "type": "fact", "question": "What SLA does Corvane offer?", "expectMeetings": ["SMS Vendor Selection"], "expectFacts": [["99.95"]] },
+  { "id": "vendor-rejected", "type": "fact", "question": "Which SMS vendor was rejected and why?", "expectMeetings": ["SMS Vendor Selection"], "expectFacts": [["Bridgebird"], ["residency", "US", "data"]] },
+  { "id": "vendor-hindsight", "type": "cross", "question": "Was choosing Corvane the right call in hindsight?", "expectMeetings": ["Sprint Retro & Roadmap"], "expectFacts": [["latency", "wobble"], ["SLA"]] },
+  { "id": "golive-change", "type": "cross", "question": "How did the go-live date change over time and why?", "expectMeetings": ["Compass Steering Committee — Q3"], "expectFacts": [["22 September", "September 22", "22nd"], ["pen test", "pen-test", "penetration"]] },
+  { "id": "budget", "type": "fact", "question": "What is the revised Compass programme budget?", "expectMeetings": ["Compass Steering Committee — Q3"], "expectFacts": [["518"]] },
+  { "id": "maya-commitments", "type": "cross", "question": "What did Maya commit to across all the meetings?", "expectMeetings": ["Go-live Readiness Review"], "expectFacts": [["risk log"], ["prototype"]] },
+  { "id": "date-steering", "type": "date", "question": "What was decided in the meeting on the 8th of July?", "expectMeetings": ["Compass Steering Committee — Q3"], "expectFacts": [["go-live", "22"]] },
+  { "id": "outage-cause", "type": "fact", "question": "Why was the consent form down on the 2nd of July?", "expectMeetings": ["Consent Form Outage — Triage Call"], "expectFacts": [["migration"], ["consent_events", "audit"]] },
+  { "id": "consent-decisions", "type": "fact", "question": "What did the compliance review decide about consent?", "expectMeetings": ["Compliance Review — Consent & Audit Logging"], "expectFacts": [["re-consent", "reconsent", "re consent"], ["audit"]] },
+  { "id": "pentest-highs", "type": "fact", "question": "What were the two high severity pen test findings?", "expectMeetings": ["Go-live Readiness Review"], "expectFacts": [["session"], ["stack trace", "error page"]] },
+  { "id": "audit-owner", "type": "fact", "question": "Who owns the audit log implementation?", "expectMeetings": ["Compliance Review — Consent & Audit Logging"], "expectFacts": [["Dan"]] },
+  { "id": "discovery-reframe", "type": "fact", "question": "What did the discovery workshop decide about the push notifications idea?", "expectMeetings": ["Discovery Workshop — Adherence Module"], "expectFacts": [["habit"]] },
+  { "id": "sample-roadmap", "type": "fact", "question": "What is the Q3 priority from the product sync?", "expectMeetings": ["Product Sync — Q3 Roadmap"], "expectFacts": [["dashboard"]] },
+  { "id": "followup-owner", "type": "followup", "question": "who owns the alerting one?", "history": [{ "question": "What are the action items from the postmortem?", "answer": "Ana fixes the webhook handler by Wednesday. Dev migrates alerting to the new channel. Tom arranges paging vendor demos." }], "expectMeetings": ["Postmortem — API Outage 12 July"], "expectFacts": [["Dev"]] },
+  { "id": "unanswerable-offices", "type": "unanswerable", "question": "What did we decide about moving offices?", "expectMeetings": [], "expectFacts": [] },
+  { "id": "unanswerable-ceo", "type": "unanswerable", "question": "Who is the CEO of Halewood Digital?", "expectMeetings": [], "expectFacts": [] },
+  { "id": "unanswerable-hiring", "type": "unanswerable", "question": "What did we decide about hiring a designer?", "expectMeetings": [], "expectFacts": [] }
+]

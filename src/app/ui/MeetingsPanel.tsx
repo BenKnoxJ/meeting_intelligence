@@ -60,6 +60,8 @@ export function MeetingsPanel({
     }
   }
 
+  const needsTitle = pasted.trim().length > 0 && !pasted.trim().startsWith("{") && !pasteTitle.trim();
+
   const shown = query.trim()
     ? meetings.filter((m) => {
         const q = query.toLowerCase();
@@ -149,15 +151,24 @@ export function MeetingsPanel({
             e.target.value = "";
           }}
         />
-        {!adding ? (
-          <button
-            onClick={() => setAdding(true)}
-            className="rounded-lg border border-dashed p-4 text-sm text-foreground-muted transition-colors hover:border-accent hover:text-accent"
+        <button
+          onClick={() => setAdding(true)}
+          className="rounded-lg bg-accent p-3 text-sm font-medium text-accent-contrast shadow-sm transition-opacity hover:opacity-90"
+        >
+          Add a meeting
+        </button>
+        {adding && (
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setAdding(false);
+            }}
           >
-            Add a meeting
-          </button>
-        ) : (
-          <div className="flex flex-col gap-3 rounded-lg border bg-surface p-3">
+          <div
+            role="dialog"
+            aria-label="Add a meeting"
+            className="flex w-full max-w-md flex-col gap-3 rounded-xl border bg-surface p-4 shadow-[var(--surface-shadow)]"
+          >
             <div className="flex gap-1 rounded-md bg-background-tint p-1 text-sm">
               {(["upload", "paste"] as const).map((t) => (
                 <button
@@ -190,10 +201,13 @@ export function MeetingsPanel({
                 <input
                   value={pasteTitle}
                   onChange={(e) => setPasteTitle(e.target.value)}
-                  placeholder="Meeting title"
+                  placeholder={pasted.trim().startsWith("{") ? "Meeting title (already in the file)" : "Meeting title (required)"}
                   aria-label="Meeting title"
                   className="rounded-lg border bg-background px-3 py-2 text-sm"
                 />
+                {needsTitle && (
+                  <p className="text-xs text-danger">Give the meeting a title so it can be saved.</p>
+                )}
                 <input
                   type="date"
                   value={pasteDate}
@@ -225,7 +239,7 @@ export function MeetingsPanel({
                       setPasteDate("");
                     }
                   }}
-                  disabled={uploading || !pasted.trim()}
+                  disabled={uploading || !pasted.trim() || needsTitle}
                   className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-contrast disabled:opacity-50"
                 >
                   {uploading ? "Storing transcript…" : "Add meeting"}
@@ -235,6 +249,7 @@ export function MeetingsPanel({
             <button onClick={() => setAdding(false)} className="text-left text-xs text-foreground-muted hover:text-accent">
               Cancel
             </button>
+          </div>
           </div>
         )}
         {error && (

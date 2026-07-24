@@ -9,6 +9,10 @@ What changed and when. The reasoning behind decisions lives in [docs/decisions](
 - Search box over the meetings list, matching titles and people
 - The chat is saved in the browser and survives a refresh, with a New chat button
 - Meeting briefs restructured: dated header, numbered sections with counts, long lists collapsed
+- Eval set: 18 questions with known answers run against the live pipeline with npm run eval, covering facts, cross meeting threads, dates, memory follow ups and refusals; currently 18 of 18 on retrieval and grounding
+- Guardrails written up in docs/guardrails.md, including the deliberate limits
+- One structured log line per ask and per ingest with timing, chunk and token counts
+- Sources under an answer are collapsed behind a small toggle; New chat and Add a meeting are proper buttons; adding a meeting opens as a popup with a required title prompt for pasted plain text
 - Meeting records: summary, decisions and action items extracted at upload, stored with the meeting and shown as a brief when a meeting is selected; a backfill command fills them in for existing meetings
 - Chat memory within a session, so follow up questions like "who owns that?" work
 - Meeting dates on every source and today's date in the prompt, so questions about when things happened work

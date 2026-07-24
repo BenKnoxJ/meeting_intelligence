@@ -60,6 +60,7 @@ function withCiteLinks(answer: string): string {
 
 function AnswerCard({ x }: { x: Exchange }) {
   const [open, setOpen] = useState<number | null>(null);
+  const [showSources, setShowSources] = useState(false);
   const citations = x.citations ?? [];
   const retrieved = x.retrieved ?? [];
   const toggle = (n: number) => setOpen(open === n ? null : n);
@@ -105,6 +106,14 @@ function AnswerCard({ x }: { x: Exchange }) {
       )}
       {citations.length > 0 && (
         <div className="mt-3 flex flex-col gap-2">
+          <button
+            onClick={() => setShowSources(!showSources)}
+            aria-expanded={showSources}
+            className="self-start text-xs text-foreground-muted transition-colors hover:text-accent"
+          >
+            Sources · {citations.length} {showSources ? "▾" : "▸"}
+          </button>
+          {(showSources || open !== null) && (
           <div className="flex flex-wrap gap-1.5">
             {citations.map((c) => (
               <button
@@ -121,6 +130,7 @@ function AnswerCard({ x }: { x: Exchange }) {
               </button>
             ))}
           </div>
+          )}
           {open !== null && retrieved[open - 1] && (
             <blockquote className="flex flex-col gap-2 border-l-2 border-accent bg-background-tint p-3 font-mono text-xs leading-relaxed text-foreground-muted">
               {retrieved[open - 1].content.split("\n").map((line, i) => {
@@ -251,7 +261,7 @@ export function ChatPanel({
             <button
               onClick={onNewChat}
               disabled={busy}
-              className="text-xs text-foreground-muted transition-colors hover:text-accent"
+              className="rounded-lg border bg-surface px-3 py-1.5 text-xs font-medium text-foreground-muted shadow-sm transition-colors hover:border-accent hover:text-accent disabled:opacity-50"
             >
               New chat
             </button>
