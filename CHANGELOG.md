@@ -23,9 +23,11 @@ What changed and when. The reasoning behind decisions lives in [docs/decisions](
 - Hybrid retrieval: vector search and keyword search run together and merge by rank position, top chunks returned with citation metadata (#6)
 - Voyage embeddings client and the ingestion pipeline: batched and paced under the free tier limits, one transaction per meeting, npm run ingest and npm run seed (#5)
 - Turn-based chunking with a 1000 character target and one turn of overlap (#4)
+- Architecture decision records 009 to 015, one per build step (#1, #4 to #8)
 
 ### Fixed
 - Parser rejected null emails and skipped the participants fallback on an empty list; both found in review before merge (#1)
+- Lock file resync so npm ci passes (#3)
 - Wrong-typed meeting filters were silently accepted and an unreadable response could be mislabelled as a connection failure (#8)
 - Rate limit pacing did not carry across calls; embedding responses with the wrong vector count were not rejected (#5)
 - Line breaks smuggled into speaker names or text could forge another speaker's turn; every Unicode line separator is now flattened at the parse boundary (#4)
