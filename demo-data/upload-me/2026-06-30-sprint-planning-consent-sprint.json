@@ -1,0 +1,893 @@
+{
+  "meeting": {
+    "title": "Sprint Planning — Consent Sprint",
+    "held_at": "2026-06-30T10:00:00Z",
+    "participants": [
+      {
+        "name": "Dan Whitmore",
+        "email": "dan.whitmore@halewooddigital.co.uk"
+      },
+      {
+        "name": "Aisha Balogun",
+        "email": "aisha.balogun@halewooddigital.co.uk"
+      },
+      {
+        "name": "Rob Tanaka",
+        "email": "rob.tanaka@halewooddigital.co.uk"
+      },
+      {
+        "name": "Elena Sokolova",
+        "email": "elena.sokolova@halewooddigital.co.uk"
+      },
+      {
+        "name": "Maya Iyer",
+        "email": "maya.iyer@halewooddigital.co.uk"
+      },
+      {
+        "name": "Priya Raman",
+        "email": "priya.raman@halewooddigital.co.uk"
+      }
+    ],
+    "duration_seconds": 2400
+  },
+  "transcript": [
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 5.7,
+      "end_time": 10.9,
+      "text": "Morning all, grab your coffees, we're starting on the hour for once."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 12.6,
+      "end_time": 26.6,
+      "text": "Barely survived the weekend, my flat was like a greenhouse. Whoever books a sprint planning for the hottest Monday of the year so far owes us all ice creams."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 28.5,
+      "end_time": 30.2,
+      "text": "It's Tuesday, Rob."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 31.2,
+      "end_time": 34.7,
+      "text": "Which tells you everything about my weekend."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 37.1,
+      "end_time": 61.2,
+      "text": "Ice creams if we finish early, that's the deal. Right, let's crack on, we've got the full forty minutes booked and I'd like to give ten of them back if we're disciplined. This is planning for sprint nine, running today through Friday the tenth of July, and it has one headline, the consent rework."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 61.8,
+      "end_time": 66.9,
+      "text": "The consent sprint. Very catchy. Did marketing sign that off?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 67.9,
+      "end_time": 78,
+      "text": "Marketing is me, and yes. Maya, do you want to set the scene before we get into the weeds?"
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 79.9,
+      "end_time": 106.2,
+      "text": "Briefly, because you've all heard most of it. The compliance review with Wrenfield on the eighteenth landed two firm decisions, and they are not optional extras, they're conditions of shipping. One, explicit re-consent from every patient whenever the consent text changes version. Two, an immutable audit log of consent events."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 108.6,
+      "end_time": 139.7,
+      "text": "The context that matters for this room is the calendar. Go-live is the first of September, which is nine weeks tomorrow. The external pen test starts next week, and Wrenfield's James will want to see the consent work either done or clearly in flight when he reviews. So this sprint is the one where we take the biggest compliance risk off the table."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 140.6,
+      "end_time": 158.2,
+      "text": "Quick logistics one on the pen test while you're on it, are they hitting staging or a dedicated environment? Because if they're on staging while we're mid consent rework, we'll be chasing ghosts all fortnight."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 158.8,
+      "end_time": 175.1,
+      "text": "Dedicated environment, they get a snapshot cut at the end of this week, so they're testing the world as it stands, not your half built gate. The consent work gets its own security pass once it's landed."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 176,
+      "end_time": 179.1,
+      "text": "Perfect, that's the right answer, carry on."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 180.3,
+      "end_time": 197,
+      "text": "And just to restate the ownership from that review so nobody's confused later, I own the requirements and the test evidence, Dan owns the implementation. If something's ambiguous, the requirement wins and I'm the tiebreaker on what it means."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 199,
+      "end_time": 217.2,
+      "text": "Agreed and welcomed, it's the only sprint I'll ever run where I'm glad to be second in command. Right, capacity first, then Priya walks the requirements, then we story and size. Aisha, where did we land last sprint?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 217.9,
+      "end_time": 228.7,
+      "text": "Sprint eight closed at thirty eight points. The three before that were thirty six, forty one, thirty eight. So call our steady state high thirties."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 229.7,
+      "end_time": 250.6,
+      "text": "And this sprint we're not at full strength. Rob's off Friday the third and Monday the sixth, I'm out Wednesday afternoon for the Wrenfield architecture call, and Elena is roughly half allocated because the onboarding screens for the July check-in with Sofia are also on her plate."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 253,
+      "end_time": 270.2,
+      "text": "Half is about right. Sofia and Maya are showing onboarding to Wrenfield on the fifteenth, so that work can't slip either. I can give the consent sprint solid mornings and I'll flex if the interstitial gets hairy."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 271,
+      "end_time": 279.6,
+      "text": "With that lot, I want to plan to thirty four points, not thirty eight. Anyone want to argue?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 280.7,
+      "end_time": 290.4,
+      "text": "Thirty four is honest. Planning to thirty eight and carrying six points over is just lying to ourselves with extra steps."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 292.2,
+      "end_time": 299.4,
+      "text": "No argument. Though I reserve the right to be smug if we finish early."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 300.5,
+      "end_time": 309.1,
+      "text": "You'd be smug regardless. Before we plan forward, thirty seconds looking backward. Anything carrying over from sprint eight?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 310.7,
+      "end_time": 324.8,
+      "text": "One thing, the diary sync retry fix. Code's merged, but it hasn't had a proper soak on staging yet. I want two more days of the scheduled job running clean before I call it done."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 326.4,
+      "end_time": 332.6,
+      "text": "Fine, that carries as a done pending soak, no points. Anything else lurking?"
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 333.6,
+      "end_time": 340.8,
+      "text": "The onboarding progress bar glitch Sofia spotted. Fixed Friday, verified on both platforms, genuinely done."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 341.5,
+      "end_time": 350.9,
+      "text": "Confirmed, I checked it against the design spec yesterday. It even animates the right way now, which is a bonus."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 352.2,
+      "end_time": 363.7,
+      "text": "Lovely, clean slate more or less. Priya, the floor is yours, requirements walkthrough, and everyone hold questions to the end of each section or we'll never get to sizing."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 365.6,
+      "end_time": 394.3,
+      "text": "Right. Requirement one, explicit re-consent on version change. In plain terms, every consent text we show a patient has a version. The version they accepted is recorded against their record. Whenever Wrenfield publishes a new version of the consent text, every patient whose accepted version is older must be shown the new text and must actively accept it before they carry on using features that process their data."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 396.9,
+      "end_time": 418.3,
+      "text": "Key words there, actively accept. No pre-ticked boxes, no continuing means you agree, no dismissing the screen sideways. James was extremely clear, and honestly the regulation is too. It's a real choice, presented clearly, with declining as a genuine option."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 420.9,
+      "end_time": 430.4,
+      "text": "Question parked for later, but flagging it now, what actually happens when someone declines? Because that's the whole flow really."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 432.4,
+      "end_time": 439.7,
+      "text": "It is the whole flow, you're right, and we'll do it justice at sizing rather than in passing."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 442.1,
+      "end_time": 457.9,
+      "text": "And one more clarifier from me before you move on, what counts as a version change? If legal fixes a typo, do eight hundred patients really get a full screen gate?"
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 458.7,
+      "end_time": 478.4,
+      "text": "The decision from the eighteenth is deliberately blunt, every published version change triggers re-consent, no judgement calls about materiality baked into the system. The discretion lives at publishing time, a typo fix simply shouldn't be published as a new version on its own."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 480.4,
+      "end_time": 497.7,
+      "text": "Which makes publish discipline a process question for Wrenfield, batch your wording tweaks with the next real change. I'll make sure Claire's team understands that publishing is a decision with consequences, not a save button."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 499.7,
+      "end_time": 511.6,
+      "text": "I like that it's blunt, honestly. The moment the system tries to judge which changes matter, we own an argument no engineer should be in."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 512.4,
+      "end_time": 539.1,
+      "text": "Exactly, the machine stays simple, the humans stay accountable. Right, requirement two, the audit log. Every consent event, and I mean every, gets recorded in a log that cannot be edited or deleted through any application path. Granted, declined, withdrawn, and every time a new consent version is presented, whether or not they acted on it."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 541.4,
+      "end_time": 564,
+      "text": "Each entry carries who, when to the second, which consent text version, which action, and the channel it happened through. And the log needs to be something we can put in front of an auditor and say with a straight face, this cannot have been quietly tidied up after the fact."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 566.2,
+      "end_time": 578.1,
+      "text": "Does the review's decision say anything about how immutability is achieved? Because there's a spectrum, from database permissions all the way to cryptographic proofs."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 580,
+      "end_time": 595.3,
+      "text": "The decision says immutable and demonstrable, it doesn't prescribe the mechanism. That's ours to choose and mine to evidence. Good segue though, because I know you and Dan disagree on this one."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 596.1,
+      "end_time": 604.7,
+      "text": "We'll have that fight at the story, it's a good fight. Anything else in the requirements before we break it down?"
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 607.4,
+      "end_time": 633.8,
+      "text": "Two smaller things. Existing patients, the pilot cohort, have consent records in the old shape, so whatever we build has to bring them along, we can't have two regimes running side by side. And I need test evidence as an artefact, not a vibe. A traceability matrix from each requirement line to a passing test, because that pack goes to James and ultimately to Wrenfield's auditors."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 635.8,
+      "end_time": 650.4,
+      "text": "Good. Board's up on the screen, six candidate stories plus whatever we discover as we talk. Story one, consent document versioning. Aisha, you scoped this, talk us through it."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 651.5,
+      "end_time": 685,
+      "text": "So this is the foundation. A consent documents table, each row a version of the consent text with a version number, the full text, effective date, and a published flag. Patient records get a pointer to the version they accepted and when. Plus a small admin path for publishing a new version, which for this sprint can be a controlled script rather than a UI, publishing is rare and deliberate."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 686.4,
+      "end_time": 696.7,
+      "text": "One requirement on that admin path, publishing a new version must itself be an audit event. Who published version three and when. The auditors will ask."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 698.6,
+      "end_time": 715.9,
+      "text": "Noted, cheap to add while I'm in there. With that included I'd call the story a five. The model is simple, the care is in getting the version comparison logic right so the gate can trust it."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 716.5,
+      "end_time": 718.6,
+      "text": "Anyone see it differently? Rob?"
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 721.1,
+      "end_time": 731.9,
+      "text": "Five feels right if the admin thing stays a script. If anyone whispers the words admin interface it's a thirteen and a different sprint."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 734,
+      "end_time": 747.8,
+      "text": "Nobody whisper it. Five points, Aisha owns it. Story two, the re-consent gate itself. This is the patient facing piece. Elena, design first, then Rob on the build."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 749.5,
+      "end_time": 782.2,
+      "text": "So the flow I've drafted, when the app opens and the accepted version is older than the current one, the patient gets a full screen interstitial before anything else. Plain heading, our consent terms have changed. A short human summary of what changed at the top, then the full text, scrollable, then two buttons of equal visual weight. I accept, and I don't accept. Equal weight matters, we are not doing the giant green yes and the grey whispery no."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 783.5,
+      "end_time": 793.1,
+      "text": "Thank you for that last part, it saves me a finding. The equal prominence thing is exactly what a regulator looks for."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 795.3,
+      "end_time": 822,
+      "text": "There's also a third path, which is not now. James agreed at the review that patients can defer while the old version still, in his words, holds the fort, provided we re-present within a bounded window. So the design has remind me later, capped at, Priya, what did we land on?"
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 824.1,
+      "end_time": 834.4,
+      "text": "Seven days or three deferrals, whichever comes first, then the gate becomes blocking. It's in the decision note from the eighteenth."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 836.3,
+      "end_time": 844,
+      "text": "Okay, and now my parked question, the decline path. What actually happens when someone taps I don't accept?"
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 844.7,
+      "end_time": 873.8,
+      "text": "They keep the app in a read only sense, they can see their own historical data, because that's their right regardless. But everything that processes new data stops, reminders, dose confirmation, symptom diary entries. They get a screen explaining that, with the patient services line as a human contact, and their decline is logged like any other consent event."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 875.5,
+      "end_time": 889.8,
+      "text": "That decline screen needs real care, it mustn't read as punishment. I'll draft it this week and I'd like your eyes on the wording, Priya, before it goes anywhere near Wrenfield."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 891.4,
+      "end_time": 902.4,
+      "text": "Gladly, and Sofia will want a pass too, she has the best ear for patient tone of anyone on either side."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 903.1,
+      "end_time": 927.5,
+      "text": "Right, sizing. The interstitial itself is honestly not hard. What makes this big is the plumbing, the version check on app open, the offline case, the deferral counter, the read only degradation for decliners. That last one touches every feature that writes data. I'd say eight, and I don't love it at eight, but thirteen feels like panic."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 929.1,
+      "end_time": 931.1,
+      "text": "Aisha, sanity check him."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 933.1,
+      "end_time": 958,
+      "text": "Eight, but only if the read only mode is a single app level flag that features check, not something we hand stitch into each feature. If it's the flag approach, eight is fair. If someone starts editing fourteen screens one by one, we've done it wrong anyway."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 960.4,
+      "end_time": 965.9,
+      "text": "Agreed, it's the flag approach, that's the whole design. Eight then."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 967,
+      "end_time": 992.8,
+      "text": "Two design constraints for the story before it's locked. The interstitial has to behave at maximum text size, this cohort skews older and a consent screen that clips at large fonts is both a defect and a finding. And the summary at the top gets written to a plain English standard, short sentences, no legal weather."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 994.1,
+      "end_time": 1006.8,
+      "text": "Both of those are requirements as far as I'm concerned, not preferences. I'll add large text rendering to the test pack explicitly, screenshot evidence at maximum accessibility settings."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 1008.5,
+      "end_time": 1025.5,
+      "text": "Worth adding the device angle too, a chunk of the pilot cohort is on hand me down phones running old OS versions. I'll test the gate on the oldest devices in the drawer, the ones we keep meaning to recycle."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1027.2,
+      "end_time": 1031.2,
+      "text": "The drawer of shame finally justifies its existence."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 1032.2,
+      "end_time": 1038.5,
+      "text": "It's a device lab, Aisha, it just happens to live in a drawer."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1039.4,
+      "end_time": 1051.9,
+      "text": "Eight points, Rob owns the build, Elena owns the design with wording review from Priya. Offline case, Rob, spell it for the record, because it bit us on the diary."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 1054.2,
+      "end_time": 1075.8,
+      "text": "If the app can't reach the server on open, it uses the last known current version, so no false gate in a field with no signal. The gate fires next time we get a successful version check. Consent state changes never happen silently offline, an acceptance needs the server to acknowledge before it counts."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1077.5,
+      "end_time": 1085.5,
+      "text": "And that behaviour goes in the test pack verbatim, it's exactly the sort of edge an auditor probes."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1087.8,
+      "end_time": 1126.5,
+      "text": "Story three, the audit log write path. This is mine to own, and it's also where Aisha and I get to have our fight in front of witnesses. My proposal, an append only consent events table. The application role gets insert and select only, update and delete are revoked at the database level, not the code level. Plus a nightly integrity job that counts and checksums the table and alerts on any anomaly."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1127.9,
+      "end_time": 1154.1,
+      "text": "And my counter, all of that plus hash chaining, each event stores a hash of itself and the previous event's hash. Then tampering isn't just prevented by permissions, it's mathematically evident. Permissions protect against the application, they don't protect against someone with database admin credentials, and with respect, both of us have those credentials."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1156.7,
+      "end_time": 1177.8,
+      "text": "I don't disagree it's stronger, I disagree it's this sprint. Hash chains bring key questions, verification tooling, what we do when the chain breaks for a boring reason like a re-run migration. That's real scope, and the sprint is already full of things James actually asked for."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1178.5,
+      "end_time": 1205.7,
+      "text": "Can I referee with the requirement text? The decision says immutable and demonstrable. Revoked permissions at the database level, plus the nightly integrity check, plus our standard backup retention, I can evidence that and I can defend it to an auditor. Hash chaining is stronger, Aisha's right, but it isn't required by what was decided on the eighteenth."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1206.6,
+      "end_time": 1224.5,
+      "text": "Fine, I'll take that, on one condition, hash chaining goes on the backlog as a named hardening story, not into the vague someday pile, and we design today's table so the hash columns can be added without a rebuild."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1227.1,
+      "end_time": 1252.2,
+      "text": "Both conditions accepted, and honestly if the pen test people flag it, you get to say I told you so in writing. So, scope of the story, the events table, the write path wired into every consent touchpoint Priya listed, grants done properly, the nightly job with alerting. I'll say eight."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 1254.9,
+      "end_time": 1262.9,
+      "text": "Eight sounds right. The wiring into every touchpoint is the sneaky part, it's more archaeology than engineering."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1265.1,
+      "end_time": 1274.8,
+      "text": "Non-engineer question, who can actually read this log? Because a log of who consented to what is itself fairly sensitive."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1275.8,
+      "end_time": 1298.4,
+      "text": "Good question, and the answer is almost nobody. The application writes to it, Priya's evidence queries read from it under a separate read only role, and that's the lot. It never feeds a dashboard, it never leaves the database except as a deliberate export."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1300.5,
+      "end_time": 1313,
+      "text": "And access to that read role is itself something I'll document in the pack, an audit log you can casually browse is its own finding."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1314.1,
+      "end_time": 1333.9,
+      "text": "One technical detail worth saying out loud, timestamps. Server time, UTC, from the database clock at insert, never from the phone. A patient's device clock can be wrong or worse, deliberately wrong, and the log has to be the version of events we'd stand behind."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 1336.4,
+      "end_time": 1350.7,
+      "text": "Agreed, and the app can keep its local time for display. What the patient sees and what the record holds don't have to be the same string."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1353.2,
+      "end_time": 1360.7,
+      "text": "All of that goes in the story's acceptance criteria. Anything else before we move off the crown jewels?"
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1363.3,
+      "end_time": 1372.5,
+      "text": "Only that I love that this table is boring. Boring is exactly what I want to show an auditor."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1373.7,
+      "end_time": 1378.7,
+      "text": "Eight points, mine. Story four, the backfill migration. Aisha again."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1380,
+      "end_time": 1403.9,
+      "text": "So the pilot cohort's existing consent records need translating into the new world, a consent event per historical acceptance, plus their version pointer set correctly. It's about twelve thousand rows in the consent table on staging, production is smaller. Write the migration, dry run it on staging, then run it for real once the events table is live."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 1406.5,
+      "end_time": 1413.5,
+      "text": "Any reason not to run it during the day? Do we need an out of hours window?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1416.1,
+      "end_time": 1434.4,
+      "text": "Honestly, at twelve thousand rows I'd expect it to take a couple of minutes. It's a straightforward insert and update, I don't see it needing ceremony. Daytime run on staging, watch it, then production the day after."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1435.9,
+      "end_time": 1445.9,
+      "text": "Let's slot the staging run for Thursday morning then, that gives us Wednesday to get the events table merged. Sizing?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1446.9,
+      "end_time": 1468.5,
+      "text": "Five. The migration itself is a three, but I'm adding buffer for the dry run and for the fact that historical data always contains at least one surprise. There'll be some pilot record from March with a null where no null should be, there always is."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 1470.3,
+      "end_time": 1479.7,
+      "text": "And the rollback story if it does go sideways? Asking for a friend who once un-migrated a table at midnight."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1480.5,
+      "end_time": 1501.4,
+      "text": "The whole run is wrapped in a transaction, so a failure rolls back clean, and we take a snapshot of the consent table immediately before, standard practice. Worst case is we restore, swear a bit, and re-run with the surprise handled."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 1502.7,
+      "end_time": 1506.2,
+      "text": "Good enough for me and my friend."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1508.1,
+      "end_time": 1524.1,
+      "text": "Famous last words, but I appreciate the honest buffer. One ask, capture the before and after counts as evidence, migrated rows in, events out, so the pack can show nothing was dropped."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1525.9,
+      "end_time": 1533.7,
+      "text": "Already in the plan, the script logs counts and a summary at the end. Five points, mine."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1535.5,
+      "end_time": 1538.1,
+      "text": "Story five, Priya's test evidence pack."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1539.3,
+      "end_time": 1571.8,
+      "text": "This is the traceability matrix and the evidence bundle. Every requirement line from the eighteenth mapped to at least one test, automated where sensible, manual with screenshots where the thing being proven is visual, like the equal prominence buttons. Plus the negative tests, someone trying to update an audit row and being refused by the database, that refusal is itself evidence gold."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1573.3,
+      "end_time": 1586.9,
+      "text": "I sized it a three, with the caveat that I need half a day each from Rob and Aisha for the fiddly test setup, and I'll call that in week two."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1588.4,
+      "end_time": 1606.2,
+      "text": "Three points, Priya's, with the borrowing rights noted. Story six, the auditor export. A CSV export of consent events, filterable by patient and date range, for when Wrenfield's auditors come knocking. Rob scoped it at a three last week."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 1607.9,
+      "end_time": 1629.7,
+      "text": "It's a genuine three, it's a query and a formatter. But I'll say the unpopular thing, does it need to exist this sprint? No auditor is knocking before September. Until there's a UI, a parameterised query that Priya and I run on request does the same job."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1631.6,
+      "end_time": 1655.1,
+      "text": "I can live with that for now, with one red line, the query gets written, reviewed and stored in the repo this sprint, so producing an export is a five minute favour, not a scramble. The story for a proper export screen can wait."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1657.3,
+      "end_time": 1671.2,
+      "text": "From the client side I'm comfortable too, James asked for the log itself, he never asked for an export button. If it buys us slack for the gate, cut it."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1673.6,
+      "end_time": 1699,
+      "text": "Then that's our first cut, story six drops out of sprint nine, replaced by a checked in query, which I'll fold into my audit log story as a task, no extra points. Where does that put us? Five, eight, eight, five, three, that's twenty nine against thirty four."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1700.2,
+      "end_time": 1705.5,
+      "text": "Comfortable, but not so comfortable we should go shopping for more scope."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1706.6,
+      "end_time": 1731.2,
+      "text": "Before you all congratulate yourselves, can I raise the other side of the ledger? Twenty nine points of consent work means some things that were pencilled for this sprint are not happening, and I need to be able to say that out loud to Wrenfield rather than have it discovered. Can we name the cuts explicitly?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1732.2,
+      "end_time": 1744.5,
+      "text": "Yes, let's do it properly. From the pencilled list, first casualty, the streak animation polish on the adherence module. The prototype tested well with the panel, but the delight layer waits."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1746.8,
+      "end_time": 1755.5,
+      "text": "Agreed, reluctantly. The panel loved the little calendar dots, they will still love them in sprint ten. Parked."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1757.8,
+      "end_time": 1771,
+      "text": "Second, the symptom diary export for patients. It's on the wish list from two check-ins ago, it's real, it's not urgent. Sprint ten at the earliest."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1773.6,
+      "end_time": 1787,
+      "text": "I'll manage that one with Sofia, it was her ask originally. She'll trade it for consent being solid, she was in the room on the eighteenth."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1788.5,
+      "end_time": 1810.8,
+      "text": "Worth me saying, the onboarding screens for the fifteenth are unaffected by these cuts, that work is fully protected in my half of the split. If anything squeezes, it's my consent design time that flexes, and Rob would feel that before Sofia does."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 1813.1,
+      "end_time": 1816.4,
+      "text": "Reassuring for Sofia, mildly threatening for me. Noted."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1818.6,
+      "end_time": 1833.1,
+      "text": "Good, because the check-in on the fifteenth is the next moment Wrenfield touches the product with their own hands, and first impressions there matter almost as much as the consent work."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1834.4,
+      "end_time": 1862.1,
+      "text": "Third, the notification quiet hours settings screen. The defaults ship as built, patient adjustable settings wait a sprint. And fourth, honestly, any further Corvane integration work beyond what's merged. The contract signed last Thursday, the account's provisioned, but SMS reminder sending is a sprint ten story, we are not smuggling it in through the side door."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 1864.3,
+      "end_time": 1874.5,
+      "text": "Shame, I had the integration half spiked already. But agreed, it's exactly the kind of just one more thing that torpedoes a sprint."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1876,
+      "end_time": 1902.7,
+      "text": "Good, so my message to Claire and James on Thursday's call is, consent rework is the sprint, on track for the first of September, and the visible cost is streak polish, diary export, quiet hours settings and SMS sending all moving one sprint right. That's a story I can tell with a straight face."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1905,
+      "end_time": 1921.1,
+      "text": "That's the deal we're making, yes. Now, we've got twenty nine against thirty four, which leaves room for one small thing, and I do have a candidate. Elena floated it Friday, the what's changed summary."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1923.6,
+      "end_time": 1947.1,
+      "text": "So the idea is the interstitial leads with a short plain English summary of what actually changed between versions. We've updated how long we keep your symptom diary, that sort of thing. Legally the full text is what they accept, but the summary is what they'll actually read, and it's the difference between informed consent and theatre."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1948.5,
+      "end_time": 1975.6,
+      "text": "Requirements wise it's genuinely valuable, with one hard constraint, the summary is authored by a human when the version is published and stored alongside the document, never generated on the fly. It's part of the consent record, so it lands in the versioning model and the audit trail like everything else."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1977.6,
+      "end_time": 1993.8,
+      "text": "Storage side that's trivial, one more column on story one, no size change. The real cost is the interstitial layout handling summary present versus absent, and the authoring becoming part of the publish flow."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 1996.1,
+      "end_time": 2011.6,
+      "text": "Call it a three. And given whose actual job the words are, the summary for version two gets drafted by Wrenfield, not by whichever engineer is nearest the keyboard."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2013.9,
+      "end_time": 2026.5,
+      "text": "I'll take that away, drafting the version two summary sits with Wrenfield, likely Claire's team with Priya reviewing. I'll get it agreed on Thursday's call."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2029.1,
+      "end_time": 2045.9,
+      "text": "Then the what's changed summary comes in at three points, Rob building, Elena designing, and we're at thirty two of thirty four with a two point buffer I intend to guard jealously. Let me read the sprint back before anyone gets creative."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2046.7,
+      "end_time": 2088.2,
+      "text": "Sprint nine, the consent sprint, thirtieth of June to the tenth of July. Story one, consent document versioning, five points, Aisha. Story two, the re-consent gate, eight points, Rob and Elena, Priya on wording. Story three, audit log write path with the checked in auditor query, eight points, me. Story four, backfill migration, five points, Aisha, staging run Thursday morning. Story five, test evidence pack, three points, Priya. Story six, what's changed summary, three points, Rob and Elena. Thirty two points, and the cuts are named and agreed."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2090.2,
+      "end_time": 2106.7,
+      "text": "Can I ask for one more artefact while everyone's here, a sprint goal in one sentence, for the report header and for anyone outside this room. Not the story list, the goal."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2108.3,
+      "end_time": 2115.5,
+      "text": "First attempt, ship the consent rework end to end, versioned documents, re-consent gate, immutable audit trail, with evidence."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2116.7,
+      "end_time": 2125.1,
+      "text": "Swap ship for prove and I'm happy. Proving it is the deliverable, shipping it is how we prove it."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2125.8,
+      "end_time": 2139.2,
+      "text": "Prove the consent rework end to end, with evidence. Done, that's going at the top of everything I send Wrenfield for the next two weeks."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 2140.1,
+      "end_time": 2146.4,
+      "text": "Very stirring. Can the report also say ice creams are at risk if scope creeps?"
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2147.2,
+      "end_time": 2152.8,
+      "text": "It can go in the risk register with a probability of certain."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2154.7,
+      "end_time": 2179.2,
+      "text": "One process thing before we scatter. Mid-sprint I want a consent walkthrough, the four of us around one phone, front door to audit row. Monday the sixth, half an hour, so if the flow has a hole we find it with five days left, not at the demo."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 2180.2,
+      "end_time": 2187.3,
+      "text": "I'm off on the sixth, can it be Tuesday the seventh? Same idea, one day later."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2188.2,
+      "end_time": 2192.1,
+      "text": "Tuesday the seventh works, I'll send the invite today."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2193.3,
+      "end_time": 2208,
+      "text": "Good catch. Sprint demo is Friday the tenth, two o'clock, and Maya, worth inviting James to that one? The audit log refusing an update live on screen is worth a hundred status slides."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2209.6,
+      "end_time": 2228.1,
+      "text": "Definitely, I'll invite him today, and honestly that demo is half the trust battle for September won early. Can we sketch the demo running order now, thirty seconds, so it doesn't get invented at five to two on the day?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2230.4,
+      "end_time": 2256.2,
+      "text": "Fair. Rob opens with the patient journey, new consent version published, gate appears, accept path, then a decline on a second test account so the read only mode gets seen. Then I show the audit trail those two journeys just wrote, and finish with the update statement bouncing off the table live."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2256.9,
+      "end_time": 2269.8,
+      "text": "And I'll close with two minutes on the evidence pack structure, so James sees the paperwork is real and already growing, not a promise for August."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 2272.4,
+      "end_time": 2282.6,
+      "text": "One request, can we demo from staging with proper seeded test patients, not my dev machine? The demo gods punish local demos, everyone knows this."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2283.9,
+      "end_time": 2294.4,
+      "text": "I'll seed a clean demo cohort on staging Thursday week, test patients with sensible names, nothing embarrassing autocompleted from anyone's sense of humour."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 2296,
+      "end_time": 2298.8,
+      "text": "One time. That happened one time."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2300.5,
+      "end_time": 2309.3,
+      "text": "And it will be remembered forever, that's how it works. Anything else before I give you back your morning?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2310.6,
+      "end_time": 2326.6,
+      "text": "One small flag, staging has been sluggish since Friday, the shared database box is grumbling. Not blocking yet, but if the backfill dry run crawls, that's why. I'll keep an eye on it."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2328.5,
+      "end_time": 2347.5,
+      "text": "Noted, shout if it gets worse and we'll get it looked at properly rather than shrugging at it. Right, that's sprint nine planned, thirty two points, one fight had and settled, cuts named, and eight minutes handed back. Go build the boring crown jewels."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 2350,
+      "end_time": 2354.9,
+      "text": "The consent sprint. Still a terrible name. See you all at standup."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 2355.6,
+      "end_time": 2359.3,
+      "text": "Bye all, decline screen drafts with you Wednesday, Priya."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2360.5,
+      "end_time": 2361.8,
+      "text": "Perfect, thanks everyone."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2362.9,
+      "end_time": 2365.2,
+      "text": "Thanks all, good session. Bye."
+    }
+  ]
+}

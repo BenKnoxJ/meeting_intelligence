@@ -1,0 +1,877 @@
+{
+  "meeting": {
+    "title": "Discovery Workshop — Adherence Module",
+    "held_at": "2026-06-11T14:00:00Z",
+    "participants": [
+      {
+        "name": "Maya Iyer",
+        "email": "maya.iyer@halewooddigital.co.uk"
+      },
+      {
+        "name": "Dan Whitmore",
+        "email": "dan.whitmore@halewooddigital.co.uk"
+      },
+      {
+        "name": "Elena Sokolova",
+        "email": "elena.sokolova@halewooddigital.co.uk"
+      },
+      {
+        "name": "Claire Ashworth",
+        "email": "claire.ashworth@wrenfieldtx.example"
+      },
+      {
+        "name": "Sofia Marchetti",
+        "email": "sofia.marchetti@wrenfieldtx.example"
+      }
+    ],
+    "duration_seconds": 2400
+  },
+  "transcript": [
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3.7,
+      "end_time": 18.6,
+      "text": "Right, shall we make a start? We have the room until three, which gives us a good forty minutes. Claire, Sofia, thank you for trekking up to us for once, I know the Thursday trains are not kind."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 21,
+      "end_time": 30.3,
+      "text": "Honestly, it made a nice change. And you have better biscuits than we do, so we may make a habit of it."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 32.8,
+      "end_time": 48.6,
+      "text": "That is the Halewood value proposition in a nutshell. Quick round of the room before we dive in, because we are recording this one for the project record. I'm Maya Iyer, engagement lead on Compass."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 49.5,
+      "end_time": 58,
+      "text": "Dan Whitmore, tech lead at Halewood. I'll be the one asking awkward questions about how things actually get built."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 60.3,
+      "end_time": 71.7,
+      "text": "Elena Sokolova, product designer, dialling in from the studio. I'll be sketching in Miro while we talk, so if you hear typing, that's me working, not me ignoring you."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 73.5,
+      "end_time": 80.6,
+      "text": "Claire Ashworth, patient services director at Wrenfield, and the sponsor for Compass on our side."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 82.6,
+      "end_time": 93.8,
+      "text": "Sofia Marchetti, I run the patient engagement programme at Wrenfield, so I'm the one who actually sits with the patients and hears what they think of our lovely ideas."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 94.4,
+      "end_time": 112.1,
+      "text": "Perfect. So today is discovery for what we've been loosely calling the adherence module. The way I want to run it is workshop, not presentation. Claire, you kicked this off in your note to me last week. Can you set out the ask in your own words?"
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 114.5,
+      "end_time": 131,
+      "text": "Yes, happily. The short version is that we want push notifications in Compass. Our board reviewed the programme in May and the feedback was that the app as scoped is quite passive. Patients download it, do the onboarding, and then nothing pulls them back."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 133.5,
+      "end_time": 156.3,
+      "text": "The comparison that got thrown around the boardroom was that even a food delivery app pings you three times a day, and here we are with a cardiology therapy programme that never says a word. So the action I carried out of that meeting was, get push notifications into scope."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 158.7,
+      "end_time": 180.4,
+      "text": "That's really useful framing, and I want to honour it properly rather than just write a ticket that says add push notifications. Can I ask the annoying consultant question first? When the board says the app is passive, what is the actual problem they're worried about?"
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 182.3,
+      "end_time": 200.3,
+      "text": "Fair question. The underlying problem is adherence. Patients on this therapy need to take it every day, at roughly the same time, for it to do its job. And the persistence numbers across the programme are not where anyone wants them to be."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 201,
+      "end_time": 221.9,
+      "text": "Can I put some flesh on that? Because I think the numbers matter here. In our programme data, roughly four in ten patients have drifted off their schedule by month six. Not stopped entirely, necessarily, but missing doses often enough that the clinical benefit is compromised."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 222.8,
+      "end_time": 240.6,
+      "text": "And when we interview them, it is almost never a decision. Nobody sits down and chooses to stop. Life just happens. They change shift patterns, they go on holiday, the box moves to a different cupboard, and the routine quietly falls apart."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 242.5,
+      "end_time": 258.6,
+      "text": "That's a really important distinction, because those are two different products. If patients were choosing to stop, we'd be building persuasion. If the routine is falling apart, we're building scaffolding for a habit."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 261.2,
+      "end_time": 267.1,
+      "text": "Sofia, do any of them use phone alarms or reminder apps already? What happens there?"
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 267.7,
+      "end_time": 286.3,
+      "text": "Plenty have tried. The pattern we hear is that a bare alarm works for about a fortnight, then it becomes wallpaper. One man described dismissing his pill alarm the way you swat a fly, completely automatic, no thought involved."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 288.1,
+      "end_time": 296.1,
+      "text": "Alarm blindness, it's very real and very well documented. The dismissal becomes the habit instead of the dose."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 298,
+      "end_time": 305.5,
+      "text": "Which is presumably the fate awaiting a plain push notification too, if we're honest about it."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 307,
+      "end_time": 311.9,
+      "text": "That is rather where my worry has been sitting, yes."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 314.5,
+      "end_time": 324.4,
+      "text": "Exactly where my head went. Sofia, when you talk to the ones who do stay on track, what's keeping them there? Is there a pattern?"
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 325,
+      "end_time": 345.9,
+      "text": "There is, actually. The ones who stick tend to have anchored the dose to something that already happens every day. One of our panel members, a gentleman in his seventies, keeps his tablets on top of the kettle. Kettle goes on at seven, tablet gets taken. He hasn't missed a dose in two years."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 347.5,
+      "end_time": 364.6,
+      "text": "Another one, a woman in her fifties who still works full time, has her daughter text her a thumbs up every evening. It's not sophisticated. It's a cue, and a tiny bit of accountability, and a tiny bit of warmth."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 366,
+      "end_time": 375.9,
+      "text": "A cue, a routine, and a reward. That is textbook habit loop. She has built one out of a kettle and the other out of her daughter."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 378.1,
+      "end_time": 384.1,
+      "text": "Say more, Elena, because I think this is the crux of the session."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 384.9,
+      "end_time": 409.6,
+      "text": "So the behavioural model is that habits have three parts. A cue that triggers the behaviour, the routine itself, and some kind of reward or acknowledgement that closes the loop. Most medication apps only build the cue, and they build it as a nag. Ping, take your pill. Ping, take your pill."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 411.2,
+      "end_time": 430.2,
+      "text": "And nags decay. The first week you obey the ping, the second week you swipe it away, the third week you turn notifications off entirely, and now the app has no channel to you at all. We would have spent Wrenfield's money making patients resent their phone."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 432.5,
+      "end_time": 452.8,
+      "text": "Hang on though, because I want to push back a little before we talk ourselves out of the thing my board asked for. They were quite specific. Push notifications. If I come back with a beautiful behavioural theory and no notifications, that's a difficult meeting for me."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 453.5,
+      "end_time": 470.5,
+      "text": "That's completely fair, and let me be clear, we are not talking ourselves out of notifications. Notifications are absolutely in this. What we're debating is whether the product is notifications, or whether notifications are one component of something that actually moves the adherence number."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 471.9,
+      "end_time": 495.5,
+      "text": "And there's a hard technical reality that supports Maya's point. On both major phone platforms, the patient has to grant notification permission, and they can revoke it in two taps. If our whole product is the ping, our whole product can be switched off in two taps. We need the app to be worth opening even when the ping is gone."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 497.3,
+      "end_time": 501.4,
+      "text": "Alright. So convince me. What does the fuller thing look like?"
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 502.7,
+      "end_time": 517.8,
+      "text": "Let's build it on the whiteboard. Elena, you drive the structure, and I'll play scribe. Cue, routine, reward, and I want to add a fourth box, because Sofia's data says people fall off. So, what happens when the loop breaks."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 519.3,
+      "end_time": 539.9,
+      "text": "Good, yes. Four boxes. Box one, the cue. This is where the scheduled reminder lives, but scheduled is the important word. During onboarding the patient tells us when they actually take their dose. With their morning coffee, after the school run, whenever. The reminder lands at their moment, not at a time we picked."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 541.8,
+      "end_time": 561.7,
+      "text": "Can they set more than one time? Because a good chunk of our cohort is on more than one medication. This therapy in the morning, something else in the evening. If Compass only tracks one, they'll keep using the pill box with the days of the week on it, and ignore us."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 563.8,
+      "end_time": 579,
+      "text": "Multiple schedules is very doable. The data model just becomes a list of dose times rather than a single time. The design question is whether we let them track medications that aren't the Wrenfield therapy."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 581.1,
+      "end_time": 595.7,
+      "text": "Careful there. Regulatory will have views if we start presenting ourselves as a general medication manager. Can we hold that at the level of, the architecture supports it, but scope for launch is the programme therapy only?"
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 596.6,
+      "end_time": 610.3,
+      "text": "Agreed, and noted as a decision. Multiple dose times supported, single therapy at launch, general medication tracking parked for a future phase pending your regulatory colleagues. Elena, box two."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 611.8,
+      "end_time": 628.5,
+      "text": "Box two is the routine, which is the dose itself, and our job there is confirmation with as little friction as humanly possible. The reminder arrives, the patient does one tap, taken. Maybe a second option, skipped, because honesty matters more than a perfect record."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 630.3,
+      "end_time": 655.7,
+      "text": "I really want to underline the skipped option. In interviews, patients tell us they hate apps that only let you say yes. One woman told me her old tracker made her feel like she was lying to a robot. If skipping is a real button, the data stays honest and the patient stays engaged."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 658.3,
+      "end_time": 676.7,
+      "text": "One thing from me on the confirmation tap. It should work offline. If someone's in the Lake District with no signal, the tap gets stored locally and syncs later. Otherwise we lose exactly the data points that make the record trustworthy."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 679.2,
+      "end_time": 693.3,
+      "text": "Agreed, that goes in the notes. Box three, the reward. This is where I want to propose streaks, and then immediately put guard rails around the word, because streaks done badly are horrible."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 696,
+      "end_time": 702,
+      "text": "You mean the thing language apps do? Little flame icon, seventy days in a row?"
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 702.7,
+      "end_time": 726,
+      "text": "That's the mechanic, yes, but the emotional register has to be completely different. A language app can guilt you, because the stakes are a vocabulary list. We cannot have a heart patient feel shame in front of an app about their own health. That's not just bad design, it's actively harmful."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 726.7,
+      "end_time": 754.6,
+      "text": "So the version I want to prototype is a streak that celebrates and never scolds. Twelve days in a row, lovely, warm message. You miss a day, the streak doesn't shatter with a sad broken icon. It bends. The language is something like, yesterday got away from you, today's a fresh start, and your record is still ninety four percent this month."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 757.3,
+      "end_time": 775.5,
+      "text": "Oh, I like the monthly percentage a lot, actually. Because a streak of zero after one missed day is mathematically true and emotionally false. The patient who took twenty nine doses out of thirty is doing brilliantly, and the interface should say so."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 777.9,
+      "end_time": 793.6,
+      "text": "From the data side, that also gives us a much more useful adherence metric than streak length. Percentage of scheduled doses confirmed over a rolling window. That's a number a clinician can actually interpret."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 794.8,
+      "end_time": 805.4,
+      "text": "Good. And box four, the one I added. The loop breaks. Sofia's four in ten. What does Compass do on day three of silence?"
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 807.3,
+      "end_time": 836,
+      "text": "This is the part I'm calling gentle re-engagement, and the operative word is gentle. The failure mode of every notification system ever built is that when the user goes quiet, the system gets louder. More pings, more urgency, red badges. And the user, who went quiet for a human reason, now has a nagging phone on top of whatever the reason was."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 837.7,
+      "end_time": 850.6,
+      "text": "So the rule I want us to adopt as a principle, written down, is that silence from the patient never increases the volume of the app. If anything it lowers it."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 852.9,
+      "end_time": 858.3,
+      "text": "So what does the app actually do instead? Because doing nothing feels like abandoning them."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 860.9,
+      "end_time": 876.6,
+      "text": "It changes register rather than volume. After two quiet days, the daily reminder is replaced by a single softer message. Something like, no pressure, whenever you're ready, tap here and we'll pick up where you left off. One message, once. Not a barrage."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 877.8,
+      "end_time": 881.2,
+      "text": "And after that? Say a full week of nothing."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 881.8,
+      "end_time": 899.2,
+      "text": "After a week, one message that offers help rather than asking for compliance. Would a different reminder time work better, do you want to talk to someone. And then, honestly, the app goes quiet and waits."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 901.7,
+      "end_time": 925.3,
+      "text": "Do you want to talk to someone. Can we make that literal? Because I have a patient services line sitting there staffed from eight to eight, and it is chronically underused. If the week seven message can put a call button straight through to my team, that is the app doing something no notification could ever do."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 926.5,
+      "end_time": 950.8,
+      "text": "That is a genuinely lovely piece of joined up thinking, and it turns the re-engagement flow from a retention trick into a care pathway. Decision, the escalation step offers a direct route to the Wrenfield patient services line. Claire, we'll need the number and the opening hours confirmed in writing."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 952.5,
+      "end_time": 954.7,
+      "text": "You'll have it by Monday."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 957.3,
+      "end_time": 982.2,
+      "text": "While we're on principles, can I table the anti-spam rules explicitly? Because I want engineering constraints, not vibes. Proposal, maximum one reminder per scheduled dose, one follow-up nudge at most if it's unconfirmed after an hour, quiet hours on by default, nine at night to eight in the morning, patient adjustable. And every notification type individually controllable in settings."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 983.7,
+      "end_time": 1008.2,
+      "text": "Quiet hours default is essential. We had a pilot on an earlier programme, before Halewood's time, where a system texted a reminder at eleven forty at night because of a timezone bug. The complaints ran for weeks. Older patients in particular find a late night buzz genuinely alarming, some of them assumed it was an emergency."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1009,
+      "end_time": 1026.4,
+      "text": "Noted, and the timezone handling goes on my technical risk list with a big circle round it. People do take holidays, and their dose time should follow the clock they're living by, with maybe a prompt when we detect a timezone change rather than silently shifting things."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1028.6,
+      "end_time": 1039.5,
+      "text": "That prompt is a nice touch actually. Looks like you're travelling, shall we keep your reminder at eight local time? Feels like a thoughtful companion rather than surveillance."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1040.3,
+      "end_time": 1050.1,
+      "text": "What about snoozing? My phone lets me put an alarm off for ten minutes. Is that something we want, or is it a trap?"
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1052.5,
+      "end_time": 1064.2,
+      "text": "Honest answer, a bit of both. A snooze is respectful, life happens mid reminder. But an infinite snooze becomes a way of never quite saying no."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1066.6,
+      "end_time": 1074.3,
+      "text": "One snooze, fixed length, say thirty minutes, then it resolves to taken, skipped, or silence. Simple to build, simple to explain."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1075.6,
+      "end_time": 1086.2,
+      "text": "Thirty minutes feels right. The classic case is the reminder landing while they're driving to the supermarket. An hour later the moment's gone."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1087.2,
+      "end_time": 1096.4,
+      "text": "One snooze of thirty minutes it is, another one for the principles list. Anything else on the cue box before we move on?"
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1098.9,
+      "end_time": 1113.9,
+      "text": "One more, actually, and it comes straight from the panel. Several of our patients have a husband, wife or daughter who is effectively the adherence system today. Is there any way for a family member to be part of this?"
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1116.1,
+      "end_time": 1128.1,
+      "text": "There's a lovely light-touch version of that. The patient can nominate someone who gets a weekly summary, not the daily detail. Keeps the daughter in the loop without turning her into a warden."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1129.2,
+      "end_time": 1145.6,
+      "text": "And it has to be the patient's choice, opt in, revocable. But yes, the daughter with the thumbs up texts is doing unpaid care work our app should be helping with, not replacing badly."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1146.9,
+      "end_time": 1157.2,
+      "text": "Agreed, carer summary goes on the backlog as a strong candidate for phase two, patient controlled, opt in. Not in Friday's prototype though, Elena, before your weekend disappears."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1159.3,
+      "end_time": 1163.9,
+      "text": "Thank you for that, it stays on the nice pile."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1165,
+      "end_time": 1201.9,
+      "text": "Let me read back the principles so far, because these are the bones of the module. One, reminders are scheduled by the patient around their real routine, not broadcast at times we choose. Two, confirmation is one tap, with skipped as an honest first-class option, working offline. Three, progress is framed warmly, streaks that bend rather than break, monthly percentage over raw streak length. Four, silence never makes the app louder, re-engagement is one gentle message at each step, ending in a human, not a nag. Five, hard caps, one reminder per dose, one nudge, default quiet hours."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1204,
+      "end_time": 1214.6,
+      "text": "Reading it back like that, I can sell this. It's not that we're not doing push notifications, it's that we're doing the version that still works in month six."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1216.2,
+      "end_time": 1220.9,
+      "text": "That's the exact sentence to take to your board, honestly."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1222.9,
+      "end_time": 1235.2,
+      "text": "Speaking of which, I will need something to take to them. They meet on the twenty fourth. Words are fine but with this crowd, something they can touch would land ten times harder."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1235.9,
+      "end_time": 1257.2,
+      "text": "Then let me make the commitment now, and Elena, stop me if I'm about to make your weekend awful. We will have a clickable prototype of this flow with you by end of day Friday. Not built software, a design prototype, but one you can tap through on a phone as if it were real."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1259.5,
+      "end_time": 1274.5,
+      "text": "Friday is tight but it's doable, because honestly I've been sketching most of it while we talked. If we lock scope in the next ten minutes and nobody adds a pony at the last minute, you'll have a link on Friday afternoon."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1275.6,
+      "end_time": 1285.9,
+      "text": "Then it's yours, Elena owns the prototype, I'm accountable to Claire for it landing Friday. Let's lock that scope right now. What are the screens?"
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1286.6,
+      "end_time": 1319.7,
+      "text": "I'd say four moments. First, the schedule setup during onboarding, where the patient picks their dose times and anchors, that's where the whole philosophy shows. Second, the reminder itself and the one tap confirm with taken and skipped. Third, the progress screen, streak plus the monthly percentage, in the warm register we discussed. Fourth, one example of a re-engagement message, probably the two day one, so the board can see the tone."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1321.8,
+      "end_time": 1332.6,
+      "text": "Could the prototype use realistic content rather than lorem ipsum? If I show this to patients, and I would like to, placeholder text kills the conversation dead."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1333.7,
+      "end_time": 1345.9,
+      "text": "Fully agree, real words throughout, and I may ping you tomorrow to sanity check the tone of two or three messages, Sofia, if you can bear it."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1347.3,
+      "end_time": 1367.7,
+      "text": "Gladly. And on showing it to patients, our patient advisory panel meets on Tuesday afternoon. If the prototype exists Friday, I can put it in front of six real cardiology patients four days later and we'd have honest reactions inside a week. That never happens on these programmes, usually we validate with whoever's in the office."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1369,
+      "end_time": 1376.8,
+      "text": "Yes, do it, that's exactly the loop we want. Elena, does Tuesday panel feedback change anything for you?"
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1377.9,
+      "end_time": 1395.3,
+      "text": "Only for the better. Friday version for the board optics, Tuesday feedback shapes the version we actually build. I'd love ten minutes on the panel call myself if the patients wouldn't mind, hearing tone reactions first hand beats reading notes."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1397.9,
+      "end_time": 1404.8,
+      "text": "They'd love it, they always perk up when the actual designer turns up. I'll send you the invite."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1405.4,
+      "end_time": 1436.7,
+      "text": "While you two do the pretty things, let me flag what engineering needs to get moving in parallel, because some of this has lead time. The big architectural fork is local notifications versus a server driven push service. Local is simpler and more private, the phone schedules its own reminders. Server push gives us the re-engagement messages and content updates without an app release, but it drags in infrastructure, device tokens, and a third party service that will need a data protection assessment."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1437.5,
+      "end_time": 1461.3,
+      "text": "My instinct is a hybrid. Dose reminders scheduled locally on the device, so they fire even with no signal and no server ever needs to know the exact minute you take your tablets, which your privacy people will like. Server push reserved for the re-engagement layer and genuinely important programme messages."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1463.2,
+      "end_time": 1476.3,
+      "text": "The privacy point will absolutely land well with James, our IT and security lead. He's not here today but he will want to review whatever push provider you're contemplating, I can promise you that now."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1477.8,
+      "end_time": 1496.5,
+      "text": "Expected and welcomed. I'll write the options up properly rather than us deciding architecture on a whiteboard high. One pager, local versus push versus hybrid, with my recommendation, to you all by Wednesday next week, and James gets it at the same time as everyone else."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1498.1,
+      "end_time": 1509.9,
+      "text": "Good. One more strand I don't want to lose. Sofia, you mentioned in the corridor that not everyone in the cohort is on a smartphone."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1511.9,
+      "end_time": 1533.2,
+      "text": "Yes, and it's not a rounding error. Our best estimate is somewhere between ten and fifteen percent of the programme, skewing older, are on basic phones or share a device with a partner. If the adherence support only exists inside a shiny app, we've designed out the very people with the highest cardiovascular risk."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1534.5,
+      "end_time": 1539.8,
+      "text": "Text messages. The humble SMS reaches every phone made this century."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1541.3,
+      "end_time": 1554.3,
+      "text": "Exactly. A daily text saying time for your tablet, reply Y when taken. It's not glamorous but it would work for that cohort, and reply data still feeds the adherence record."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1555.3,
+      "end_time": 1574.4,
+      "text": "Completely feasible, but flagging now that it means procuring an SMS provider, and for health related messages that is not a two minute decision. Data residency, healthcare compliance, delivery guarantees, this needs a proper vendor comparison, and Wrenfield procurement will want to be in the room."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1575.9,
+      "end_time": 1592.4,
+      "text": "Then let's do it properly. Gareth Lloyd runs procurement and finance for us, I'll make the introduction tomorrow. My ask is that we treat SMS as part of this module's scope from day one, not a bolt-on for later, precisely because of who it serves."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1593.2,
+      "end_time": 1611.2,
+      "text": "Agreed and minuted. SMS reminder channel is in scope for the adherence module, vendor selection to run as a separate workstream with Gareth and James involved, Dan to draft the requirements. Realistically that lands over the next few weeks. It doesn't block the prototype."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1613,
+      "end_time": 1637.8,
+      "text": "One caution while I have the floor, on data sensitivity, because it shapes everything downstream. The moment we record confirmed doses, we hold a day by day record of a named individual's medication behaviour. That is special category health data with a timestamp. Retention, access, what Wrenfield sees versus what stays on the device, all of that needs answering deliberately before launch, not discovering in a review."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1639.7,
+      "end_time": 1650.9,
+      "text": "What's your instinct on what Wrenfield should see? Because I can already hear two of my colleagues asking for a dashboard of individual patients."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1651.8,
+      "end_time": 1667.9,
+      "text": "My strong instinct is aggregate only for the programme team. Cohort adherence trends, yes. A named list of who missed their dose on Tuesday, absolutely not, both ethically and because the consent conversation gets very hard, very fast."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1668.5,
+      "end_time": 1686.7,
+      "text": "And from the patient side, if people suspect the app is telling on them to the drug company, they will either stop confirming doses or start confirming doses they haven't taken. Either way the data dies. The trust is the product."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1689.2,
+      "end_time": 1711.7,
+      "text": "Well said. Aggregate reporting only goes down as our working assumption, and the whole data handling question goes to a proper compliance review with Priya, our QA and compliance analyst, and your James in the room. I'll get that scheduled for next week or the week after. Fair warning, that session tends to generate work."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1713.3,
+      "end_time": 1725.7,
+      "text": "Better it generates work in June than in August. We're holding to the first of September for go-live and I'd rather not discover a compliance iceberg in the final approach."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1727.1,
+      "end_time": 1743.2,
+      "text": "On that we are violently agreed. Right, we've got about ten minutes. Elena, where have you got to with the sketches, and then I want to close on measures of success and firm actions."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1745,
+      "end_time": 1774,
+      "text": "So sharing my screen, very rough, be kind. This first frame is schedule setup. Instead of a naked time picker, it asks, when do you usually take your dose, and offers anchors, with breakfast, before bed, with a custom option. The point is we're borrowing an existing habit rather than inventing one from nothing, kettle logic, as I'm now calling it in honour of Sofia's gentleman."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1775.6,
+      "end_time": 1780.4,
+      "text": "He will be delighted to have a design principle named after his kettle."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1782.3,
+      "end_time": 1787.9,
+      "text": "Kettle logic. That's going straight into my board slides, I hope you realise."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1790.6,
+      "end_time": 1806.3,
+      "text": "As long as I get a footnote. One question on this frame while it's up, how many anchor options is too many? I've got five on screen and it already feels like a menu."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1808.6,
+      "end_time": 1822.8,
+      "text": "Three, honestly. Morning routine, evening routine, custom. Every extra choice at onboarding is another chance to give up. Our drop-off data on the enrolment forms says the same thing, brutally."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1823.7,
+      "end_time": 1828.3,
+      "text": "Three it is, you've just saved future me an argument with myself."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1830.8,
+      "end_time": 1835.6,
+      "text": "Keep it moving, Elena, we've got four frames and eight minutes."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1836.8,
+      "end_time": 1855.7,
+      "text": "Second frame, the reminder as the patient sees it. Time for your morning dose, two buttons, taken and skipped, nothing else. If they tap skipped, one optional follow-up, want to say why, with three quick reasons and a not now. Never a guilt screen."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1857.9,
+      "end_time": 1865.1,
+      "text": "The skip reasons, do patients actually fill those in? It feels like the bit everyone ignores."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1866.5,
+      "end_time": 1883.7,
+      "text": "Some will, most won't, and that's fine. Even a twenty percent answer rate on skip reasons would be a richer picture of real world barriers than anything we currently have, which is essentially folklore and refill statistics."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1884.3,
+      "end_time": 1901,
+      "text": "Third frame, progress. Big friendly monthly number, ninety four percent this month, streak underneath as a secondary element, and a little calendar strip where confirmed days are filled dots. Missed days are simply unfilled. No red, no crosses, no skulls."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1902.7,
+      "end_time": 1908.5,
+      "text": "No skulls. Write that in the design principles, it'll be the only one the board remembers."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1910,
+      "end_time": 1933.1,
+      "text": "It's going in verbatim. And the fourth frame is the two day re-engagement message. Current draft copy is, we've missed you, no pressure at all, when you're ready your plan is right here, one button, I'm back. Sofia, that's the one I want your eyes on especially, the emotional pitch is delicate."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1934.1,
+      "end_time": 1949.3,
+      "text": "First reaction, we've missed you might read as slightly performative, like a supermarket loyalty email. Something plainer might sit better, but let me take it to the panel Tuesday rather than us wordsmithing by committee right now."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1951.8,
+      "end_time": 1957,
+      "text": "Deal, and that's exactly the kind of call the panel should make, not us."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1959.6,
+      "end_time": 1971.7,
+      "text": "Okay, success measures, quickly, because if this works we need to be able to prove it. Dan mentioned rolling adherence percentage. What are we actually targeting?"
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1972.3,
+      "end_time": 1999.3,
+      "text": "The honest baseline from our programme data is that six month adherence sits around sixty percent, that's Sofia's four in ten falling away. If Compass users are sitting ten points above comparable non-users at six months, this programme pays for itself several times over in clinical outcomes, and I can defend that arithmetic in front of anyone."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2001.8,
+      "end_time": 2021.5,
+      "text": "Then we need the measurement designed in from the start, not reverse engineered later. Cohort definitions, what counts as a confirmed dose, how we handle the offline syncs, I'll make sure the metrics spec is part of the build, and it only ever reports at aggregate level, as agreed."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 2024.2,
+      "end_time": 2043.8,
+      "text": "One wrinkle on the ten point target. Self reported confirmation isn't the same as a swallowed tablet. We should be honest in the board pack that we're measuring engagement with the routine, and correlating it with refill data, rather than claiming to observe the dose itself."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2044.8,
+      "end_time": 2055.9,
+      "text": "Good catch, and it's exactly the sort of overclaim our medical director would strike out anyway. Better we write it carefully than have it rewritten for us."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2056.9,
+      "end_time": 2065.1,
+      "text": "Agreed, the metrics spec will name it self reported adherence throughout, and I'll note the refill correlation as the validation method."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2067.5,
+      "end_time": 2071,
+      "text": "Lovely, honest numbers only in this programme. Right, actions."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2073.5,
+      "end_time": 2092.1,
+      "text": "And a health warning I'll keep repeating, engagement metrics are the servant here, not the master. If open rates fall but adherence holds, that is success. The perfect version of this app is one the patient barely notices because the habit has become theirs, not ours."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 2092.7,
+      "end_time": 2106.5,
+      "text": "An app whose ambition is to be needed less over time. I might put that sentence at the top of the design principles, it's a better north star than any metric."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2108.1,
+      "end_time": 2130,
+      "text": "Steal away. Right, let's nail the actions before we lose the room. I'll go first. Elena delivers the clickable prototype end of day Friday, covering schedule setup, reminder with taken and skipped, progress screen, and the two day re-engagement message, real copy throughout. Elena owns it, I'm accountable for it reaching Claire in time for her board pack."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 2132.6,
+      "end_time": 2141.4,
+      "text": "Confirmed, and I'll send Sofia two or three message drafts tomorrow for a tone check before they go anywhere near the prototype."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 2143.9,
+      "end_time": 2165.6,
+      "text": "I'll turn those around same day. My actions, patient advisory panel sees the prototype Tuesday afternoon, Elena joins for the first ten minutes, and I'll write up the reactions by Wednesday. I'll also pull the adherence baseline data properly, the sixty percent figure with the workings, so the target has a real denominator under it."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2167.7,
+      "end_time": 2190.6,
+      "text": "From me, three things. The patient services line details, number and hours, to you by Monday for the escalation flow. The introduction to Gareth on the SMS procurement, email going out tomorrow morning. And I'll brief James that a compliance review on the adherence data handling is coming his way, so it isn't a cold ask when the invite lands."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2191.5,
+      "end_time": 2209.5,
+      "text": "And mine, the notification architecture one pager, local versus push versus hybrid with a recommendation, to everyone including James by Wednesday next week. Plus the first cut of the SMS vendor requirements so Gareth's process has something to chew on, I'll aim those for end of next week."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2211.3,
+      "end_time": 2225.5,
+      "text": "And I'll get the compliance review scheduled with Priya, James and Claire, targeting the week after next, and circulate today's principles written up properly by tomorrow lunchtime. Anything anyone feels we've missed while we're all in one room?"
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 2226.5,
+      "end_time": 2250,
+      "text": "One small thing that isn't small. Accessibility. A meaningful slice of this cohort has reduced vision or arthritis or both. Big tap targets, proper text scaling, and the confirm action needs to work without fine motor precision. If the taken button is a fiddly little thing, we've excluded the people most likely to need us."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 2251.1,
+      "end_time": 2272.6,
+      "text": "Completely with you, and it's cheaper to bake in than retrofit. Minimum target sizes and dynamic type support go into the prototype from frame one, and I'd like the panel session to include at least one person using larger text settings so we see it for real."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 2273.4,
+      "end_time": 2279.6,
+      "text": "I can arrange that, two of Tuesday's regulars use maximum text size as standard."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2281.5,
+      "end_time": 2310.2,
+      "text": "Then I'm genuinely pleased with where this landed. I walked in with a board action that said push notifications, and I'm walking out with something I can actually defend, a habit loop with reminders, streaks that don't shame anyone, re-engagement that ends in a human voice, and a text message path for the people everyone else forgets. That's a better answer than the one I asked for."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2312.5,
+      "end_time": 2339.9,
+      "text": "That's discovery working as intended, and credit to you both for bringing the patients into the room with you, that's what turned it. So, to say it once more with the recorder running, prototype from Elena by Friday, panel Tuesday, architecture note Wednesday, and the compliance review to be scheduled. Thank you all, this was a properly good session."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2342.6,
+      "end_time": 2353.9,
+      "text": "Thanks everyone. Claire, Sofia, if you've got five minutes before your train I'll show you the symptom diary build downstairs, it's just reached the point of not being embarrassing."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2355.6,
+      "end_time": 2362.8,
+      "text": "For the symptom diary and another one of those biscuits, we can find five minutes. Thanks all, speak Friday."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 2364.2,
+      "end_time": 2367.4,
+      "text": "Bye everyone, links on Friday, watch your inboxes."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 2369.8,
+      "end_time": 2372.8,
+      "text": "Thanks all, really good afternoon's work. Bye."
+    }
+  ]
+}

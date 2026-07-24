@@ -1,0 +1,417 @@
+{
+  "meeting": {
+    "title": "Consent Form Outage — Triage Call",
+    "held_at": "2026-07-02T09:15:00Z",
+    "participants": [
+      {
+        "name": "Dan Whitmore",
+        "email": "dan.whitmore@halewooddigital.co.uk"
+      },
+      {
+        "name": "Aisha Balogun",
+        "email": "aisha.balogun@halewooddigital.co.uk"
+      },
+      {
+        "name": "Rob Tanaka",
+        "email": "rob.tanaka@halewooddigital.co.uk"
+      },
+      {
+        "name": "Priya Raman",
+        "email": "priya.raman@halewooddigital.co.uk"
+      }
+    ],
+    "duration_seconds": 900
+  },
+  "transcript": [
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2.3,
+      "end_time": 23.8,
+      "text": "Right, thanks for jumping on at short notice, everyone. For the record it's quarter past nine, the consent form on staging came back at twelve minutes past, and we were down for just shy of fifty minutes. Goal for the next quarter of an hour, timeline, root cause, fix plan, owners."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 25.9,
+      "end_time": 39.4,
+      "text": "Before anything else, is it definitely stable? I've got a UAT session at two with two of Sofia's patient panel members and the consent flow is literally the first thing they touch."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 40.5,
+      "end_time": 56.5,
+      "text": "It's stable, I've been hitting it every thirty seconds since it recovered, saves and reads both fine. But that session is exactly why we're doing this at nine fifteen and not eleven. Rob, walk us through the timeline."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 58,
+      "end_time": 71,
+      "text": "So at about quarter past eight I kicked off the audit-log migration on staging, the one from the consent sprint that creates the immutable consent_audit table and backfills it from consent_events."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 72.3,
+      "end_time": 86.2,
+      "text": "My local run took four minutes, so that's what I expected. On staging it just kept going, and from around twenty past eight the consent form started erroring for anyone trying to submit."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 87.4,
+      "end_time": 100.9,
+      "text": "I can fill in the why, I've been through the query plans this morning. The backfill runs as one giant transaction, and it holds a lock on consent_events for the whole duration."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 102.3,
+      "end_time": 123,
+      "text": "Staging has about one point four million rows in that table from the load tests. Rob's dev copy has forty thousand. So a four-minute local run becomes well over an hour, and every consent write queues behind the lock until the API times out and returns a five hundred."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 124.2,
+      "end_time": 132.7,
+      "text": "Which matches what I saw. The migration wasn't stuck, it was just slow, and everything else was stuck behind it."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 133.8,
+      "end_time": 139.3,
+      "text": "Okay. When did we actually notice? Honest answer please, not the flattering one."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 140.1,
+      "end_time": 152.4,
+      "text": "I noticed, at about eight twenty-five. I was setting up consent test data for this afternoon and my submissions started failing. I posted in the channel at half past."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 153.4,
+      "end_time": 171.1,
+      "text": "And I didn't see Priya's message until nearly ten to nine, which is on me, I had notifications off while I watched the migration. I killed it at eight minutes past nine, the lock released, and the form recovered by twelve past."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 172.8,
+      "end_time": 190.1,
+      "text": "So the outage ran from roughly twenty past eight to ten past nine, call it fifty minutes, and detection took more than half of that and relied on Priya happening to be in the system. No alert fired at any point?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 191.8,
+      "end_time": 204,
+      "text": "Nothing fired. We've got host-level alerts on staging but no synthetic check on the consent endpoint itself. If Priya hadn't been testing we could have sat there all morning."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 205.7,
+      "end_time": 217.1,
+      "text": "Then that's action one and it's mine. Synthetic check on the consent submit path, alert into the team channel, in place today before we touch anything else."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 218.2,
+      "end_time": 231.7,
+      "text": "Make it check the read path too, please. A form that renders but won't save is the crueller failure, someone fills in the whole thing and loses it at the last step."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 233.2,
+      "end_time": 243.8,
+      "text": "How often will the synthetic check run? If it's every five minutes we'd still have burnt a chunk of this morning before anyone's phone buzzed."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 244.6,
+      "end_time": 253.9,
+      "text": "Every sixty seconds, submit and read, alert after two consecutive failures. So worst case we know inside three minutes instead of thirty."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 256,
+      "end_time": 261.9,
+      "text": "Both paths, agreed then. Next question, data integrity. Did we lose or corrupt anything?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 263.2,
+      "end_time": 274.6,
+      "text": "I don't believe so. The writes that hit the lock failed cleanly, nothing half-committed. Each transaction either completed before the lock was taken or was rejected outright."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 275.5,
+      "end_time": 293.3,
+      "text": "I want that evidenced rather than believed, and I'm not saying it to be difficult. This is the consent table. The entire point of the June compliance review was that consent events are sacrosanct, explicit re-consent, immutable audit trail, all of it."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 295.1,
+      "end_time": 309.1,
+      "text": "So this morning I'll reconcile the row counts in consent_events against the API request logs for the outage window, and write up exactly what was attempted, what failed, and what state we're in."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 309.9,
+      "end_time": 320.5,
+      "text": "Completely fair. I'll pull you the failed request IDs and the before-and-after row counts in the next half hour so you're not fishing for them."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 321.9,
+      "end_time": 336.2,
+      "text": "And that reconciliation note goes in the compliance evidence folder, not just the channel. It's staging, but it touches consent, so it gets the full treatment. James will ask for it sooner or later."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 337.6,
+      "end_time": 343.1,
+      "text": "Exactly my thinking. I'd much rather hand it to him before he asks."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 344.9,
+      "end_time": 356.3,
+      "text": "Right, the fix itself. The migration still has to run, the audit table is a hard requirement out of the compliance review, we can't shelve it. Options."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 357.1,
+      "end_time": 374.9,
+      "text": "Honestly, the simplest option is to run it again as is, out of hours. Maintenance banner on the form at nine tonight, kick it off, it locks a table nobody is using at that hour, and however long it takes, it takes."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 376.9,
+      "end_time": 397.2,
+      "text": "I disagree, fairly strongly. This same migration has to run against production before go-live, on what will be a bigger table by September. If we brute-force it tonight we learn nothing, and we quietly book ourselves the same outage in production with real patients on the other end."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 399.1,
+      "end_time": 412.2,
+      "text": "The backfill should write in batches. Ten thousand rows per transaction, commit each batch, and then the lock is held for around a second at a time instead of an hour."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 413.8,
+      "end_time": 421.9,
+      "text": "It's maybe three hours of work to restructure, and it becomes the pattern for every migration after this one."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 423.9,
+      "end_time": 438.7,
+      "text": "I take the production point, genuinely. My worry is re-engineering under incident pressure. We rush the batching, get an off-by-one in the resume logic, and we're back on this call tomorrow with a worse mess."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 439.6,
+      "end_time": 450.2,
+      "text": "That's what the dry run is for, and the resume logic is the bit I'd test hardest, so we agree on where the risk lives."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 451.7,
+      "end_time": 470.7,
+      "text": "You're both right, so we do both, and I'll say it cleanly so there's no ambiguity later. Decision, the backfill gets rewritten with batched writes, and we still run it off-peak tonight behind a maintenance banner. Belt and braces. That is the plan of record."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 471.8,
+      "end_time": 476,
+      "text": "Deal. I'd rather review the batching than argue with it."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 478.2,
+      "end_time": 484.5,
+      "text": "Fine by me. I can have the batched version up for review by four o'clock."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 485.4,
+      "end_time": 493.8,
+      "text": "Rob, can you review by five? And I want a dry run before the real thing, not straight onto staging."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 495,
+      "end_time": 508.9,
+      "text": "Yes. I'll restore last night's staging snapshot into the scratch database this afternoon, we run the batched migration there first, and if the per-batch timing looks sane we go for real at nine."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 510.2,
+      "end_time": 517.4,
+      "text": "How long should the batched version actually take tonight? I'm trying to plan the smoke test window."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 519.5,
+      "end_time": 536.4,
+      "text": "About a hundred and forty batches at ten thousand rows, so somewhere around twenty to twenty-five minutes end to end, and crucially the form stays usable throughout because each lock lasts about a second. The banner is honestly just caution."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 538.3,
+      "end_time": 553.5,
+      "text": "On the same pass I'll also add a lock timeout to the migration itself, so if it ever blocks longer than five seconds it aborts rather than queueing the world behind it. Fail loud, not slow."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 555.1,
+      "end_time": 565.7,
+      "text": "I like that a lot, that's the guard rail that makes this a one-off. What's the resume story if it dies halfway through the batches?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 567.6,
+      "end_time": 582.4,
+      "text": "Each batch records the last migrated ID in a checkpoint table, so a re-run picks up where it left off instead of starting over or double-writing. That's the piece Rob should kick hardest in review."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 583.8,
+      "end_time": 593.9,
+      "text": "I will. I'll write a test on the snapshot that kills it mid-batch and prove the resume, because that's the scenario that scares me."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 595,
+      "end_time": 602.6,
+      "text": "Perfect. Priya, tonight, can you be around at half nine for a smoke test once the migration finishes?"
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 603.4,
+      "end_time": 619.5,
+      "text": "I can. Smoke test at half nine, consent submit and read on staging, plus a spot check that the audit rows landed for my test submissions. Then the full consent regression pack first thing tomorrow, results before standup."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 621.2,
+      "end_time": 638.5,
+      "text": "That works. Comms, before I forget. Maya needs to know, because Sofia's team have been poking around staging for the onboarding preview, and James gets a line because the word consent is involved and I'd rather he hears it from us."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 640,
+      "end_time": 645.5,
+      "text": "Agreed on James, he's allergic to surprises. Are we telling Sofia's side directly?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 647.6,
+      "end_time": 661.5,
+      "text": "I'll give Maya the summary and she can pass it on in this afternoon's touchpoint. One incident, staging only, no data lost pending your reconciliation, permanent fix tonight. Client comms stay through Maya."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 663.6,
+      "end_time": 672.4,
+      "text": "Good. And my two o'clock panel session goes ahead as planned then? The form's up and the migration isn't until nine."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 673.3,
+      "end_time": 681.8,
+      "text": "Yes, run it. Nothing the panel does this afternoon touches tonight's window. Rob, one more for you, the incident note."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 683.7,
+      "end_time": 696,
+      "text": "Yeah, I'll write it. Blameless format, timeline, root cause, what we changed, lessons. Draft by end of day while it's fresh, and I'll link Priya's reconciliation once she's done."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 696.7,
+      "end_time": 712.4,
+      "text": "And for the record, the root cause in one sentence. The audit-log migration held a table lock on consent_events for the length of an unbatched backfill, which blocked all consent writes for about fifty minutes. Nothing mysterious."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 714.5,
+      "end_time": 729.2,
+      "text": "With the contributing factor that staging data is thirty-five times bigger than dev data, which is why nobody saw it coming locally. That deserves its own line in the note, test migrations against production-sized data."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 730.8,
+      "end_time": 745.6,
+      "text": "Put both in. One more angle before we close. The pen-test window opens Monday and they'll be working on staging. I do not want them tripping over a half-migrated database or a surprise maintenance banner."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 746.9,
+      "end_time": 754.1,
+      "text": "By Monday it's finished or it's rolled back clean, the checkpoint design gives us that either way."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 755.6,
+      "end_time": 769.1,
+      "text": "And the banner tonight, who writes the words? It should say scheduled maintenance, nine until half past, in plain English. Not incident language, the panel members sometimes log in at odd hours."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 771.2,
+      "end_time": 776.7,
+      "text": "I'll draft it with the migration change, you can red-pen it this afternoon."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 778.8,
+      "end_time": 781.8,
+      "text": "Deal, send it over with the review."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 783.7,
+      "end_time": 793.4,
+      "text": "Right, recap, owners and times, shout if I've got anything wrong. Aisha, batched rewrite with the lock timeout and checkpointing, review-ready by four."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 795,
+      "end_time": 806.8,
+      "text": "Rob, review by five, snapshot dry run with the kill test late afternoon, real migration at nine tonight, incident note and banner text drafted by end of day."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 808,
+      "end_time": 820.6,
+      "text": "And me, reconciliation of the outage window this morning into the evidence folder, panel session at two as planned, smoke test at half nine tonight, full regression before standup tomorrow."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 821.9,
+      "end_time": 833.7,
+      "text": "And me, synthetic checks on consent submit and read with alerting, today, plus the summary to Maya and the heads-up to James within the hour. Anything we've missed?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 835.7,
+      "end_time": 847.9,
+      "text": "Only that batching should become the house standard for every migration, but that's a conversation for a calmer day. I'll write it up and bring it to a retro."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 849.3,
+      "end_time": 859.4,
+      "text": "Do that, it deserves the airtime. Okay, thirteen minutes, not bad for a fifty-minute outage. Thanks all, and Priya, genuinely, good catch this morning."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 861.4,
+      "end_time": 867.3,
+      "text": "That's what I'm here for. I'd still rather the robots caught it first, mind."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 868.6,
+      "end_time": 872,
+      "text": "By tonight they will. Right, back to it."
+    }
+  ]
+}
