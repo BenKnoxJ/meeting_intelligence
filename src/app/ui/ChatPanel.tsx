@@ -141,37 +141,74 @@ function AnswerCard({ x }: { x: Exchange }) {
   );
 }
 
+function BriefSection<T>({
+  label,
+  items,
+  render,
+}: {
+  label: string;
+  items: T[];
+  render: (item: T, i: number) => React.ReactNode;
+}) {
+  const [showAll, setShowAll] = useState(false);
+  if (items.length === 0) return null;
+  const visible = showAll ? items : items.slice(0, 5);
+  return (
+    <div className="border-t pt-3">
+      <p className="text-xs font-semibold uppercase tracking-wider text-foreground-muted">
+        {label} <span className="font-normal">· {items.length}</span>
+      </p>
+      <ul className="mt-2 flex flex-col gap-1.5 text-sm leading-relaxed">
+        {visible.map((item, i) => (
+          <li key={i} className="flex gap-2.5">
+            <span className="select-none font-mono text-xs leading-6 text-accent">{i + 1}</span>
+            <span className="min-w-0">{render(item, i)}</span>
+          </li>
+        ))}
+      </ul>
+      {items.length > 5 && (
+        <button
+          onClick={() => setShowAll(!showAll)}
+          className="mt-2 text-xs text-accent hover:underline"
+        >
+          {showAll ? "Show fewer" : `Show all ${items.length}`}
+        </button>
+      )}
+    </div>
+  );
+}
+
 function MeetingBrief({ meeting }: { meeting: MeetingRow }) {
   if (!meeting.summary) return null;
   return (
-    <div className="mx-auto w-full max-w-2xl rounded-xl border bg-surface p-4 shadow-[var(--surface-shadow)]">
-      <p className="text-xs font-semibold uppercase tracking-widest text-foreground-muted">
-        Meeting brief
-      </p>
-      <p className="mt-2 text-sm leading-relaxed">{meeting.summary}</p>
-      {meeting.decisions.length > 0 && (
-        <div className="mt-3">
-          <p className="text-xs font-semibold text-foreground-muted">Decisions</p>
-          <ul className="mt-1 list-disc pl-5 text-sm leading-relaxed">
-            {meeting.decisions.map((d, i) => (
-              <li key={i}>{d}</li>
-            ))}
-          </ul>
-        </div>
-      )}
-      {meeting.action_items.length > 0 && (
-        <div className="mt-3">
-          <p className="text-xs font-semibold text-foreground-muted">Action items</p>
-          <ul className="mt-1 flex flex-col gap-1 text-sm leading-relaxed">
-            {meeting.action_items.map((a, i) => (
-              <li key={i}>
-                <span className="font-medium">{a.owner}</span> — {a.item}
-                {a.due && <span className="text-foreground-muted"> · {a.due}</span>}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+    <div className="mx-auto flex w-full max-w-2xl flex-col gap-3 rounded-xl border bg-surface p-4 shadow-[var(--surface-shadow)]">
+      <div className="flex items-baseline justify-between gap-3">
+        <p className="text-xs font-semibold uppercase tracking-widest text-foreground-muted">
+          Meeting brief
+        </p>
+        {meeting.held_at && (
+          <p className="font-mono text-xs text-foreground-muted">
+            {new Date(meeting.held_at).toLocaleDateString("en-GB", {
+              weekday: "long",
+              day: "numeric",
+              month: "long",
+              timeZone: "UTC",
+            })}
+          </p>
+        )}
+      </div>
+      <p className="text-sm leading-relaxed">{meeting.summary}</p>
+      <BriefSection label="Decisions" items={meeting.decisions} render={(d) => d} />
+      <BriefSection
+        label="Action items"
+        items={meeting.action_items}
+        render={(a) => (
+          <>
+            <span className="font-medium">{a.owner}</span> — {a.item}
+            {a.due && <span className="text-foreground-muted"> · {a.due}</span>}
+          </>
+        )}
+      />
     </div>
   );
 }
@@ -182,12 +219,14 @@ export function ChatPanel({
   hasMeetings,
   scoped,
   onAsk,
+  onNewChat,
 }: {
   exchanges: Exchange[];
   busy: boolean;
   hasMeetings: boolean;
   scoped: MeetingRow | null;
   onAsk: (question: string) => void;
+  onNewChat: () => void;
 }) {
   const [draft, setDraft] = useState("");
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -207,7 +246,18 @@ export function ChatPanel({
   return (
     <section className="flex min-h-0 flex-1 flex-col">
       <div ref={scrollRef} className="flex-1 space-y-6 overflow-y-auto p-5 md:p-8">
-        {scoped && <MeetingBrief meeting={scoped} />}
+        {exchanges.length > 0 && (
+          <div className="mx-auto flex max-w-2xl justify-end">
+            <button
+              onClick={onNewChat}
+              disabled={busy}
+              className="text-xs text-foreground-muted transition-colors hover:text-accent"
+            >
+              New chat
+            </button>
+          </div>
+        )}
+        {scoped && <MeetingBrief key={scoped.id} meeting={scoped} />}
         {exchanges.length === 0 && (
           <div className="mx-auto max-w-md pt-12 text-center">
             <h2 className="text-lg font-semibold">Ask your meetings anything</h2>

@@ -5,6 +5,10 @@ What changed and when. The reasoning behind decisions lives in [docs/decisions](
 ## Unreleased
 
 ### Added
+- Add a meeting with two tabs: upload a file (JSON or Teams VTT) or paste a transcript (JSON, VTT, or plain "Name: text" lines with a title); everything is normalised into one shape before ingestion, with timestamps estimated from speaking pace when there are none
+- Search box over the meetings list, matching titles and people
+- The chat is saved in the browser and survives a refresh, with a New chat button
+- Meeting briefs restructured: dated header, numbered sections with counts, long lists collapsed
 - Meeting records: summary, decisions and action items extracted at upload, stored with the meeting and shown as a brief when a meeting is selected; a backfill command fills them in for existing meetings
 - Chat memory within a session, so follow up questions like "who owns that?" work
 - Meeting dates on every source and today's date in the prompt, so questions about when things happened work

@@ -8,8 +8,32 @@ import { MeetingsPanel, type MeetingRow } from "./ui/MeetingsPanel";
 export default function Home() {
   const [meetings, setMeetings] = useState<MeetingRow[]>([]);
   const [scope, setScope] = useState<number | null>(null);
-  const [exchanges, setExchanges] = useState<Exchange[]>([]);
+  const [exchanges, setExchanges] = useState<Exchange[]>(() => {
+    // Restored synchronously so the save effect can never race it (React
+    // StrictMode runs effects twice in dev). Only finished exchanges count.
+    if (typeof window === "undefined") return [];
+    try {
+      const saved = JSON.parse(localStorage.getItem("meeting-intelligence-chat") ?? "[]");
+      return Array.isArray(saved)
+        ? saved.filter((x) => x && typeof x.question === "string" && (x.answer !== undefined || x.error))
+        : [];
+    } catch {
+      return [];
+    }
+  });
   const [busy, setBusy] = useState(false);
+
+  // The conversation lives in this browser only. Nothing on the server.
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        "meeting-intelligence-chat",
+        JSON.stringify(exchanges.filter((x) => x.answer !== undefined || x.error).slice(-50)),
+      );
+    } catch {
+      // storage full or blocked: the chat still works, it just won't persist
+    }
+  }, [exchanges]);
 
   const [listFailed, setListFailed] = useState(false);
 
@@ -96,6 +120,7 @@ export default function Home() {
           hasMeetings={meetings.length > 0}
           scoped={scopedMeeting ?? null}
           onAsk={ask}
+          onNewChat={() => setExchanges([])}
         />
       </main>
     </div>
