@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export interface MeetingRow {
   id: number;
@@ -59,6 +59,15 @@ export function MeetingsPanel({
       setUploading(false);
     }
   }
+
+  useEffect(() => {
+    if (!adding) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setAdding(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [adding]);
 
   const needsTitle = pasted.trim().length > 0 && !pasted.trim().startsWith("{") && !pasteTitle.trim();
 
@@ -166,6 +175,7 @@ export function MeetingsPanel({
           >
           <div
             role="dialog"
+            aria-modal="true"
             aria-label="Add a meeting"
             className="flex w-full max-w-md flex-col gap-3 rounded-xl border bg-surface p-4 shadow-[var(--surface-shadow)]"
           >

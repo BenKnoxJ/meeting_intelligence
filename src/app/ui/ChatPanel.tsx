@@ -108,7 +108,7 @@ function AnswerCard({ x }: { x: Exchange }) {
         <div className="mt-3 flex flex-col gap-2">
           <button
             onClick={() => setShowSources(!showSources)}
-            aria-expanded={showSources}
+            aria-expanded={showSources || open !== null}
             className="self-start text-xs text-foreground-muted transition-colors hover:text-accent"
           >
             Sources · {citations.length} {showSources ? "▾" : "▸"}
