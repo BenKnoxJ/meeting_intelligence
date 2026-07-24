@@ -5,6 +5,11 @@ What changed and when. The reasoning behind decisions lives in [docs/decisions](
 ## Unreleased
 
 ### Added
+- Meeting records: summary, decisions and action items extracted at upload, stored with the meeting and shown as a brief when a meeting is selected; a backfill command fills them in for existing meetings
+- Chat memory within a session, so follow up questions like "who owns that?" work
+- Meeting dates on every source and today's date in the prompt, so questions about when things happened work
+- Inline citation numbers are now clickable badges that open the quoted excerpt
+- Transcripts can be pasted in as well as uploaded
 - Demo data pack: ten fictional meetings in platform-export style (a digital health consultancy delivering a patient app for a pharma client), with recurring people and decision threads that run across meetings
 - Two break-test files for trying to break the upload: a malformed transcript and a forged-speaker attempt
 - Seeding loads seven of the demo meetings alongside the sample fixtures; three are kept aside for manual upload demos

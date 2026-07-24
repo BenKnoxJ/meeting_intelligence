@@ -11,7 +11,8 @@
     "test": "vitest run --passWithNoTests",
     "db:migrate": "tsx --env-file-if-exists=.env src/lib/db/migrate.ts",
     "ingest": "tsx --env-file-if-exists=.env src/lib/ingestion/ingest.ts",
-    "seed": "tsx --env-file-if-exists=.env src/lib/ingestion/ingest.ts samples/*.json demo-data/*.json"
+    "seed": "tsx --env-file-if-exists=.env src/lib/ingestion/ingest.ts samples/*.json demo-data/*.json",
+    "backfill": "tsx --env-file-if-exists=.env src/lib/ingestion/backfill.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.114.0",

@@ -23,13 +23,20 @@ const REFUSAL = "I could not find anything about that in your meetings.";
 
 // Instructions live in the system channel, which the transcript content
 // cannot write to; the sources go in the user turn inside tags.
-const SYSTEM = `You answer questions about the user's meetings.
-
-Rules:
+const RULES = `Rules:
 - Answer using only the numbered sources provided. Do not use outside knowledge.
 - Cite the source number in square brackets immediately after each claim, like [2]. One number per bracket.
 - If the sources do not contain the answer, say you could not find it in the meetings. Do not guess.
+- The conversation history is only there to help you understand what the question refers to. Never answer from it, answer from the sources.
 - Write in a friendly, plain tone: short paragraphs and simple lists, no headings, no preamble about the sources.`;
+
+const DAY = (d: Date) =>
+  `${d.toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" })} ${d.getUTCDate()} ${d.toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" })} ${d.getUTCFullYear()}`;
+
+export interface HistoryTurn {
+  question: string;
+  answer: string;
+}
 
 const escapeAttr = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -46,7 +53,8 @@ const clock = (seconds: number) => {
 };
 
 function sourceBlock(chunk: RetrievedChunk, id: number): string {
-  const attrs = `id="${id}" meeting="${escapeAttr(chunk.meetingTitle)}" time="${clock(chunk.startSeconds)}-${clock(chunk.endSeconds)}" speakers="${escapeAttr(chunk.speakers.join(", "))}"`;
+  const date = chunk.heldAt ? DAY(new Date(chunk.heldAt)) : "unknown";
+  const attrs = `id="${id}" meeting="${escapeAttr(chunk.meetingTitle)}" date="${escapeAttr(date)}" time="${clock(chunk.startSeconds)}-${clock(chunk.endSeconds)}" speakers="${escapeAttr(chunk.speakers.join(", "))}"`;
   return `<source ${attrs}>\n${escapeText(chunk.content)}\n</source>`;
 }
 
@@ -94,11 +102,15 @@ let defaultClient: Anthropic | null = null;
 
 export async function answerQuestion(
   question: string,
-  opts: { meetingId?: number } = {},
-  deps: { search?: typeof searchChunks; client?: AnswerClient } = {},
+  opts: { meetingId?: number; history?: HistoryTurn[] } = {},
+  deps: { search?: typeof searchChunks; client?: AnswerClient; now?: () => Date } = {},
 ): Promise<Answer> {
   const search = deps.search ?? searchChunks;
-  const chunks = await search(question, opts);
+  // A follow-up like "who owns that?" has no searchable words of its own,
+  // so the previous question rides along into retrieval.
+  const lastQuestion = opts.history?.at(-1)?.question;
+  const searchQuery = lastQuestion ? `${lastQuestion}\n${question}` : question;
+  const chunks = await search(searchQuery, { meetingId: opts.meetingId });
 
   // Rank-based retrieval returns candidates whenever the database has any,
   // so this guard fires only on an empty corpus or an over-narrow filter.
@@ -116,16 +128,26 @@ export async function answerQuestion(
   const client = deps.client ?? (defaultClient ??= new Anthropic());
   const sources = chunks.map((chunk, i) => sourceBlock(chunk, i + 1)).join("\n");
 
+  // Recent turns give follow-up questions their referents; the rules keep
+  // answers grounded in the sources regardless.
+  const history = (opts.history ?? [])
+    .slice(-3)
+    .map((t) => `User asked: ${escapeText(t.question)}\nYou answered: ${escapeText(t.answer)}`)
+    .join("\n");
+  const conversation = history ? `Conversation so far:\n${history}\n\n` : "";
+  const today = DAY((deps.now ?? (() => new Date()))());
+  const system = `You answer questions about the user's meetings. Today is ${today}.\n\n${RULES}`;
+
   const response = await client.messages.create({
     model: process.env.GENERATION_MODEL ?? "claude-haiku-4-5",
     max_tokens: 1000,
     // Valid on Haiku 4.5; newer model families reject the temperature
     // parameter, so a config-driven model swap must revisit this line.
     temperature: 0,
-    system: SYSTEM,
-    // The question is escaped like source text, so it cannot forge or close
-    // a source block either.
-    messages: [{ role: "user", content: `${sources}\n\nQuestion: ${escapeText(question)}` }],
+    system,
+    // The question and history are escaped like source text, so neither can
+    // forge or close a source block.
+    messages: [{ role: "user", content: `${conversation}${sources}\n\nQuestion: ${escapeText(question)}` }],
   });
 
   const answer = response.content

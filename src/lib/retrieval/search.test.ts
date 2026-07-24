@@ -5,6 +5,7 @@ type Row = {
   id: number;
   meeting_id: number;
   title: string;
+  held_at: string | null;
   chunk_index: number;
   speakers: string[];
   start_seconds: number;
@@ -17,6 +18,7 @@ function row(id: number, overrides: Partial<Row> = {}): Row {
     id,
     meeting_id: 1,
     title: "Product Sync",
+    held_at: "2026-07-14T09:30:00.000Z",
     chunk_index: id,
     speakers: ["Sarah Chen"],
     start_seconds: id * 10,
@@ -134,6 +136,7 @@ describe("searchChunks", () => {
       meetingId: 1,
       chunkIndex: 9,
       meetingTitle: "Postmortem",
+      heldAt: "2026-07-14T09:30:00.000Z",
       speakers: ["Ana", "Dev"],
       startSeconds: 30,
       endSeconds: 55,

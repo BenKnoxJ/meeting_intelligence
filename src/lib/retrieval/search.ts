@@ -17,6 +17,7 @@ export interface RetrievedChunk {
   chunkId: number;
   meetingId: number;
   meetingTitle: string;
+  heldAt: string | null;
   chunkIndex: number;
   speakers: string[];
   startSeconds: number;
@@ -29,6 +30,7 @@ interface Row {
   id: number;
   meeting_id: number;
   title: string;
+  held_at: string | null;
   chunk_index: number;
   speakers: string[];
   start_seconds: number;
@@ -55,14 +57,14 @@ export async function searchChunks(
   // condition so one query shape serves the filtered and unfiltered case.
   const [vectorRows, keywordRows] = (await Promise.all([
     sql`
-      select c.id, c.meeting_id, m.title, c.chunk_index, c.speakers,
+      select c.id, c.meeting_id, m.title, m.held_at, c.chunk_index, c.speakers,
              c.start_seconds, c.end_seconds, c.content
       from chunks c join meetings m on m.id = c.meeting_id
       where (${meetingId}::int is null or c.meeting_id = ${meetingId})
       order by c.embedding <=> ${vec}::vector
       limit ${ARM_LIMIT}`,
     sql`
-      select c.id, c.meeting_id, m.title, c.chunk_index, c.speakers,
+      select c.id, c.meeting_id, m.title, m.held_at, c.chunk_index, c.speakers,
              c.start_seconds, c.end_seconds, c.content
       from chunks c join meetings m on m.id = c.meeting_id
       where c.content_tsv @@ websearch_to_tsquery('english', ${q})
@@ -89,6 +91,7 @@ export async function searchChunks(
       chunkId: row.id,
       meetingId: row.meeting_id,
       meetingTitle: row.title,
+      heldAt: row.held_at == null ? null : new Date(row.held_at as string | Date).toISOString(),
       chunkIndex: row.chunk_index,
       speakers: row.speakers,
       startSeconds: row.start_seconds,

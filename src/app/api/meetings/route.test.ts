@@ -28,11 +28,21 @@ beforeEach(() => {
 
 describe("GET /api/meetings", () => {
   it("lists meetings with their chunk counts", async () => {
-    holder.rows = () => Promise.resolve([{ id: 1, title: "Product Sync", chunk_count: 4, participants: [] }]);
+    holder.rows = () => Promise.resolve([{ id: 1, title: "Product Sync", chunk_count: 4, participants: [], summary: "Roadmap agreed.", decisions: '["Dashboard first"]', action_items: [] }]);
     const res = await GET();
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({
-      meetings: [{ id: 1, title: "Product Sync", chunk_count: 4, participants: [] }],
+      meetings: [
+        {
+          id: 1,
+          title: "Product Sync",
+          chunk_count: 4,
+          participants: [],
+          summary: "Roadmap agreed.",
+          decisions: ["Dashboard first"],
+          action_items: [],
+        },
+      ],
     });
   });
 
@@ -56,11 +66,12 @@ describe("GET /api/meetings", () => {
   it("parses participants when the database hands them back as a string", async () => {
     holder.rows = () =>
       Promise.resolve([
-        { id: 1, title: "Sync", chunk_count: 4, participants: '[{"name":"Sarah Chen","email":null}]' },
+        { id: 1, title: "Sync", chunk_count: 4, participants: '[{"name":"Sarah Chen","email":null}]', summary: null, decisions: [], action_items: "{broken" },
       ]);
     const res = await GET();
     const { meetings } = await res.json();
     expect(meetings[0].participants).toEqual([{ name: "Sarah Chen", email: null }]);
+    expect(meetings[0].action_items).toEqual([]);
   });
 });
 

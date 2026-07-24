@@ -34,3 +34,10 @@ CREATE TABLE IF NOT EXISTS chunks (
 -- Keyword search index and vector similarity index for hybrid retrieval.
 CREATE INDEX IF NOT EXISTS chunks_tsv_idx ON chunks USING gin (content_tsv);
 CREATE INDEX IF NOT EXISTS chunks_embedding_idx ON chunks USING hnsw (embedding vector_cosine_ops);
+
+-- Meeting record extracted at ingest: summary, decisions, action items.
+-- Nullable summary doubles as the "extraction pending/failed" marker so the
+-- upload path never depends on the intelligence layer succeeding.
+ALTER TABLE meetings ADD COLUMN IF NOT EXISTS summary text;
+ALTER TABLE meetings ADD COLUMN IF NOT EXISTS decisions jsonb NOT NULL DEFAULT '[]';
+ALTER TABLE meetings ADD COLUMN IF NOT EXISTS action_items jsonb NOT NULL DEFAULT '[]';
