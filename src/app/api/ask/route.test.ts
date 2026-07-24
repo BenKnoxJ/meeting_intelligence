@@ -70,7 +70,7 @@ describe("POST /api/ask", () => {
   });
 
   it("rejects a meeting filter that is not a whole number instead of widening scope", async () => {
-    for (const bad of ["1", 3.5, {}]) {
+    for (const bad of ["1", 3.5, {}, 0, -5]) {
       const res = await POST(ask({ question: "q", meetingId: bad }));
       expect(res.status).toBe(400);
       expect((await res.json()).error).toMatch(/meeting/i);

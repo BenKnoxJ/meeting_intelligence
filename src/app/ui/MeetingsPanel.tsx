@@ -34,9 +34,9 @@ export function MeetingsPanel({
       const form = new FormData();
       form.append("file", file);
       const res = await fetch("/api/meetings", { method: "POST", body: form });
-      const body = await res.json();
-      if (!res.ok) {
-        setError(body.error ?? "Upload failed. Try again.");
+      const body = await res.json().catch(() => null);
+      if (!res.ok || !body) {
+        setError(body?.error ?? "Upload failed. Try again.");
         return;
       }
       onUploaded();

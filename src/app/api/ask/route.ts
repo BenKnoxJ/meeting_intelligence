@@ -16,8 +16,11 @@ export async function POST(req: Request) {
   // A wrong-typed filter is refused rather than silently widened to all
   // meetings — the wrong failure mode for a scope filter.
   const rawMeetingId = body?.meetingId;
-  if (rawMeetingId !== undefined && !Number.isInteger(rawMeetingId)) {
-    return NextResponse.json({ error: "The meeting filter must be a whole number." }, { status: 400 });
+  if (rawMeetingId !== undefined && (!Number.isInteger(rawMeetingId) || (rawMeetingId as number) < 1)) {
+    return NextResponse.json(
+      { error: "The meeting filter must be a positive whole number." },
+      { status: 400 },
+    );
   }
   const meetingId = rawMeetingId as number | undefined;
 
