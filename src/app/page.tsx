@@ -37,13 +37,13 @@ export default function Home() {
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ question, meetingId: scope ?? undefined }),
       });
-      const body = await res.json();
+      const body = await res.json().catch(() => null);
       setExchanges((prev) =>
         prev.map((x, i) =>
           i === prev.length - 1
-          ? res.ok
+          ? res.ok && body
             ? { question, ...body }
-            : { question, error: body.error ?? "The answer service had a problem. Try again." }
+            : { question, error: body?.error ?? "The answer service had a problem. Try again." }
           : x,
         ),
       );
