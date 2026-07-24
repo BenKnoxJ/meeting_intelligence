@@ -19,7 +19,7 @@ _(to be completed: diagram plus a walkthrough of the pipeline, ingest to retriev
 How each part of the pipeline works and why it was built that way. The alternatives considered for each choice are in the [decision records](./docs/decisions).
 
 ### Chunking
-_(to be completed)_
+Transcripts are grouped into speaker turns, then packed into chunks of around 1000 characters. Chunks don't split mid sentence where possible (a single sentence longer than a whole chunk still has to be cut). Each new chunk starts with the last thing said in the previous one so context isn't lost at the boundary, unless that turn is too long to be worth repeating. Speaker names are written into the chunk text so the model can see who said what. The full reasoning and the alternatives I considered are in [ADR 011](./docs/decisions/0011-chunking-strategy.md).
 
 ### Embedding model
 _(to be completed)_
@@ -70,6 +70,8 @@ For reviews I used a workflow I already trust in production and that has proven 
 Nothing merges until the chain has passed it, and I do every merge myself. This is how I keep the code to a consistent standard. The standard is written into the agents checklists and gets applied to every PR the same way, it never depends on me being sharp at 11pm.
 
 It earned its keep straight away. On PR 1 Critic found two real bugs before merge, an email field that rejected null values and an empty participants list that skipped its fallback. I fixed both with tests on the same PR, and Sentinel verified the fixes before it approved. The whole exchange is in the PR history.
+
+Nothing gets committed on trust either. Before each commit, a separate review agent with no context on how the code was written reads the full change and reports what it finds, and I review and sign off every document and decision record myself before it goes in. The PR chain then runs on top of that.
 
 ## What I'd do differently with more time
 
