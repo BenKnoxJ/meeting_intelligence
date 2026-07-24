@@ -132,6 +132,7 @@ describe("searchChunks", () => {
     expect(result).toMatchObject({
       chunkId: 9,
       meetingId: 1,
+      chunkIndex: 9,
       meetingTitle: "Postmortem",
       speakers: ["Ana", "Dev"],
       startSeconds: 30,
