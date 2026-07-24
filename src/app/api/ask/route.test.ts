@@ -47,14 +47,14 @@ describe("POST /api/ask", () => {
     const res = await POST(ask({ question: "what was decided?", meetingId: 3 }));
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual(anAnswer);
-    expect(seen).toEqual([["what was decided?", { meetingId: 3 }]]);
+    expect(seen).toEqual([["what was decided?", { meetingId: 3, history: undefined }]]);
   });
 
   it("asks across all meetings when no filter is given", async () => {
     const seen: unknown[][] = [];
     holder.answerQuestion = (...args) => (seen.push(args), Promise.resolve(anAnswer));
     await POST(ask({ question: "q" }));
-    expect(seen).toEqual([["q", { meetingId: undefined }]]);
+    expect(seen).toEqual([["q", { meetingId: undefined, history: undefined }]]);
   });
 
   it("rejects a blank question", async () => {
@@ -74,6 +74,25 @@ describe("POST /api/ask", () => {
       const res = await POST(ask({ question: "q", meetingId: bad }));
       expect(res.status).toBe(400);
       expect((await res.json()).error).toMatch(/meeting/i);
+    }
+  });
+
+  it("forwards bounded history and rejects malformed history", async () => {
+    const seen: unknown[][] = [];
+    holder.answerQuestion = (...args) => (seen.push(args), Promise.resolve(anAnswer));
+    const history = [{ question: "a?", answer: "b." }];
+    await POST(ask({ question: "q", history }));
+    expect(seen[0][1]).toEqual({ meetingId: undefined, history });
+
+    for (const bad of [
+      [{ question: 1, answer: "x" }],
+      Array(7).fill({ question: "a", answer: "b" }),
+      "nope",
+      [{ question: "x".repeat(2001), answer: "b" }],
+      [{ question: "a", answer: "x".repeat(6001) }],
+    ]) {
+      const res = await POST(ask({ question: "q", history: bad }));
+      expect(res.status).toBe(400);
     }
   });
 

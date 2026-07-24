@@ -8,6 +8,9 @@ export interface MeetingRow {
   held_at: string | null;
   participants: Array<{ name: string; email: string | null }>;
   chunk_count: number;
+  summary: string | null;
+  decisions: string[];
+  action_items: Array<{ owner: string; item: string; due: string | null }>;
 }
 
 export function MeetingsPanel({
@@ -26,6 +29,8 @@ export function MeetingsPanel({
   const fileInput = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [pasting, setPasting] = useState(false);
+  const [pasted, setPasted] = useState("");
 
   async function upload(file: File) {
     setUploading(true);
@@ -122,6 +127,46 @@ export function MeetingsPanel({
         >
           {uploading ? "Storing transcript…" : "Upload a transcript (.json)"}
         </button>
+        {pasting ? (
+          <div className="flex flex-col gap-2">
+            <textarea
+              value={pasted}
+              onChange={(e) => setPasted(e.target.value)}
+              rows={5}
+              aria-label="Paste a transcript"
+              placeholder="Paste the transcript JSON here"
+              className="rounded-lg border bg-background p-3 font-mono text-xs"
+            />
+            <div className="flex gap-2">
+              <button
+                onClick={() => {
+                  const text = pasted.trim();
+                  if (!text) return;
+                  upload(new File([text], "pasted-transcript.json", { type: "application/json" }));
+                  setPasted("");
+                  setPasting(false);
+                }}
+                disabled={uploading || !pasted.trim()}
+                className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-contrast disabled:opacity-50"
+              >
+                Add transcript
+              </button>
+              <button
+                onClick={() => setPasting(false)}
+                className="rounded-lg border px-4 py-2 text-sm text-foreground-muted"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        ) : (
+          <button
+            onClick={() => setPasting(true)}
+            className="text-left text-xs text-foreground-muted hover:text-accent"
+          >
+            …or paste a transcript instead
+          </button>
+        )}
         {error && (
           <p role="alert" className="rounded-lg bg-danger-soft p-3 text-sm text-danger">
             {error}

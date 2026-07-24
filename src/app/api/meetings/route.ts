@@ -18,9 +18,9 @@ export function declaredOversized(contentLength: string | null): boolean {
   return Number.isFinite(declared) && declared > MAX_UPLOAD_BYTES + 64 * 1024;
 }
 
-// The jsonb column can come back as a string depending on the driver's type
-// handling; one unreadable row loses its participants, not the whole list.
-function parseParticipants(value: unknown): unknown {
+// A jsonb column can come back as a string depending on the driver's type
+// handling; one unreadable value degrades to empty, not a failed list.
+function parseJsonb(value: unknown): unknown {
   if (typeof value !== "string") return value ?? [];
   try {
     return JSON.parse(value);
@@ -33,11 +33,17 @@ export async function GET() {
   try {
     const sql = db();
     const rows = await sql`
-      select m.id, m.title, m.held_at, m.participants, count(c.id)::int as chunk_count
+      select m.id, m.title, m.held_at, m.participants, m.summary, m.decisions, m.action_items,
+             count(c.id)::int as chunk_count
       from meetings m left join chunks c on c.meeting_id = m.id
       group by m.id
       order by m.created_at desc`;
-    const meetings = rows.map((m) => ({ ...m, participants: parseParticipants(m.participants) }));
+    const meetings = rows.map((m) => ({
+      ...m,
+      participants: parseJsonb(m.participants),
+      decisions: parseJsonb(m.decisions),
+      action_items: parseJsonb(m.action_items),
+    }));
     return NextResponse.json({ meetings });
   } catch (err) {
     console.error("meetings list failed:", err);

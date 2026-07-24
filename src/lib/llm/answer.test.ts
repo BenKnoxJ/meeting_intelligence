@@ -11,6 +11,7 @@ function chunk(id: number, overrides: Partial<RetrievedChunk> = {}): RetrievedCh
     chunkId: id,
     meetingId: 1,
     meetingTitle: "Product Sync",
+    heldAt: "2026-07-14T09:30:00.000Z",
     chunkIndex: id,
     speakers: ["Sarah Chen"],
     startSeconds: 60,
@@ -77,8 +78,8 @@ describe("answerQuestion", () => {
     ]);
     await answerQuestion("what was decided?", {}, { search, client });
     const user = calls[0].messages[0].content;
-    expect(user).toContain('<source id="1" meeting="Product Sync" time="1:00-2:05" speakers="Sarah Chen">');
-    expect(user).toContain('<source id="2" meeting="Postmortem" time="0:00-1:05" speakers="Ana, Dev">');
+    expect(user).toContain('<source id="1" meeting="Product Sync" date="Tuesday 14 July 2026" time="1:00-2:05" speakers="Sarah Chen">');
+    expect(user).toContain('<source id="2" meeting="Postmortem" date="Tuesday 14 July 2026" time="0:00-1:05" speakers="Ana, Dev">');
     expect(user).toContain("chunk 1 content");
     expect(user.trim().endsWith("Question: what was decided?")).toBe(true);
   });
@@ -212,6 +213,52 @@ describe("answerQuestion", () => {
     const { client: normal } = fakeModel();
     const complete = await answerQuestion("q", {}, { search, client: normal });
     expect(complete.truncated).toBe(false);
+  });
+
+  it("labels each source with its meeting date and tells the model today's date", async () => {
+    const { client, calls } = fakeModel();
+    const { search } = fakeSearch([chunk(1), chunk(2, { heldAt: null })]);
+    await answerQuestion("q", {}, { search, client, now: () => new Date("2026-07-24T12:00:00Z") });
+    const user = calls[0].messages[0].content;
+    expect(user).toContain('date="Tuesday 14 July 2026"');
+    expect(user).toContain('date="unknown"');
+    expect(calls[0].system).toContain("Today is Friday 24 July 2026.");
+  });
+
+  it("sends recent conversation turns so follow-ups make sense", async () => {
+    const { client, calls } = fakeModel();
+    const { search } = fakeSearch([chunk(1)]);
+    await answerQuestion(
+      "who owns that?",
+      { history: [{ question: "what are the action items?", answer: "Dan owns the fix. [1]" }] },
+      { search, client },
+    );
+    const user = calls[0].messages[0].content;
+    expect(user).toContain("Conversation so far");
+    expect(user).toContain("what are the action items?");
+    expect(user).toContain("Dan owns the fix.");
+    expect(user.indexOf("Conversation so far")).toBeLessThan(user.indexOf("<source"));
+    expect(calls[0].system).toMatch(/conversation.*only.*understand|understand.*question/i);
+  });
+
+  it("folds the previous question into the retrieval query", async () => {
+    const { client } = fakeModel();
+    const seen: string[] = [];
+    const search = async (q: string) => (seen.push(q), [chunk(1)]);
+    await answerQuestion(
+      "who owns that?",
+      { history: [{ question: "what are the action items?", answer: "Dan owns it. [1]" }] },
+      { search: search as never, client },
+    );
+    expect(seen[0]).toContain("what are the action items?");
+    expect(seen[0]).toContain("who owns that?");
+  });
+
+  it("omits the conversation block when there is no history", async () => {
+    const { client, calls } = fakeModel();
+    const { search } = fakeSearch([chunk(1)]);
+    await answerQuestion("q", {}, { search, client });
+    expect(calls[0].messages[0].content).not.toContain("Conversation so far");
   });
 
   it("forwards the meeting filter to retrieval", async () => {

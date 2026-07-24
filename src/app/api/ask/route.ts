@@ -5,7 +5,11 @@ import { MAX_QUESTION_CHARS } from "../../../lib/limits";
 export { MAX_QUESTION_CHARS };
 
 export async function POST(req: Request) {
-  const body = (await req.json().catch(() => null)) as { question?: unknown; meetingId?: unknown } | null;
+  const body = (await req.json().catch(() => null)) as {
+    question?: unknown;
+    meetingId?: unknown;
+    history?: unknown;
+  } | null;
   const question = typeof body?.question === "string" ? body.question.trim() : "";
   if (!question) {
     return NextResponse.json({ error: "Type a question first." }, { status: 400 });
@@ -24,8 +28,30 @@ export async function POST(req: Request) {
   }
   const meetingId = rawMeetingId as number | undefined;
 
+  // Recent turns for follow-up questions: bounded in count and size so the
+  // client cannot stuff the prompt.
+  const rawHistory = body?.history;
+  let history: Array<{ question: string; answer: string }> | undefined;
+  if (rawHistory !== undefined) {
+    const valid =
+      Array.isArray(rawHistory) &&
+      rawHistory.length <= 6 &&
+      rawHistory.every(
+        (t) =>
+          t &&
+          typeof (t as { question?: unknown }).question === "string" &&
+          typeof (t as { answer?: unknown }).answer === "string" &&
+          ((t as { question: string }).question.length <= 2000) &&
+          ((t as { answer: string }).answer.length <= 6000),
+      );
+    if (!valid) {
+      return NextResponse.json({ error: "The conversation history was not readable." }, { status: 400 });
+    }
+    history = rawHistory as Array<{ question: string; answer: string }>;
+  }
+
   try {
-    return NextResponse.json(await answerQuestion(question, { meetingId }));
+    return NextResponse.json(await answerQuestion(question, { meetingId, history }));
   } catch (err) {
     // Model/API errors can carry request details; they go to the server log
     // only, never into the response body.

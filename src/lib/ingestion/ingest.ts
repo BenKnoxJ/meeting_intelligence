@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { basename } from "node:path";
 import { db } from "../db/client";
 import { embedTexts } from "../llm/embeddings";
+import { extractMeetingRecord, type MeetingRecord } from "../llm/extract";
 import { chunkTranscript } from "../transcript/chunk";
 import { parseTranscript } from "../transcript/parse";
 
@@ -17,25 +18,41 @@ export interface IngestResult {
 export async function ingestTranscript(
   raw: string,
   sourceFilename: string | null = null,
-  deps: { embed?: typeof embedTexts; sql?: ReturnType<typeof db> } = {},
+  deps: {
+    embed?: typeof embedTexts;
+    sql?: ReturnType<typeof db>;
+    extract?: typeof extractMeetingRecord;
+  } = {},
 ): Promise<IngestResult> {
   const embed = deps.embed ?? embedTexts;
+  const extract = deps.extract ?? extractMeetingRecord;
   const sql = deps.sql ?? db();
 
   const parsed = parseTranscript(raw);
   const chunks = chunkTranscript(parsed);
-  const vectors = await embed(
-    chunks.map((c) => c.content),
-    "document",
-  );
+  // Embedding and extraction run together; a failed extraction never blocks
+  // the upload, the meeting just carries an empty record.
+  const [vectors, record] = await Promise.all([
+    embed(
+      chunks.map((c) => c.content),
+      "document",
+    ),
+    extract(parsed).catch((err): MeetingRecord | null => {
+      console.error("extraction failed:", err instanceof Error ? err.message : err);
+      return null;
+    }),
+  ]);
 
   const meetingId = await sql.begin(async (tx) => {
     // postgres.js maps JS arrays to Postgres arrays, so jsonb and vector
     // columns get explicit serialization plus a cast instead.
     const [meeting] = await tx`
-      insert into meetings (title, held_at, participants, duration_seconds, source_filename)
+      insert into meetings (title, held_at, participants, duration_seconds, source_filename,
+                            summary, decisions, action_items)
       values (${parsed.title}, ${parsed.heldAt}, ${JSON.stringify(parsed.participants)}::jsonb,
-              ${parsed.durationSeconds}, ${sourceFilename})
+              ${parsed.durationSeconds}, ${sourceFilename}, ${record?.summary ?? null},
+              ${JSON.stringify(record?.decisions ?? [])}::jsonb,
+              ${JSON.stringify(record?.actionItems ?? [])}::jsonb)
       returning id
     `;
     for (const [i, chunk] of chunks.entries()) {

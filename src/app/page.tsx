@@ -39,7 +39,14 @@ export default function Home() {
       const res = await fetch("/api/ask", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ question, meetingId: scope ?? undefined }),
+        body: JSON.stringify({
+          question,
+          meetingId: scope ?? undefined,
+          history: exchanges
+            .filter((x) => x.answer && !x.error)
+            .slice(-3)
+            .map((x) => ({ question: x.question, answer: x.answer })),
+        }),
       });
       const body = await res.json().catch(() => null);
       setExchanges((prev) =>
@@ -83,7 +90,13 @@ export default function Home() {
           onScope={setScope}
           onUploaded={loadMeetings}
         />
-        <ChatPanel exchanges={exchanges} busy={busy} hasMeetings={meetings.length > 0} onAsk={ask} />
+        <ChatPanel
+          exchanges={exchanges}
+          busy={busy}
+          hasMeetings={meetings.length > 0}
+          scoped={scopedMeeting ?? null}
+          onAsk={ask}
+        />
       </main>
     </div>
   );

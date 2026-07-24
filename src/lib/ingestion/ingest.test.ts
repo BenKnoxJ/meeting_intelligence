@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { ingestTranscript } from "./ingest";
 
 type Query = { text: string; values: unknown[] };
@@ -27,6 +27,19 @@ function fakeSql(opts: { failOnChunkInsert?: boolean } = {}) {
   return { sql: sql as never, queries, beginCalls: () => beginCalls };
 }
 
+const aRecord = {
+  summary: "Roadmap agreed.",
+  decisions: ["Dashboard first"],
+  actionItems: [{ owner: "Sarah Chen", item: "Kick off migration", due: null }],
+};
+
+function fakeExtract(result: unknown = aRecord) {
+  return async () => {
+    if (result instanceof Error) throw result;
+    return result as never;
+  };
+}
+
 function fakeEmbed() {
   const calls: { texts: string[]; inputType: string }[] = [];
   const embed = async (texts: string[], inputType: "document" | "query") => {
@@ -45,7 +58,7 @@ describe("ingestTranscript", () => {
   it("writes the meeting first, then every chunk, inside a transaction", async () => {
     const { sql, queries, beginCalls } = fakeSql();
     const { embed } = fakeEmbed();
-    const result = await ingestTranscript(sampleRaw, "product-sync.json", { embed, sql });
+    const result = await ingestTranscript(sampleRaw, "product-sync.json", { embed, sql, extract: fakeExtract() });
 
     expect(result.meetingId).toBe(42);
     expect(result.title).toBe("Product Sync — Q3 Roadmap");
@@ -60,7 +73,7 @@ describe("ingestTranscript", () => {
   it("serializes participants as JSON and the embedding as a vector literal", async () => {
     const { sql, queries } = fakeSql();
     const { embed } = fakeEmbed();
-    await ingestTranscript(sampleRaw, null, { embed, sql });
+    await ingestTranscript(sampleRaw, null, { embed, sql, extract: fakeExtract() });
 
     const participants = queries[0].values[2];
     expect(typeof participants).toBe("string");
@@ -76,7 +89,7 @@ describe("ingestTranscript", () => {
   it("stores meeting_id, sequential chunk_index and integer seconds on every chunk", async () => {
     const { sql, queries } = fakeSql();
     const { embed } = fakeEmbed();
-    await ingestTranscript(sampleRaw, null, { embed, sql });
+    await ingestTranscript(sampleRaw, null, { embed, sql, extract: fakeExtract() });
     queries.slice(1).forEach((q, i) => {
       expect(q.values[0]).toBe(42);
       expect(q.values[1]).toBe(i);
@@ -88,7 +101,7 @@ describe("ingestTranscript", () => {
   it("embeds every chunk's content in order, tagged as documents", async () => {
     const { sql } = fakeSql();
     const { embed, calls } = fakeEmbed();
-    const result = await ingestTranscript(sampleRaw, null, { embed, sql });
+    const result = await ingestTranscript(sampleRaw, null, { embed, sql, extract: fakeExtract() });
     expect(calls).toHaveLength(1);
     expect(calls[0].inputType).toBe("document");
     expect(calls[0].texts).toHaveLength(result.chunkCount);
@@ -100,17 +113,48 @@ describe("ingestTranscript", () => {
     const embed = async () => {
       throw new Error("voyage down");
     };
-    await expect(ingestTranscript(sampleRaw, null, { embed, sql })).rejects.toThrow(
+    await expect(ingestTranscript(sampleRaw, null, { embed, sql, extract: fakeExtract() })).rejects.toThrow(
       "voyage down",
     );
     expect(beginCalls()).toBe(0);
     expect(queries).toHaveLength(0);
   });
 
+  it("stores the extracted record on the meeting row", async () => {
+    const { sql, queries } = fakeSql();
+    const { embed } = fakeEmbed();
+    await ingestTranscript(sampleRaw, null, { embed, sql, extract: fakeExtract() });
+    const meeting = queries[0];
+    expect(meeting.text).toContain("summary");
+    expect(meeting.values).toContain("Roadmap agreed.");
+    const decisions = meeting.values.find((v) => typeof v === "string" && (v as string).includes("Dashboard first"));
+    expect(decisions).toBeDefined();
+    const items = meeting.values.find((v) => typeof v === "string" && (v as string).includes("Kick off migration"));
+    expect(items).toBeDefined();
+  });
+
+  it("still ingests when extraction fails, with an empty record", async () => {
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const { sql, queries } = fakeSql();
+      const { embed } = fakeEmbed();
+      const result = await ingestTranscript(sampleRaw, null, {
+        embed,
+        sql,
+        extract: fakeExtract(new Error("model unavailable")),
+      });
+      expect(result.chunkCount).toBeGreaterThan(0);
+      expect(queries[0].values).not.toContain("Roadmap agreed.");
+      expect(queries[0].values.filter((v) => v === "[]")).toHaveLength(2);
+    } finally {
+      quiet.mockRestore();
+    }
+  });
+
   it("propagates a failed chunk insert out of the transaction", async () => {
     const { sql } = fakeSql({ failOnChunkInsert: true });
     const { embed } = fakeEmbed();
-    await expect(ingestTranscript(sampleRaw, null, { embed, sql })).rejects.toThrow(
+    await expect(ingestTranscript(sampleRaw, null, { embed, sql, extract: fakeExtract() })).rejects.toThrow(
       "insert failed",
     );
   });
