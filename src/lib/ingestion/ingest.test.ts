@@ -151,6 +151,24 @@ describe("ingestTranscript", () => {
     }
   });
 
+  it("refuses a transcript too large to ingest in one go", async () => {
+    const utterances = Array.from({ length: 300 }, (_, i) => ({
+      speaker: i % 2 ? "James Okafor" : "Sarah Chen",
+      start_time: i * 10,
+      end_time: i * 10 + 9,
+      text: `point ${i} ` + "budget planning detail ".repeat(40).trim(),
+    }));
+    const raw = JSON.stringify({ meeting: { title: "Marathon" }, transcript: utterances });
+    const { sql, queries } = fakeSql();
+    const { embed, calls } = fakeEmbed();
+    await expect(ingestTranscript(raw, null, { embed, sql, extract: fakeExtract() })).rejects.toThrow(
+      /too large/,
+    );
+    // Refusal happens before any paid call or database write.
+    expect(calls).toHaveLength(0);
+    expect(queries).toHaveLength(0);
+  });
+
   it("propagates a failed chunk insert out of the transaction", async () => {
     const { sql } = fakeSql({ failOnChunkInsert: true });
     const { embed } = fakeEmbed();

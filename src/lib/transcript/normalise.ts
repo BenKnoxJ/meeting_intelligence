@@ -59,11 +59,16 @@ function fromPlain(text: string): RawUtterance[] {
     const match = line.trim().match(PLAIN_LINE);
     if (!match) {
       // A wrapped line belongs to whoever was speaking; losing it silently
-      // would lose real content from the corpus.
+      // would lose real content from the corpus. But it has to read like a
+      // wrap: the previous fragment stopped mid-sentence, or this line
+      // carries on in lowercase. A capitalised standalone line after a
+      // finished sentence ("Recording stopped") is a banner, not speech.
       const last = utterances[utterances.length - 1];
-      if (last && line.trim()) {
-        last.text += ` ${line.trim()}`;
-        last.end_time = Math.round((last.end_time + line.trim().split(/\s+/).length / WORDS_PER_SECOND) * 10) / 10;
+      const trailing = line.trim();
+      const midSentence = last && !/[.!?]["')\]]?$/.test(last.text);
+      if (last && trailing && (midSentence || /^[a-z]/.test(trailing))) {
+        last.text += ` ${trailing}`;
+        last.end_time = Math.round((last.end_time + trailing.split(/\s+/).length / WORDS_PER_SECOND) * 10) / 10;
         cursor = last.end_time + 1;
       }
       continue;
@@ -103,7 +108,9 @@ export function normaliseTranscript(
   if (utterances.length < 2) {
     throw new NormaliseError(
       isVtt
-        ? "this VTT has no speaker tags — export it from Teams with speaker attribution on, or paste the transcript as lines like \"Sarah Chen: what she said\""
+        ? utterances.length === 1
+          ? "only one speaker line was recognised in this VTT — a transcript needs at least two"
+          : "this VTT has no speaker tags — export it from Teams with speaker attribution on, or paste the transcript as lines like \"Sarah Chen: what she said\""
         : "fewer than two speaker lines were recognised — supported: this app's JSON, a Teams VTT export, or lines like \"Sarah Chen: what she said\"",
     );
   }

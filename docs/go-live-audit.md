@@ -13,7 +13,7 @@ Before calling this finished I ran a full audit of the final code from four angl
 
 - The Docker quick start was broken three ways: the image build referenced a deleted folder, the database schema was never applied, and the runtime image could not apply it. The image now applies the schema on boot and the compose path was rebuilt and proven.
 - One demo domain turned out to belong to a real company's live website and another was freely registrable. All fictional domains now use reserved .example addresses that cannot exist.
-- Pasted transcripts with wrapped lines silently lost the wrapped text. Continuation lines now join the speaker above them.
+- Pasted transcripts with wrapped lines silently lost the wrapped text. Continuation lines now join the speaker above them, but only when they read like a wrap (the line above stopped mid-sentence, or the line carries on in lowercase) — standalone banners like "Recording stopped" still get dropped rather than glued onto someone's words.
 - A legal but huge paste could hang the upload for a very long time inside the rate limit pacing. Oversized transcripts are now refused up front with a plain message.
 - Upload errors rendered behind the add-meeting popup, so a failed upload looked like nothing happened. Errors now show inside the popup.
 - Reloading with a saved chat produced a console error and a visible flash. The restore is now clean.
