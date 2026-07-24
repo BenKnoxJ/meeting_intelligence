@@ -28,7 +28,8 @@ const SYSTEM = `You answer questions about the user's meetings.
 Rules:
 - Answer using only the numbered sources provided. Do not use outside knowledge.
 - Cite the source number in square brackets immediately after each claim, like [2]. One number per bracket.
-- If the sources do not contain the answer, say you could not find it in the meetings. Do not guess.`;
+- If the sources do not contain the answer, say you could not find it in the meetings. Do not guess.
+- Write in a friendly, plain tone: short paragraphs and simple lists, no headings, no preamble about the sources.`;
 
 const escapeAttr = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");

@@ -91,6 +91,8 @@ describe("answerQuestion", () => {
     expect(system).toMatch(/only.*sources/i);
     expect(system).toContain("[2]");
     expect(system).toMatch(/could not find|do not guess/i);
+    expect(system).toMatch(/plain|friendly|conversational/i);
+    expect(system).toMatch(/no headings/i);
     expect(calls[0].messages[0].role).toBe("user");
   });
 

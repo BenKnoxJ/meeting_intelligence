@@ -2,25 +2,148 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --background-tint: #f4f5fb;
+  --foreground: #14131f;
+  --foreground-muted: #5b5b6b;
+  --accent: var(--brand-accent, #4f46e5);
+  --accent-soft: color-mix(in srgb, var(--accent) 9%, transparent);
+  --accent-contrast: #ffffff;
+  --surface: #ffffff;
+  --surface-border: #e7e7f0;
+  --surface-shadow: 0 1px 2px rgba(20, 19, 31, 0.04), 0 12px 24px -12px rgba(20, 19, 31, 0.12);
+  --danger: #b3403c;
+  --danger-soft: #fdf1f0;
+  --focus-ring: var(--accent);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0b0b12;
+    --background-tint: #14131f;
+    --foreground: #f1f1f6;
+    --foreground-muted: #a3a3b5;
+    --accent: var(--brand-accent-dark, #7c76f3);
+    --accent-contrast: #0b0b12;
+    --surface: #15141f;
+    --surface-border: #2a2a3a;
+    --surface-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 24px -12px rgba(0, 0, 0, 0.5);
+    --danger: #e57d79;
+    --danger-soft: #2a1716;
   }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-background-tint: var(--background-tint);
+  --color-foreground: var(--foreground);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-contrast: var(--accent-contrast);
+  --color-surface: var(--surface);
+  --color-surface-border: var(--surface-border);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+* {
+  border-color: var(--surface-border);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), sans-serif;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), sans-serif;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* Model answers arrive as markdown; keep the rendering quiet and product-like. */
+.answer-body p {
+  margin-block: 0.5rem;
+}
+
+.answer-body p:first-child {
+  margin-block-start: 0;
+}
+
+.answer-body p:last-child {
+  margin-block-end: 0;
+}
+
+.answer-body ul,
+.answer-body ol {
+  margin-block: 0.5rem;
+  padding-inline-start: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.answer-body ul {
+  list-style: disc;
+}
+
+.answer-body ol {
+  list-style: decimal;
+}
+
+.answer-body strong {
+  font-weight: 600;
+}
+
+/* The model is told not to use headings; if one slips through it renders
+   as emphasised text, not a banner. */
+.answer-body h1,
+.answer-body h2,
+.answer-body h3,
+.answer-body h4 {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-block: 0.5rem;
+}
+
+/* The three-dot "reading" indicator while an answer is generated */
+@keyframes thinking {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+  }
+  40% {
+    opacity: 1;
+  }
+}
+
+.thinking-dot {
+  animation: thinking 1.2s infinite ease-in-out;
+}
+
+.thinking-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.thinking-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thinking-dot {
+    animation: none;
+    opacity: 0.6;
+  }
 }
