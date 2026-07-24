@@ -105,6 +105,47 @@ describe("POST /api/meetings", () => {
     expect(declaredOversized("not-a-number")).toBe(false);
   });
 
+  it("normalises pasted plain text with a title into a meeting", async () => {
+    const seen: unknown[][] = [];
+    holder.ingestTranscript = (...args) => (seen.push(args), Promise.resolve({ meetingId: 9, title: "Standup", chunkCount: 2 }));
+    const form = new FormData();
+    form.append("content", "Sarah Chen: morning all.\nJames Okafor: morning, let's begin.");
+    form.append("title", "Standup");
+    const res = await POST(new Request("http://test", { method: "POST", body: form }));
+    expect(res.status).toBe(201);
+    const raw = seen[0][0] as string;
+    expect(JSON.parse(raw).meeting.title).toBe("Standup");
+    expect(JSON.parse(raw).transcript).toHaveLength(2);
+    expect(seen[0][1]).toBe("pasted-transcript");
+  });
+
+  it("gives the normaliser's plain message when pasted text has no title", async () => {
+    const form = new FormData();
+    form.append("content", "Sarah: hi.\nJames: hello.");
+    const res = await POST(new Request("http://test", { method: "POST", body: form }));
+    expect(res.status).toBe(400);
+    expect((await res.json()).error).toMatch(/title/i);
+  });
+
+  it("uses the file name as the title for an uploaded VTT export", async () => {
+    const seen: unknown[][] = [];
+    holder.ingestTranscript = (...args) => (seen.push(args), Promise.resolve({ meetingId: 9, title: "weekly sync", chunkCount: 2 }));
+    const vtt = "WEBVTT\n\n00:00:01.000 --> 00:00:03.000\n<v Sarah Chen>Hello there team.</v>\n\n00:00:04.000 --> 00:00:06.000\n<v James Okafor>Hello Sarah.</v>\n";
+    const res = await POST(upload(vtt, "weekly sync.vtt"));
+    expect(res.status).toBe(201);
+    expect(JSON.parse(seen[0][0] as string).meeting.title).toBe("weekly sync");
+  });
+
+  it("rejects an unreadable pasted date", async () => {
+    const form = new FormData();
+    form.append("content", "Sarah Chen: hi.\nJames Okafor: hello.");
+    form.append("title", "Sync");
+    form.append("held_at", "next tuesday");
+    const res = await POST(new Request("http://test", { method: "POST", body: form }));
+    expect(res.status).toBe(400);
+    expect((await res.json()).error).toMatch(/date/i);
+  });
+
   it("returns the parser's message for an invalid transcript", async () => {
     holder.ingestTranscript = () => Promise.reject(new TranscriptParseError(["meeting.title: required"]));
     const res = await POST(upload("{}"));

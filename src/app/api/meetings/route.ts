@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { db } from "../../../lib/db/client";
 import { ingestTranscript } from "../../../lib/ingestion/ingest";
 import { MAX_UPLOAD_BYTES } from "../../../lib/limits";
+import { NormaliseError, normaliseTranscript } from "../../../lib/transcript/normalise";
 import { TranscriptParseError } from "../../../lib/transcript/parse";
 
 // A multi-hour meeting transcript is well under 1MB of JSON; 5MB is headroom,
@@ -60,20 +61,42 @@ export async function POST(req: Request) {
   }
   const form = await req.formData().catch(() => null);
   const file = form?.get("file");
-  if (!(file instanceof File)) {
-    return NextResponse.json({ error: "Attach a transcript file to upload." }, { status: 400 });
+  const pasted = form?.get("content");
+  if (!(file instanceof File) && typeof pasted !== "string") {
+    return NextResponse.json({ error: "Attach a transcript file or paste one in." }, { status: 400 });
   }
-  if (file.size > MAX_UPLOAD_BYTES) {
+  if (file instanceof File && file.size > MAX_UPLOAD_BYTES) {
     return NextResponse.json({ error: "Transcript files are capped at 5MB." }, { status: 413 });
+  }
+  if (typeof pasted === "string" && pasted.length > MAX_UPLOAD_BYTES) {
+    return NextResponse.json({ error: "Pasted transcripts are capped at 5MB." }, { status: 413 });
+  }
+
+  const text = file instanceof File ? await file.text() : (pasted as string);
+  const filename = file instanceof File ? file.name : "pasted-transcript";
+  const titleField = form?.get("title");
+  // A VTT or plain-text transcript needs a title; a file's name is a fair
+  // default, a pasted one must say.
+  const title =
+    typeof titleField === "string" && titleField.trim()
+      ? titleField
+      : file instanceof File
+        ? file.name.replace(/\.[^.]+$/, "")
+        : undefined;
+  const heldAtField = form?.get("held_at");
+  const heldAt = typeof heldAtField === "string" && heldAtField ? heldAtField : undefined;
+  if (heldAt !== undefined && Number.isNaN(Date.parse(heldAt))) {
+    return NextResponse.json({ error: "The meeting date could not be read." }, { status: 400 });
   }
 
   try {
-    const result = await ingestTranscript(await file.text(), file.name);
+    const raw = normaliseTranscript(text, { title, heldAt });
+    const result = await ingestTranscript(raw, filename);
     return NextResponse.json(result, { status: 201 });
   } catch (err) {
     // The parser's messages are written for the person uploading; everything
     // else stays in the server log and never reaches the response.
-    if (err instanceof TranscriptParseError) {
+    if (err instanceof TranscriptParseError || err instanceof NormaliseError) {
       return NextResponse.json({ error: err.message }, { status: 400 });
     }
     console.error("ingest failed:", err);

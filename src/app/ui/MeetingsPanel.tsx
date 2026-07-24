@@ -29,28 +29,46 @@ export function MeetingsPanel({
   const fileInput = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [pasting, setPasting] = useState(false);
+  const [adding, setAdding] = useState(false);
+  const [tab, setTab] = useState<"upload" | "paste">("upload");
   const [pasted, setPasted] = useState("");
+  const [pasteTitle, setPasteTitle] = useState("");
+  const [pasteDate, setPasteDate] = useState("");
+  const [query, setQuery] = useState("");
 
-  async function upload(file: File) {
+  async function upload(file: File | null, fields: Record<string, string> = {}): Promise<boolean> {
     setUploading(true);
     setError(null);
     try {
       const form = new FormData();
-      form.append("file", file);
+      if (file) form.append("file", file);
+      for (const [k, v] of Object.entries(fields)) form.append(k, v);
       const res = await fetch("/api/meetings", { method: "POST", body: form });
       const body = await res.json().catch(() => null);
       if (!res.ok || !body) {
         setError(body?.error ?? "Upload failed. Try again.");
-        return;
+        return false;
       }
+      setAdding(false);
       onUploaded();
+      return true;
     } catch {
       setError("Upload failed. Check the connection and try again.");
+      return false;
     } finally {
       setUploading(false);
     }
   }
+
+  const shown = query.trim()
+    ? meetings.filter((m) => {
+        const q = query.toLowerCase();
+        return (
+          m.title.toLowerCase().includes(q) ||
+          m.participants.some((p) => p.name.toLowerCase().includes(q))
+        );
+      })
+    : meetings;
 
   return (
     <aside className="flex max-h-[45dvh] w-full shrink-0 flex-col gap-4 overflow-y-auto border-b bg-background-tint p-5 md:max-h-none md:w-80 md:border-b-0 md:border-r">
@@ -68,6 +86,15 @@ export function MeetingsPanel({
         )}
       </div>
 
+      {meetings.length > 0 && (
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search meetings or people"
+          aria-label="Search meetings"
+          className="rounded-lg border bg-background px-3 py-2 text-sm placeholder:text-foreground-muted/70"
+        />
+      )}
       {loadFailed ? (
         <p role="alert" className="text-sm text-foreground-muted">
           The meetings list could not be loaded. Refresh the page to try again.
@@ -76,9 +103,11 @@ export function MeetingsPanel({
         <p className="text-sm text-foreground-muted">
           No meetings yet. Upload a transcript below to get started.
         </p>
+      ) : shown.length === 0 ? (
+        <p className="text-sm text-foreground-muted">No meetings match that search.</p>
       ) : (
         <ul className="flex flex-col gap-2">
-          {meetings.map((m) => {
+          {shown.map((m) => {
             const scoped = scope === m.id;
             return (
               <li key={m.id}>
@@ -112,7 +141,7 @@ export function MeetingsPanel({
         <input
           ref={fileInput}
           type="file"
-          accept="application/json,.json"
+          accept="application/json,.json,.vtt,text/vtt"
           className="hidden"
           onChange={(e) => {
             const file = e.target.files?.[0];
@@ -120,52 +149,93 @@ export function MeetingsPanel({
             e.target.value = "";
           }}
         />
-        <button
-          onClick={() => fileInput.current?.click()}
-          disabled={uploading}
-          className="rounded-lg border border-dashed p-4 text-sm text-foreground-muted transition-colors hover:border-accent hover:text-accent disabled:opacity-60"
-        >
-          {uploading ? "Storing transcript…" : "Upload a transcript (.json)"}
-        </button>
-        {pasting ? (
-          <div className="flex flex-col gap-2">
-            <textarea
-              value={pasted}
-              onChange={(e) => setPasted(e.target.value)}
-              rows={5}
-              aria-label="Paste a transcript"
-              placeholder="Paste the transcript JSON here"
-              className="rounded-lg border bg-background p-3 font-mono text-xs"
-            />
-            <div className="flex gap-2">
-              <button
-                onClick={() => {
-                  const text = pasted.trim();
-                  if (!text) return;
-                  upload(new File([text], "pasted-transcript.json", { type: "application/json" }));
-                  setPasted("");
-                  setPasting(false);
-                }}
-                disabled={uploading || !pasted.trim()}
-                className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-contrast disabled:opacity-50"
-              >
-                Add transcript
-              </button>
-              <button
-                onClick={() => setPasting(false)}
-                className="rounded-lg border px-4 py-2 text-sm text-foreground-muted"
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
-        ) : (
+        {!adding ? (
           <button
-            onClick={() => setPasting(true)}
-            className="text-left text-xs text-foreground-muted hover:text-accent"
+            onClick={() => setAdding(true)}
+            className="rounded-lg border border-dashed p-4 text-sm text-foreground-muted transition-colors hover:border-accent hover:text-accent"
           >
-            …or paste a transcript instead
+            Add a meeting
           </button>
+        ) : (
+          <div className="flex flex-col gap-3 rounded-lg border bg-surface p-3">
+            <div className="flex gap-1 rounded-md bg-background-tint p-1 text-sm">
+              {(["upload", "paste"] as const).map((t) => (
+                <button
+                  key={t}
+                  onClick={() => setTab(t)}
+                  aria-pressed={tab === t}
+                  className={`flex-1 rounded px-3 py-1.5 capitalize transition-colors ${
+                    tab === t ? "bg-surface font-medium shadow-sm" : "text-foreground-muted"
+                  }`}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+            {tab === "upload" ? (
+              <>
+                <p className="text-xs text-foreground-muted">
+                  A transcript file: this app&apos;s JSON, or a Teams VTT export.
+                </p>
+                <button
+                  onClick={() => fileInput.current?.click()}
+                  disabled={uploading}
+                  className="rounded-lg border border-dashed p-4 text-sm text-foreground-muted transition-colors hover:border-accent hover:text-accent disabled:opacity-60"
+                >
+                  {uploading ? "Storing transcript…" : "Choose a file (.json or .vtt)"}
+                </button>
+              </>
+            ) : (
+              <>
+                <input
+                  value={pasteTitle}
+                  onChange={(e) => setPasteTitle(e.target.value)}
+                  placeholder="Meeting title"
+                  aria-label="Meeting title"
+                  className="rounded-lg border bg-background px-3 py-2 text-sm"
+                />
+                <input
+                  type="date"
+                  value={pasteDate}
+                  onChange={(e) => setPasteDate(e.target.value)}
+                  aria-label="Meeting date (optional)"
+                  className="rounded-lg border bg-background px-3 py-2 text-sm text-foreground-muted"
+                />
+                <textarea
+                  value={pasted}
+                  onChange={(e) => setPasted(e.target.value)}
+                  rows={5}
+                  aria-label="Paste a transcript"
+                  placeholder={"Paste the transcript: this app's JSON, a Teams VTT export, or lines like\nSarah Chen: what she said"}
+                  className="rounded-lg border bg-background p-3 font-mono text-xs"
+                />
+                <button
+                  onClick={async () => {
+                    const text = pasted.trim();
+                    if (!text) return;
+                    // The pasted transcript survives a failed submit.
+                    const ok = await upload(null, {
+                      content: text,
+                      ...(pasteTitle.trim() ? { title: pasteTitle.trim() } : {}),
+                      ...(pasteDate ? { held_at: pasteDate } : {}),
+                    });
+                    if (ok) {
+                      setPasted("");
+                      setPasteTitle("");
+                      setPasteDate("");
+                    }
+                  }}
+                  disabled={uploading || !pasted.trim()}
+                  className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-accent-contrast disabled:opacity-50"
+                >
+                  {uploading ? "Storing transcript…" : "Add meeting"}
+                </button>
+              </>
+            )}
+            <button onClick={() => setAdding(false)} className="text-left text-xs text-foreground-muted hover:text-accent">
+              Cancel
+            </button>
+          </div>
         )}
         {error && (
           <p role="alert" className="rounded-lg bg-danger-soft p-3 text-sm text-danger">
