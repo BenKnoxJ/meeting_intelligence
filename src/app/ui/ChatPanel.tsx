@@ -71,7 +71,14 @@ function AnswerCard({ x }: { x: Exchange }) {
           components={{
             a: ({ href, children }) => {
               const cite = href?.startsWith("#src-") ? Number(href.slice(5)) : null;
-              if (cite === null || !retrieved[cite - 1]) return <span>[{children}]</span>;
+              // A real link stays a link; only citation markers become badges.
+              if (cite === null)
+                return (
+                  <a href={href} className="text-accent underline" target="_blank" rel="noreferrer">
+                    {children}
+                  </a>
+                );
+              if (!retrieved[cite - 1]) return <span>[{children}]</span>;
               return (
                 <button
                   onClick={() => toggle(cite)}
