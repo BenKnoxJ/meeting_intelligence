@@ -17,6 +17,17 @@ const MAX_BATCH_TEXTS = 128;
 const estimateTokens = (text: string) => Math.ceil(text.length / 4);
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// The pacing meter lives at module level so the budget holds for the whole
+// process — a multi-file seed or back-to-back uploads share one meter, not
+// a fresh one per call.
+let windowStart = 0;
+let windowTokens = 0;
+
+export function resetEmbedPacing() {
+  windowStart = 0;
+  windowTokens = 0;
+}
+
 export class EmbeddingError extends Error {
   constructor(message: string) {
     super(message);
@@ -88,6 +99,9 @@ async function requestBatch(
         `expected ${EMBEDDING_DIMENSIONS}-dimension vectors, got ${Array.isArray(vector) ? vector.length : typeof vector} — model and schema disagree`,
       );
     }
+    if (!vector.every((value) => typeof value === "number" && Number.isFinite(value))) {
+      throw new EmbeddingError("embedding API returned non-numeric vector values");
+    }
   }
   return vectors;
 }
@@ -102,8 +116,6 @@ export async function embedTexts(
   if (!apiKey) throw new EmbeddingError("VOYAGE_API_KEY is not set");
 
   const vectors: number[][] = [];
-  let windowStart = 0;
-  let windowTokens = 0;
   for (const batch of toBatches(texts)) {
     const tokens = batch.reduce((sum, text) => sum + estimateTokens(text), 0);
     const now = Date.now();

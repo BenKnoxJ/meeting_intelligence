@@ -1,8 +1,14 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { embedTexts, EmbeddingError, EMBEDDING_DIMENSIONS } from "./embeddings";
+import {
+  embedTexts,
+  EmbeddingError,
+  EMBEDDING_DIMENSIONS,
+  resetEmbedPacing,
+} from "./embeddings";
 
 beforeEach(() => {
   process.env.VOYAGE_API_KEY = "test-key";
+  resetEmbedPacing();
 });
 
 type Call = { url: string; body: Record<string, unknown> };
@@ -16,6 +22,7 @@ function fakeVoyage(
     dimensions?: number;
     reverseIndices?: boolean;
     dropLast?: boolean;
+    poisonValues?: boolean;
   }>,
   calls: Call[] = [],
 ) {
@@ -34,7 +41,12 @@ function fakeVoyage(
     }
     const input = body.input as string[];
     const dims = spec.dimensions ?? EMBEDDING_DIMENSIONS;
-    let data = input.map((_, i) => ({ index: i, embedding: Array(dims).fill(i + 1) }));
+    let data = input.map((_, i) => ({
+      index: i,
+      embedding: spec.poisonValues
+        ? [null, ...Array(dims - 1).fill(i + 1)]
+        : Array(dims).fill(i + 1),
+    }));
     if (spec.reverseIndices) data = [...data].reverse();
     if (spec.dropLast) data = data.slice(0, -1);
     return {
@@ -140,6 +152,34 @@ describe("embedTexts", () => {
     } finally {
       vi.useRealTimers();
     }
+  });
+
+  it("keeps the pacing meter across separate calls", async () => {
+    vi.useFakeTimers();
+    try {
+      const { fetchFn, calls } = fakeVoyage([{}]);
+      const big = "x".repeat(32000);
+      await embedTexts([big], "document", fetchFn);
+      expect(calls).toHaveLength(1);
+      // A second call in the same minute must wait for a fresh window, even
+      // though it is a new invocation — the meter is shared.
+      const promise = embedTexts([big], "document", fetchFn);
+      await vi.advanceTimersByTimeAsync(1000);
+      expect(calls).toHaveLength(1);
+      await vi.advanceTimersByTimeAsync(60_000);
+      await promise;
+      expect(calls).toHaveLength(2);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it("rejects vectors containing non-numeric values", async () => {
+    const { fetchFn } = fakeVoyage([{ poisonValues: true }]);
+    await expect(embedTexts(["hello"], "document", fetchFn)).rejects.toThrow(/numeric/);
+    await expect(
+      embedTexts(["hello"], "document", fakeVoyage([{ poisonValues: true }]).fetchFn),
+    ).rejects.toBeInstanceOf(EmbeddingError);
   });
 
   it("does not pace when everything fits one window", async () => {
