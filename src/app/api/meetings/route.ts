@@ -90,8 +90,12 @@ export async function POST(req: Request) {
   }
 
   try {
+    const started = Date.now();
     const raw = normaliseTranscript(text, { title, heldAt });
     const result = await ingestTranscript(raw, filename);
+    console.log(
+      JSON.stringify({ at: "ingest", ms: Date.now() - started, chunks: result.chunkCount, meeting: result.meetingId }),
+    );
     return NextResponse.json(result, { status: 201 });
   } catch (err) {
     // The parser's messages are written for the person uploading; everything

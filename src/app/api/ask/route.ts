@@ -51,7 +51,21 @@ export async function POST(req: Request) {
   }
 
   try {
-    return NextResponse.json(await answerQuestion(question, { meetingId, history }));
+    const started = Date.now();
+    const result = await answerQuestion(question, { meetingId, history });
+    console.log(
+      JSON.stringify({
+        at: "ask",
+        ms: Date.now() - started,
+        chunks: result.retrieved.length,
+        citations: result.citations.length,
+        tokens_in: result.usage.inputTokens,
+        tokens_out: result.usage.outputTokens,
+        truncated: result.truncated,
+        scoped: meetingId !== undefined,
+      }),
+    );
+    return NextResponse.json(result);
   } catch (err) {
     // Model/API errors can carry request details; they go to the server log
     // only, never into the response body.
