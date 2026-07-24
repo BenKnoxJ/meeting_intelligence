@@ -9,7 +9,9 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --passWithNoTests",
-    "db:migrate": "tsx --env-file-if-exists=.env src/lib/db/migrate.ts"
+    "db:migrate": "tsx --env-file-if-exists=.env src/lib/db/migrate.ts",
+    "ingest": "tsx --env-file-if-exists=.env src/lib/ingestion/ingest.ts",
+    "seed": "tsx --env-file-if-exists=.env src/lib/ingestion/ingest.ts samples/*.json"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.114.0",
