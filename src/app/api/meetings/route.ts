@@ -68,7 +68,7 @@ export async function POST(req: Request) {
   if (file instanceof File && file.size > MAX_UPLOAD_BYTES) {
     return NextResponse.json({ error: "Transcript files are capped at 5MB." }, { status: 413 });
   }
-  if (typeof pasted === "string" && pasted.length > MAX_UPLOAD_BYTES) {
+  if (typeof pasted === "string" && Buffer.byteLength(pasted, "utf8") > MAX_UPLOAD_BYTES) {
     return NextResponse.json({ error: "Pasted transcripts are capped at 5MB." }, { status: 413 });
   }
 

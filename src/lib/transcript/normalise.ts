@@ -91,7 +91,7 @@ export function normaliseTranscript(
   const utterances = /^WEBVTT/i.test(trimmed) ? fromVtt(trimmed) : fromPlain(trimmed);
   if (utterances.length < 2) {
     throw new NormaliseError(
-      "no speaker lines were recognised — supported: this app's JSON, a Teams VTT export, or lines like \"Sarah Chen: what she said\"",
+      "fewer than two speaker lines were recognised — supported: this app's JSON, a Teams VTT export, or lines like \"Sarah Chen: what she said\"",
     );
   }
 

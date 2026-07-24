@@ -136,6 +136,14 @@ describe("POST /api/meetings", () => {
     expect(JSON.parse(seen[0][0] as string).meeting.title).toBe("weekly sync");
   });
 
+  it("caps pasted content by bytes, not characters", async () => {
+    const form = new FormData();
+    form.append("content", "€".repeat(2 * 1024 * 1024));
+    form.append("title", "Big");
+    const res = await POST(new Request("http://test", { method: "POST", body: form }));
+    expect(res.status).toBe(413);
+  });
+
   it("rejects an unreadable pasted date", async () => {
     const form = new FormData();
     form.append("content", "Sarah Chen: hi.\nJames Okafor: hello.");

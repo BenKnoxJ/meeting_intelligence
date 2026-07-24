@@ -192,6 +192,7 @@ function MeetingBrief({ meeting }: { meeting: MeetingRow }) {
               weekday: "long",
               day: "numeric",
               month: "long",
+              timeZone: "UTC",
             })}
           </p>
         )}

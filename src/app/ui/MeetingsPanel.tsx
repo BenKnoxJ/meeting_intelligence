@@ -122,7 +122,7 @@ export function MeetingsPanel({
                 >
                   <span className="block text-sm font-medium">{m.title}</span>
                   <span className="mt-1 block font-mono text-xs text-foreground-muted">
-                    {m.held_at ? `${new Date(m.held_at).toLocaleDateString()} · ` : ""}
+                    {m.held_at ? `${new Date(m.held_at).toLocaleDateString("en-GB", { timeZone: "UTC" })} · ` : ""}
                     {m.participants.length} people
                   </span>
                   {scoped && (
