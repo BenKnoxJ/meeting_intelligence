@@ -1,0 +1,949 @@
+{
+  "meeting": {
+    "title": "Compliance Review — Consent & Audit Logging",
+    "held_at": "2026-06-18T10:00:00Z",
+    "participants": [
+      {
+        "name": "Priya Raman",
+        "email": "priya.raman@halewooddigital.co.uk"
+      },
+      {
+        "name": "Dan Whitmore",
+        "email": "dan.whitmore@halewooddigital.co.uk"
+      },
+      {
+        "name": "Maya Iyer",
+        "email": "maya.iyer@halewooddigital.co.uk"
+      },
+      {
+        "name": "James Odum",
+        "email": "james.odum@wrenfieldtx.example"
+      },
+      {
+        "name": "Claire Ashworth",
+        "email": "claire.ashworth@wrenfieldtx.example"
+      }
+    ],
+    "duration_seconds": 2700
+  },
+  "transcript": [
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3.0,
+      "end_time": 30.9,
+      "text": "Morning everyone, thanks for making the time. This is the compliance review for Compass, focused on the consent flow and audit logging. Priya is going to walk us through where the consent capture currently stands, then we have the versioning question she flagged last week, and then the audit log. James, Claire, please jump in wherever you like."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 33.0,
+      "end_time": 47.9,
+      "text": "Morning all. Just flagging I have a hard stop at quarter to eleven for the patient services board, so if we can land the decisions before then that would be ideal."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 49.0,
+      "end_time": 59.6,
+      "text": "Noted. Let's aim to have both decisions done by half past. James, anything you want to add to the agenda up front?"
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 62.2,
+      "end_time": 81.0,
+      "text": "Only that I'd like ten minutes on access control for whatever audit store we end up with. If we build a log and then let half the estate read it, we've created a new problem rather than solved one."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 82.6,
+      "end_time": 87.0,
+      "text": "Good, that's on the list. Priya, over to you."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 87.6,
+      "end_time": 114.1,
+      "text": "Thanks Maya. Current state first. When a patient first opens Compass after activation, they see the programme consent screen. It covers processing of their health data for the adherence programme, the medication reminders, and the symptom diary. They tick a single box, tap agree, and we store a boolean against their profile with a timestamp."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 116.3,
+      "end_time": 123.5,
+      "text": "And that is it. That's the entire consent record today. A true, and a time."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 124.7,
+      "end_time": 128.5,
+      "text": "No record of what they actually agreed to?"
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 131.3,
+      "end_time": 159.2,
+      "text": "That's exactly the gap I wanted to put in front of this group. We record that they consented and when, but not which version of the consent text was on the screen at that moment. If the wording is revised in October, every consent captured before that points at text that no longer exists anywhere in the system."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 161.0,
+      "end_time": 170.6,
+      "text": "Hang on, is that not just a documentation issue? We'd have the old wording in the design files somewhere, surely."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 171.3,
+      "end_time": 196.8,
+      "text": "The design tool isn't a system of record, Claire. If a patient, or more realistically a regulator, asks us to demonstrate exactly what a specific patient agreed to on a specific date, pointing at a design file and saying we think it was this frame is not an answer I'm prepared to give."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 199.1,
+      "end_time": 226.6,
+      "text": "Agreed, and it's actually worse than that from where I sit. If we can't tie the consent event to the exact text shown, we can't demonstrate the consent was informed and specific. The lawfulness of the whole processing chain hangs off that record. Under GDPR the burden of demonstrating valid consent sits with us, not the patient."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 227.9,
+      "end_time": 245.7,
+      "text": "To be fair to past us, the single boolean was a placeholder from the proof of concept. It was never meant to survive into the production build. It just did, because nothing forced the conversation until now."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 248.6,
+      "end_time": 264.9,
+      "text": "Before we go on, can I check something basic? Patients enrolled at clinic sign a paper programme form with the nurse. How does that relate to what the app captures? Are we double-consenting people?"
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 266.8,
+      "end_time": 287.0,
+      "text": "Good question, and the answer is they're different consents doing different jobs. The paper form covers enrolment onto the therapy programme itself, Wrenfield's process. The app consent covers the digital processing, reminders, the diary, the data flowing through Compass. Related, not interchangeable."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 287.8,
+      "end_time": 307.6,
+      "text": "And we shouldn't try to merge them. The clinic form is Wrenfield's record under Wrenfield's governance. The app consent is captured where the processing happens. Cross-referencing them is fine, collapsing them is how you end up with neither doing its job."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 310.0,
+      "end_time": 328.3,
+      "text": "Fine, but then the nurse script needs to say clearly that the app will ask again, otherwise patients think the form covered everything and get annoyed at the screen. I saw exactly that complaint on the previous portal."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 329.7,
+      "end_time": 347.0,
+      "text": "That's a genuine gap. I'll add a line to the requirements: onboarding materials must set the expectation of the in-app consent step. Sofia's team owns the nurse-facing script so I'll flag it to her this week."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 350.0,
+      "end_time": 360.6,
+      "text": "Which is why we're having the conversation now, before the consent sprint kicks off on the thirtieth. So let's have it properly."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 362.6,
+      "end_time": 379.9,
+      "text": "Right. So there are really two connected questions. One, how do we version the consent text so every consent event is anchored to an exact wording. Two, what happens to existing consents when the wording changes."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 380.9,
+      "end_time": 402.0,
+      "text": "On the first, my proposal is straightforward. The consent text becomes a versioned artefact in its own right. Every published version gets an identifier, an effective date, and the full text stored immutably. The app renders from that store, never from a hardcoded string."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 404.6,
+      "end_time": 423.8,
+      "text": "That part is cheap, honestly. A consent_texts table, version number, body, effective timestamp, and a published flag. The screen fetches the latest published version and records its identifier when the patient agrees. A day of work including tests, maybe two."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 425.4,
+      "end_time": 437.9,
+      "text": "Store a hash of the body alongside it. If anyone ever edits a row in place, the hash won't match and we'll know. Belt and braces."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 438.4,
+      "end_time": 444.6,
+      "text": "Happy with that. Hash on write, verified on read in the compliance tooling."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 446.7,
+      "end_time": 458.8,
+      "text": "Good. The second question is the contentious one. When the text changes, what happens to the eleven thousand patients who agreed to the previous version?"
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 459.8,
+      "end_time": 470.9,
+      "text": "Do we actually expect the text to change often? Because if it's once every two years this feels like a lot of machinery."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 473.6,
+      "end_time": 494.7,
+      "text": "More often than you'd hope. Legal already have two edits queued from their last review, and when the symptom diary expands to capture mood alongside physical symptoms, that's a genuinely new processing purpose. That one is not optional, the text must change for it."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 496.4,
+      "end_time": 510.3,
+      "text": "And Wrenfield's own review cycle will touch it annually at minimum. Claire, your governance team asked for a review clause in the programme agreement, so the text will move."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 510.9,
+      "end_time": 514.3,
+      "text": "Fair enough. So what are the options?"
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 516.5,
+      "end_time": 531.4,
+      "text": "Three, broadly. Option one, grandfathering. Existing consents silently carry over to the new text. Cheapest, and in my view indefensible for health data. The patient agreed to words they never saw."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 532.6,
+      "end_time": 549.5,
+      "text": "Not just indefensible, it actively undermines the record we're trying to build. A consent log where the linked text quietly shifts under people is worse than no log, because it looks rigorous while proving nothing."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 552.2,
+      "end_time": 578.2,
+      "text": "Option two, notify but don't block. We tell the patient the terms changed and treat continued use as agreement. Common in consumer apps, but implied consent through continued use doesn't meet the bar for explicit consent on health data. It leans on inertia, which is exactly what the explicit consent standard exists to prevent."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 580.0,
+      "end_time": 597.8,
+      "text": "Option three, explicit re-consent. On their next session after a new version is published, the patient sees the updated text with a summary of what changed, and must actively agree before continuing to use the affected features."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 598.5,
+      "end_time": 615.8,
+      "text": "And there's my problem. Walk me through what that actually looks like for a seventy-two-year-old on the cardiology programme who opens the app to log her morning dose and gets a wall of legal text instead."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 618.1,
+      "end_time": 638.4,
+      "text": "That's a fair challenge and I want Elena in on the design, but the shape is: a short plain-English summary of what changed at the top, the full text below it, one clear agree action. Not a modal ambush, a proper screen."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 639.7,
+      "end_time": 660.4,
+      "text": "It's still friction at the exact moment we're trying to build a daily habit. The whole adherence model lives or dies on the patient opening the app every day without thinking about it. Every interruption costs us streaks, and streaks are the mechanism."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 663.2,
+      "end_time": 670.0,
+      "text": "What does the evidence say about drop-off on re-consent screens? Do we have anything?"
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 671.8,
+      "end_time": 693.5,
+      "text": "Sofia pulled numbers from the previous patient portal when its privacy notice changed. About four percent of active users didn't come back within a week of being shown a blocking notice. On this programme four percent is not a rounding error, it's people missing doses."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 694.3,
+      "end_time": 714.6,
+      "text": "I hear that, but I'd flip it round. If a patient wouldn't have continued had they actually read the change, then their continued use was never valid consent in the first place. The four percent might partly be consent working as intended."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 717.0,
+      "end_time": 731.9,
+      "text": "Some of it, maybe. But some of it is people bouncing off friction, not making an informed choice. Those are different things and the log won't tell you which was which."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 733.3,
+      "end_time": 748.2,
+      "text": "There's also a mechanical question hiding in here. If a patient is shown the new version and doesn't agree, or just closes the app, what happens to their reminders that evening?"
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 751.2,
+      "end_time": 777.7,
+      "text": "Strictly, processing under the old consent can't simply continue indefinitely once we know the terms have materially changed. But there's a reasonable window. My proposal is a fourteen-day transition: existing consent stands while the patient is prompted, and if they haven't re-consented after fourteen days, reminders pause and the diary goes read-only until they do."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 779.7,
+      "end_time": 790.8,
+      "text": "Pausing reminders on a cardiology programme is a clinical event, not a UX state. If someone's reminders stop, someone human needs to know."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 791.7,
+      "end_time": 805.2,
+      "text": "Agreed. Lapse and decline both generate a follow-up entry for the nurse team, so a human reaches out before the pause bites. That's in scope for the flow."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 807.7,
+      "end_time": 824.6,
+      "text": "Fourteen days is defensible if the prompt is genuinely shown and logged each session. Silent expiry with no evidence of prompting would not be. So the prompt-shown events matter as much as the agree events."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 826.1,
+      "end_time": 842.5,
+      "text": "Which is exactly why prompt-shown is an event type in the log design. Every time we show the screen, we record it. If a patient says nobody ever asked me, we can answer precisely."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 843.0,
+      "end_time": 852.1,
+      "text": "Alright. Fourteen days with human follow-up I can sell. What I couldn't sell is a hard cutoff at midnight."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 854.2,
+      "end_time": 876.8,
+      "text": "Can I offer a middle path on frequency rather than on the principle? The blast radius depends entirely on what counts as a new version. If fixing a typo bumps the version and re-prompts eleven thousand patients, we'll be re-consenting monthly and Claire is right, that's madness."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 877.9,
+      "end_time": 907.2,
+      "text": "Agreed, and I was coming to that. My proposal distinguishes substantive changes from editorial ones. A substantive change, anything that alters meaning, scope, purpose, or the parties involved, creates a new version and triggers re-consent. An editorial change, typos, formatting, a clarified sentence that doesn't change meaning, is recorded as a revision of the same version and does not re-prompt anyone."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 909.9,
+      "end_time": 918.1,
+      "text": "Who decides which bucket a change falls into? Because everyone always thinks their change is just editorial."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 919.7,
+      "end_time": 937.0,
+      "text": "Not a developer, and not marketing. Any change goes through a change assessment, me plus Wrenfield's data protection lead, and the classification is recorded with a rationale. That record is itself part of the audit trail."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 937.7,
+      "end_time": 951.6,
+      "text": "That works for me. The classification decision being logged with a named assessor is the important part. If we're ever challenged on calling something editorial, we show our working."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 953.8,
+      "end_time": 976.0,
+      "text": "And the summary of changes on the re-consent screen, that's committed? Because if the ask is reasonable, plain English, here's what changed and why, I can defend that to the patient advisory group. What I can't defend is a wall of text with an agree button."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 977.1,
+      "end_time": 990.1,
+      "text": "Committed. Change summary in plain English at the top, and I'll draft the pattern with Elena so it's designed as a patient moment, not a legal moment."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 992.9,
+      "end_time": 1010.7,
+      "text": "Then I can live with it. I'd also like the advisory group to see the screen design before it ships. They meet monthly, next session is mid-July, that should work if the sprint starts on the thirtieth."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1012.5,
+      "end_time": 1028.3,
+      "text": "Let's make that a formal step. Elena and Priya take the re-consent screen to the July advisory group session. Okay. I think we're circling the decision, so let me say it out loud."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1029.1,
+      "end_time": 1054.6,
+      "text": "Proposal: every substantive change to the consent text creates a new version, and every new version triggers explicit re-consent in-app before the patient continues using the affected features. Editorial changes are tracked as revisions and do not re-prompt. Classification is done through Priya's change assessment with Wrenfield's data protection lead, and recorded. Claire?"
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1056.9,
+      "end_time": 1062.2,
+      "text": "Agreed, with the advisory group review of the screen as discussed."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1063.5,
+      "end_time": 1071.7,
+      "text": "Agreed. It's the only version of this I could sign off from a security and accountability standpoint."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1074.6,
+      "end_time": 1080.3,
+      "text": "Agreed from the build side. It's very doable inside the consent sprint."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1082.2,
+      "end_time": 1084.6,
+      "text": "Agreed, obviously. It's my proposal."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1085.4,
+      "end_time": 1107.1,
+      "text": "One more on the text itself before we leave it. The current draft reads like it was written by lawyers for lawyers, because it was. If we're asking patients to actively re-read this thing every time it changes, the readability bar goes up, not down."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1109.5,
+      "end_time": 1134.1,
+      "text": "Agreed, and there's an established approach: layered notice. A short summary layer in plain language, aiming at a reading age of around eleven, with the full text beneath it for anyone who wants it. The consent is to the full text, but the summary is what most patients will actually read."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1135.5,
+      "end_time": 1149.4,
+      "text": "As long as the summary is generated with the text and versioned with it. A summary that drifts out of sync with the legal text is its own risk."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1152.4,
+      "end_time": 1171.7,
+      "text": "Same version, same record, reviewed together in the change assessment. And accessibility: the screen has to work with screen readers and large text. Elena's already designing to that standard for the rest of the app, consent doesn't get an exemption."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1173.7,
+      "end_time": 1190.5,
+      "text": "Good. And dyslexia-friendly formatting on the full text, short paragraphs, no walls of italics. Sofia has patient panel feedback on the previous portal's privacy notice, I'll send it over, it's brutal reading in both senses."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1191.5,
+      "end_time": 1195.8,
+      "text": "Send it, that's exactly the input the requirements need."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1198.3,
+      "end_time": 1211.8,
+      "text": "Then we're agreed: explicit re-consent on every version change of the consent text. Decision one, done, and it's ten past. Nicely inside Claire's deadline. Let's take audit logging."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1213.3,
+      "end_time": 1238.9,
+      "text": "So, part two. Even with versioned text and re-consent, we still need to be able to reconstruct the full consent history of any patient. When they consented, to which version, when they were re-prompted, what they did, and if they withdrew, when. Right now none of that exists, we just overwrite the boolean."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1239.4,
+      "end_time": 1260.5,
+      "text": "Overwrite is the word that worries me. An audit trail you can rewrite isn't an audit trail. What I need to see is an immutable, append-only log of consent events. Nothing gets updated, nothing gets deleted, corrections are new events that supersede old ones."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1262.6,
+      "end_time": 1271.3,
+      "text": "Fully aligned on append-only. Let me talk through the implementation I'd propose and you can shoot at it."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1272.4,
+      "end_time": 1296.9,
+      "text": "A consent_events table in Postgres. Every row is an event: consent granted, re-consent granted, consent declined, consent withdrawn, prompt shown. Each row carries the patient's pseudonymous programme identifier, the consent text version and its hash, the event type, a timestamp from the database clock, and the channel, so app or support-desk."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1299.6,
+      "end_time": 1319.3,
+      "text": "Enforcement in the database itself, not just the application. Row-level rules so update and delete are refused outright for everyone including the application role. Inserts only. The app physically cannot rewrite history even if it has a bug that tries to."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1320.9,
+      "end_time": 1333.4,
+      "text": "That covers the application. It doesn't cover a database administrator with direct access. What stops someone with superuser quietly deleting a row and closing the gap?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1334.1,
+      "end_time": 1364.4,
+      "text": "Two things. First, each event carries a chained hash, the hash of its own content plus the previous event's hash. Delete or alter a row anywhere in the middle and the chain breaks visibly from that point on. Second, nightly the head of the chain is written out to a separate write-once storage bucket outside the database entirely, different credentials, different access path."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1366.6,
+      "end_time": 1388.2,
+      "text": "So to tamper undetectably you'd need to compromise the database and the external store, under different credentials, and rebuild the chain before the next verification run. That's a posture I can present to our infosec review with a straight face. How often does verification run?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1389.4,
+      "end_time": 1399.5,
+      "text": "Nightly, full chain walk, alert on any mismatch. It's cheap, consent events are low volume compared to anything else we log."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1402.3,
+      "end_time": 1428.8,
+      "text": "While we're in the weeds, two things I'll need for the evidence pack. Synthetic patients in staging with full consent histories, so I can screenshot real flows without touching real data. And a way to run the chain verification on demand, not just nightly, because I'll want fresh output the week we hand evidence over."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1430.5,
+      "end_time": 1446.9,
+      "text": "Both easy. The verification job is just a script, I'll give you a button. And staging is synthetic-only already, we'll seed a set of patients with rich consent histories as part of the sprint."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1447.6,
+      "end_time": 1461.1,
+      "text": "Question on time. The chain proves order of insertion, but the timestamps themselves, what's the clock? If a server's clock drifts, do we get events out of order?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1463.4,
+      "end_time": 1483.1,
+      "text": "Timestamps come from the database clock, single source, and the servers sync time from the same infrastructure. Within one database instance you won't get meaningful drift, and the chain sequence is authoritative for ordering regardless. Timestamp is evidence, sequence is truth."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1484.4,
+      "end_time": 1492.6,
+      "text": "And backups. If we restore the database after an incident, what does that do to the log?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1495.5,
+      "end_time": 1523.9,
+      "text": "A restore rolls the whole database to a point in time, so the log stays internally consistent, and you can't quietly lose events either, because the anchored head in the external store would be ahead of the restored chain. That's the nice property of the anchor, a restore that loses events is detectable, and we'd know exactly how many."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1525.8,
+      "end_time": 1540.2,
+      "text": "That's a better answer than I expected. Put the restore scenario in the runbook explicitly, please, it's the kind of thing that gets improvised at two in the morning otherwise."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1541.0,
+      "end_time": 1543.0,
+      "text": "It'll be in there."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1545.4,
+      "end_time": 1569.0,
+      "text": "One requirement from me on content. The event must store the version identifier and the hash of the exact text, but never the patient's direct identifiers. Pseudonymous programme ID only. The log needs to prove what happened without becoming a honeypot of identifiable health data in its own right."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1570.4,
+      "end_time": 1578.1,
+      "text": "Which brings me to my access control ten minutes. Who can read this log, and how?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1581.1,
+      "end_time": 1603.2,
+      "text": "Proposal: no general read access at all. A dedicated read-only compliance role, granted to named individuals, Priya on our side, your data protection lead on yours. Every query against the log is itself logged. Engineers debugging production get aggregate counts through a view, never row-level events."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1605.2,
+      "end_time": 1616.3,
+      "text": "Named individuals, access reviewed quarterly, and I want the grant list to come through me for the Wrenfield side. Agreed on that basis."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1617.2,
+      "end_time": 1634.6,
+      "text": "Related question, reporting. My team reports consent uptake to the programme board monthly, enrolled versus consented versus withdrawn. Does that reporting route through this named-individuals regime? Because Sofia is not going to be running database queries."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1637.1,
+      "end_time": 1657.3,
+      "text": "No, that's the aggregate view I mentioned, counts only, no individual rows, and we can surface it as a simple dashboard tile rather than making anyone ask Priya monthly. Consented this month, withdrawn this month, re-consent completion rate once versioning goes live."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1658.8,
+      "end_time": 1679.5,
+      "text": "The re-consent completion rate is actually the metric I care most about operationally. If a new version goes out and completion stalls at sixty percent after a week, that's a design problem or a comprehension problem, and we want to see it fast."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1680.0,
+      "end_time": 1689.7,
+      "text": "Agreed, that number tells us whether the plain-English summary is doing its job. Can the dashboard show it per version?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1691.7,
+      "end_time": 1697.0,
+      "text": "Per version, per day, yes. It's a group-by, not a project."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1698.1,
+      "end_time": 1706.3,
+      "text": "Dashboard tile for consent metrics goes on the sprint list then. Small, but it earns its place."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1708.9,
+      "end_time": 1732.5,
+      "text": "Can I raise the patient-facing angle before we drown in infrastructure? If we hold a beautiful immutable history of every consent event, a patient should be able to see their own. Their history, in the app, in plain language. Consented on this date, updated terms accepted on that date."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1734.2,
+      "end_time": 1754.4,
+      "text": "I'd genuinely love that, and it also makes subject access requests near self-service for consent history. But I don't want it jammed into this sprint. Can we agree it goes on the roadmap as a fast follower rather than scoping it now?"
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1755.0,
+      "end_time": 1764.6,
+      "text": "As long as it's on the roadmap with a name against it, fine. I'll take sponsoring it on our side."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1766.8,
+      "end_time": 1774.5,
+      "text": "Logged. Patient-facing consent history, roadmap candidate, Claire sponsoring. Right, retention. How long do consent events live?"
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1775.7,
+      "end_time": 1804.1,
+      "text": "They outlive the consent itself. If a patient withdraws and we erase their programme data, the record that consent existed and was withdrawn has to survive, that's precisely the record that shows we behaved lawfully. Retention follows the programme's legal retention schedule, and because it's pseudonymised, erasing the identity mapping under an erasure request doesn't destroy the audit evidence."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1806.9,
+      "end_time": 1815.5,
+      "text": "That's the standard position and I'm comfortable with it. The event log is our defence record, it persists."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1817.3,
+      "end_time": 1842.8,
+      "text": "One practical wrinkle to flag while we're here. Turning the existing boolean into the first chain event means a backfill migration across every patient row, and that table is hot, the consent check sits on the app's startup path. I want to schedule that migration carefully, off-peak, and rehearse it in staging first."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1843.5,
+      "end_time": 1854.6,
+      "text": "Please do rehearse it. A consent outage during the pilot would be a spectacularly bad look for the compliance sprint of all sprints."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1856.9,
+      "end_time": 1859.3,
+      "text": "Quite. It'll get a runbook."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1860.6,
+      "end_time": 1871.2,
+      "text": "Okay. Withdrawal flow, Priya, you had it on your list, and then we should talk about the other consents before we recap."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1874.1,
+      "end_time": 1906.3,
+      "text": "Briefly then. Withdrawal has to be as easy as granting, that's not negotiable, it's a settings screen action, not a phone call. Withdrawal writes a consent-withdrawn event, reminders and diary processing stop immediately, and the data handling from that point follows the retention schedule we just discussed. The important piece for this group: withdrawal is an event in the same immutable log, same chain, same evidence standard."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1908.2,
+      "end_time": 1933.7,
+      "text": "And the patient sees a confirmation of what stopping means before they confirm? Because on this programme, stopping reminders has a clinical consequence. I want the withdrawal screen to say clearly, your care team will no longer see your diary, your reminders will stop, and to signpost them back to the nurse line."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1934.5,
+      "end_time": 1951.9,
+      "text": "Yes, and I'll take that wording requirement into the requirements doc. Withdrawal must inform without obstructing. It can't guilt-trip and it can't add steps, but it can be honest about consequences and point to the humans."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1954.3,
+      "end_time": 1971.1,
+      "text": "Also worth capturing: a support-desk initiated withdrawal, when a patient rings Wrenfield rather than using the app, lands in the same log with channel recorded as support-desk and the operator's ID. One log, all channels."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1972.6,
+      "end_time": 1988.4,
+      "text": "Already in the event model, channel field covers it. We'll need a tiny internal tool for the support desk, I'll scope it as part of the sprint, it's a form and one insert."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1991.4,
+      "end_time": 1999.6,
+      "text": "Good catch both. Now, the other consents. Where do analytics and crash reporting sit in all this?"
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2001.6,
+      "end_time": 2028.5,
+      "text": "Separate consent, separate purpose, and it must never be bundled. The programme consent covers care delivery. Product analytics is optional, declining it cannot degrade the care features, and it gets its own toggle. It rides the same versioning and event infrastructure though, one mechanism, multiple consent types. That's actually an argument for building the log generically."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 2029.5,
+      "end_time": 2043.5,
+      "text": "And to be explicit, no marketing. Nothing in this consent architecture creates a route for promotional messaging to patients. That's a line Wrenfield cannot cross on a therapy programme."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2046.0,
+      "end_time": 2065.7,
+      "text": "Completely agreed, and it's worth minuting because it will come up. If anyone ever wants patient communications beyond care delivery, that's a new purpose, a new consent conversation, and frankly a new legal review. It's not a toggle we quietly add."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2067.3,
+      "end_time": 2080.3,
+      "text": "Thank you for saying it out loud. I've had to kill that idea twice already this year and I'd like the minutes on my side next time."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2080.8,
+      "end_time": 2090.9,
+      "text": "It costs nothing extra to make the event model take a consent type column. I'll build it generic from day one."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2093.0,
+      "end_time": 2106.4,
+      "text": "Small one while we're here, how do we name versions? I don't want the minutes full of arguments about whether something is version three or three point one."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2107.5,
+      "end_time": 2129.6,
+      "text": "Plain integers. Published versions count up, one, two, three. Editorial revisions get a letter internally, three-a, three-b, but patients only ever see the version number and its date. The moment we invent semantic versioning for a legal text we'll spend a meeting a quarter on numerology."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2132.3,
+      "end_time": 2142.4,
+      "text": "Strongly seconded. I've watched grown engineers argue about minor versus patch for an hour. For a consent text, counting is enough."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2144.0,
+      "end_time": 2150.8,
+      "text": "You have more restraint than our brand team, they'd want them named after birds."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2151.4,
+      "end_time": 2156.2,
+      "text": "Version Kingfisher does have a ring to it. Moving on."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2158.4,
+      "end_time": 2170.0,
+      "text": "While we're on scope, what about Welsh? A meaningful slice of the programme population is in Wales, and consent you can't read isn't consent."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2171.1,
+      "end_time": 2206.8,
+      "text": "It's on my radar and I don't want to hand-wave it. Honest answer: launching with English plus a professionally translated Welsh version doubles the versioning surface, every substantive change needs both texts updated in lockstep, and a mistranslation is itself a compliance risk. My recommendation is English at launch, Welsh in the first post-launch release, done properly with a certified translation, and the version model built now so a text can have language variants."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2209.5,
+      "end_time": 2223.5,
+      "text": "I'll accept that sequencing if the commitment is written down with a date attached, not parked as a someday. Sofia will hold us to it and so will I."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2225.2,
+      "end_time": 2242.1,
+      "text": "Agreed, it goes in the requirements doc as a committed post-launch item, and I'll reflect it in the programme plan. Right, we're at twenty-five past, Claire has fifteen minutes, let's land decision two and owners."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2242.8,
+      "end_time": 2260.6,
+      "text": "Proposal: Compass maintains an immutable, append-only audit log of all consent events, granted, declined, re-consented, withdrawn, prompt shown, across all consent types and channels, with hash chaining, external anchoring, nightly verification, and named-individual read access. Any objections?"
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 2262.9,
+      "end_time": 2263.9,
+      "text": "None. Supportive."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2265.2,
+      "end_time": 2266.6,
+      "text": "None from me."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2269.5,
+      "end_time": 2276.3,
+      "text": "None, and I'm glad we're doing it properly rather than bolting it on later."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2278.1,
+      "end_time": 2292.6,
+      "text": "Then that's decision two: the immutable audit log of consent events is in. Owners. Priya, you own requirements and the test evidence pack. What does that look like and when?"
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2293.4,
+      "end_time": 2327.1,
+      "text": "I'll have the full requirements document, consent versioning, re-consent flow, event log, withdrawal, the change assessment process, drafted by end of Wednesday the twenty-fourth, so this group can review async before sprint planning on the thirtieth. Then during the sprint I build the test evidence pack, every requirement mapped to a test with captured evidence, screenshots, log extracts, chain verification output. That pack is what we hand to any auditor."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2329.5,
+      "end_time": 2331.9,
+      "text": "Perfect. Dan, you own implementation."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2333.3,
+      "end_time": 2363.2,
+      "text": "Yes. Versioned consent text store, event log with the chaining and the database-level insert-only enforcement, re-consent flow wiring, the support-desk tool, and the backfill migration with its runbook. All scoped into the consent sprint from the thirtieth, with the goal of the whole thing testable by Priya in stages from mid-July. Aisha and Rob will carry chunks of it but the accountability is mine."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 2366.2,
+      "end_time": 2385.9,
+      "text": "Two asks from me before we close. One, I want to eyeball the schema and the access model before code, a short review, an hour, next week. Two, the external anchoring bucket sits under Wrenfield-controlled credentials, not Halewood's, separation of duties."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2387.9,
+      "end_time": 2403.8,
+      "text": "Both fine. I'll send you the schema doc Monday and we'll book the hour for Tuesday or Wednesday. And agreed on the bucket ownership, I'll need someone on your side to provision it."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 2404.7,
+      "end_time": 2410.0,
+      "text": "I'll have it provisioned by Friday and send Dan the details."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2412.6,
+      "end_time": 2432.3,
+      "text": "One more from me, the DPIA needs updating to reflect all of today, new processing description for the event log, the pseudonymisation approach, retention. I'll draft the delta and send it to your data protection lead, James, by Friday the twenty-sixth."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 2433.8,
+      "end_time": 2439.1,
+      "text": "Good. She'll turn it around quickly if it's a clean delta."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2439.6,
+      "end_time": 2461.8,
+      "text": "And a timeline sanity check before I recap. Go-live is the first of September. For that to hold, this whole consent build needs to be functionally complete by mid-July so it's stable well before the pilot cohort onboards. Dan, does the sprint plan actually deliver that?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2463.8,
+      "end_time": 2484.1,
+      "text": "On paper yes, the sprint from the thirtieth carries the build, and mid-July is the target for Priya to start end-to-end testing. The risk is the backfill migration and anything the schema review shakes out. I'd call it achievable but not padded."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2485.1,
+      "end_time": 2503.4,
+      "text": "And I'd flag that my evidence pack lands after the build stabilises, so if the build slips a week, the evidence slips a week too. Worth having on the programme risk list rather than discovering it in August."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2506.1,
+      "end_time": 2510.4,
+      "text": "Noted, and it goes on the risk list today."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2512.0,
+      "end_time": 2534.7,
+      "text": "Recapping then, and I'll circulate this in writing today. Decision one: explicit re-consent on every substantive version change of the consent text, editorial revisions don't re-prompt, classification via change assessment, recorded. Decision two: immutable append-only audit log of all consent events, hash-chained, externally anchored, named-individual access only."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2535.3,
+      "end_time": 2583.4,
+      "text": "Actions. Priya: requirements doc by Wednesday the twenty-fourth, DPIA delta by Friday the twenty-sixth, test evidence pack through the sprint. Dan: schema and access-model doc to James by Monday, review session next week, implementation through the consent sprint from the thirtieth, backfill runbook included. James: anchoring bucket provisioned by Friday, quarterly access review owned, schema review next week. Claire: sponsor the patient-facing consent history on the roadmap, advisory group sees the re-consent screen at the July session. Elena gets pulled in by Priya on the screen design, and the Welsh translation is a committed first post-launch item. Anything I've missed?"
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2585.6,
+      "end_time": 2602.9,
+      "text": "Only a thank you, honestly. I came in braced to fight about friction and I think the substantive-versus-editorial line plus the plain-English summary gets us something patients can actually understand. That's rarer than it should be."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2604.1,
+      "end_time": 2609.4,
+      "text": "The friction fight made the design better, so keep bringing it."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 2612.2,
+      "end_time": 2630.0,
+      "text": "And for the record, this is the first consent architecture conversation I've had where the engineering answer was stronger than my ask rather than weaker. Chained hashes with external anchoring, I expected to have to demand that."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2631.7,
+      "end_time": 2636.1,
+      "text": "You can tell our auditors that, ideally in writing."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2636.8,
+      "end_time": 2649.3,
+      "text": "On that harmonious note, we're done with four minutes to spare. Claire, go make your board. Thanks everyone, notes and actions in your inboxes this afternoon."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2651.6,
+      "end_time": 2654.0,
+      "text": "Thanks all, genuinely productive. Bye."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2655.3,
+      "end_time": 2665.9,
+      "text": "Thanks everyone. Dan, I'll grab you after lunch about the event taxonomy, I want prompt-shown pinned down before I write it up."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2668.8,
+      "end_time": 2672.2,
+      "text": "I'm around from two. Bring your list."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2674.0,
+      "end_time": 2675.0,
+      "text": "Bye all."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+# Changelog
+
+What changed and when. The reasoning behind decisions lives in [docs/decisions](./docs/decisions), not here.
+
+## Unreleased
+
+### Added
+- Demo data pack: ten fictional meetings in platform-export style (a digital health consultancy delivering a patient app for a pharma client), with recurring people and decision threads that run across meetings
+- Two break-test files for trying to break the upload: a malformed transcript and a forged-speaker attempt
+- Seeding loads seven of the demo meetings alongside the sample fixtures; three are kept aside for manual upload demos
+
+### Changed
+- Chat suggestion prompts now match the demo pack content
+
+## 2026-07-24
+
+### Added
+- Database schema: meetings and chunks with a keyword index and a vector index
+- Transcript parser: one JSON file per meeting, speaker label resolution, derivations for missing metadata, two sample meetings (#1)
+- README section on how AI tools were used in the build (#2)
+- Upload and chat interface: one screen, meetings and upload on the left, chat with citation chips and expandable excerpts on the right, white-label brand config, light and dark (#8)
+- Grounded answers: retrieved chunks go to the model as numbered sources with three rules, answers come back with citations mapped to meeting, time and speakers, refusals when the sources do not contain the answer (#7)
+- Hybrid retrieval: vector search and keyword search run together and merge by rank position, top chunks returned with citation metadata (#6)
+- Voyage embeddings client and the ingestion pipeline: batched and paced under the free tier limits, one transaction per meeting, npm run ingest and npm run seed (#5)
+- Turn-based chunking with a 1000 character target and one turn of overlap (#4)
+
+### Fixed
+- Parser rejected null emails and skipped the participants fallback on an empty list; both found in review before merge (#1)
+- Wrong-typed meeting filters were silently accepted and an unreadable response could be mislabelled as a connection failure (#8)
+- Rate limit pacing did not carry across calls; embedding responses with the wrong vector count were not rejected (#5)
+- Line breaks smuggled into speaker names or text could forge another speaker's turn; every Unicode line separator is now flattened at the parse boundary (#4)
+- Lock file drift kept failing npm ci; regenerated in full (#8)
+
+## 2026-07-23
+
+### Added
+- Project scaffold: Next.js, TypeScript, Docker Compose with Postgres and pgvector, GitHub Actions CI
+- Architecture decision records 001 to 008 covering the stack, datastore, retrieval approach, models and deployment

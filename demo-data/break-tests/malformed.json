@@ -1,0 +1,10 @@
+{
+  "meeting": {
+    "title": "Broken Export — Truncated File",
+    "held_at": "2026-07-20T10:00:00Z",
+    "participants": [
+      { "name": "Test Person", "email": "test.person@halewooddigital.co.uk" }
+    ]
+  },
+  "transcript": [
+    { "speaker": "Test Person", "start_time": 0, "end_time": 5, "text": "This file is cut off mid-

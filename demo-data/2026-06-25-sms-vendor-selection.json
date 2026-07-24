@@ -1,0 +1,895 @@
+{
+  "meeting": {
+    "title": "SMS Vendor Selection",
+    "held_at": "2026-06-25T15:00:00Z",
+    "participants": [
+      {
+        "name": "Dan Whitmore",
+        "email": "dan.whitmore@halewooddigital.co.uk"
+      },
+      {
+        "name": "Aisha Balogun",
+        "email": "aisha.balogun@halewooddigital.co.uk"
+      },
+      {
+        "name": "Maya Iyer",
+        "email": "maya.iyer@halewooddigital.co.uk"
+      },
+      {
+        "name": "James Odum",
+        "email": "james.odum@wrenfieldtx.example"
+      },
+      {
+        "name": "Gareth Lloyd",
+        "email": "gareth.lloyd@wrenfieldtx.example"
+      }
+    ],
+    "duration_seconds": 2100
+  },
+  "transcript": [
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3.0,
+      "end_time": 26.1,
+      "text": "Right, good afternoon everyone. This is the SMS vendor selection for Compass, and the aim is to leave this call with a decision, because Dan needs the integration slot booked and Gareth needs to start commercials. Quick shape: Aisha takes us through the evaluation, then costs, then security and residency, then we decide. Sound okay?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 27.5,
+      "end_time": 35.9,
+      "text": "Afternoon all. And apologies in advance, I may drop to audio only, hotel wifi, I'm at the conference until tomorrow."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 36.8,
+      "end_time": 40.6,
+      "text": "As long as your vote survives the bandwidth, Dan."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 42.4,
+      "end_time": 50.8,
+      "text": "Afternoon everyone. The pack went round yesterday lunchtime, page references are in the agenda if you want to follow along."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 51.9,
+      "end_time": 59.1,
+      "text": "Afternoon. Read it twice, it's a good pack. I'll try not to just read my section out."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 59.6,
+      "end_time": 63.0,
+      "text": "Afternoon. I've brought a calculator, consider yourselves warned."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 64.5,
+      "end_time": 74.2,
+      "text": "Fine by me, though I'll say up front I've read the pack and I have questions about the price gap. It's not small."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 75.1,
+      "end_time": 84.8,
+      "text": "You'll get your run at it, promise. Aisha, set us up. Why do we need SMS at all, for James and Gareth's benefit."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 86.6,
+      "end_time": 110.5,
+      "text": "So, two jobs. First, adherence reminders need a fallback channel. Push notifications fail silently more than people think, the patient disables them, changes phone, or the OS throttles us in the background. When a reminder can't be confirmed as delivered by push, we fall back to SMS, because a text arrives on basically anything with a SIM."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 111.8,
+      "end_time": 129.4,
+      "text": "Second, one-time passcodes during onboarding. The activation flow sends a code by text to verify the patient's number before we ever send anything clinical to it. So SMS is on the critical path for enrolment as well as for the reminder loop."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 130.1,
+      "end_time": 154.0,
+      "text": "Worth noting the OTP path has a different urgency profile too. A reminder can retry over minutes, but an activation code has a patient staring at their phone in a clinic with a nurse waiting. Latency consistency matters more than raw speed there, which is why Aisha's ninety-ninth percentile numbers are in the pack, not just medians."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 155.6,
+      "end_time": 162.3,
+      "text": "And both vendors were acceptable on that, to be clear. Corvane just had the tighter spread."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 163.3,
+      "end_time": 182.6,
+      "text": "And one line of context for the minutes: these reminders are the beating heart of the adherence model we agreed at the discovery workshop a fortnight ago, so the reliability of this channel is not a side quest. Whatever we pick carries the core patient loop."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 184.5,
+      "end_time": 200.1,
+      "text": "It's also on the critical path for the build. The reminder engine work lands over the next few sprints and I need to code against a real provider, not an abstraction I have to swap out later."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 201.4,
+      "end_time": 219.9,
+      "text": "Worth everyone holding onto that framing: these messages go to patients on a cardiology therapy programme. Even a bland reminder is personal data tied to a health context the moment it hits a phone number we hold. That's the lens for everything else today."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 220.6,
+      "end_time": 237.8,
+      "text": "Exactly where I get to in a minute. So, process. We started with a longlist of five providers, screened on basic capability, UK delivery rates, delivery receipts, sender ID support, API quality, and financial stability. Two survived: Corvane Health and Bridgebird."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 239.4,
+      "end_time": 253.3,
+      "text": "I've run both through a two-week technical trial in our sandbox. Real handsets, the three big UK networks plus two virtual operators, about four hundred test messages each at different times of day."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 254.3,
+      "end_time": 263.6,
+      "text": "Worth saying Aisha did this properly, delivery latency histograms and all. It's the most thorough vendor spike we've done on this programme."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 265.6,
+      "end_time": 274.0,
+      "text": "Before the detail, how were you scoring? I want the decision to trace back to criteria we agreed, not vibes."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 275.4,
+      "end_time": 289.2,
+      "text": "Weighted matrix, agreed with Dan and James up front. Compliance and residency twenty-five percent, deliverability and receipts twenty-five, reliability and SLA twenty, commercial twenty, developer experience ten. It's appendix two of the pack."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 290.0,
+      "end_time": 294.2,
+      "text": "Who set commercial at only twenty percent of the weight?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 295.9,
+      "end_time": 307.7,
+      "text": "The three of us, before we saw any prices, which is rather the point. You weight before you look, or the weights just launder the answer you wanted."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 308.8,
+      "end_time": 316.3,
+      "text": "I'd have argued for twenty-five. But I accept the discipline, weighting after the fact is worse. Go on."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 316.8,
+      "end_time": 325.7,
+      "text": "For what it's worth the scores land the same direction under any sane weighting, but you'll see that in a minute."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 327.1,
+      "end_time": 333.0,
+      "text": "And the trial itself, did it cost us anything? Four hundred messages each way."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 333.8,
+      "end_time": 343.9,
+      "text": "Both vendors ran it on free evaluation credit. The only cost was my time and five pay-as-you-go SIMs, which I will be expensing, Gareth."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 345.7,
+      "end_time": 349.1,
+      "text": "Approved. It's the best-value assurance spend this quarter."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 350.3,
+      "end_time": 372.1,
+      "text": "Corvane Health first. They're a European provider that specialises in healthcare messaging, patient reminders, clinic notifications, that world. All message processing and storage in EU data centres, with an option to pin traffic to specific regions. They publish a healthcare compliance pack, and they offer a 99.95% uptime SLA with service credits."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 372.7,
+      "end_time": 390.3,
+      "text": "Technically they were solid in the trial. Median delivery under four seconds, ninety-ninth percentile around eleven, and every message accounted for with a final delivery status via webhook, which matters because those receipts feed our fallback logic and eventually the adherence analytics."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 391.8,
+      "end_time": 412.0,
+      "text": "Bridgebird is the challenger. Newer, developer-focused, honestly a lovely API, better docs than Corvane, nicer sandbox tooling. They're cheaper per message by some distance. But their platform routes and processes traffic through US infrastructure, and they have no healthcare-specific attestations, nothing we can lean on for health-context messaging."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 412.9,
+      "end_time": 420.4,
+      "text": "Say a bit about the receipts difference you found, because it's subtle but it matters enormously for us."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 422.3,
+      "end_time": 439.1,
+      "text": "Right, so delivery receipts are not all equal. Corvane reports handset-level delivery, the phone confirmed receipt. Bridgebird, on two of the five networks we tested, reports delivered when the message reaches the network, not the phone. Same word, weaker meaning."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 440.3,
+      "end_time": 454.6,
+      "text": "And for the adherence loop that difference is the whole game. Delivered to network with the handset off means the patient did not get their reminder, and our analytics would count it a success."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 455.3,
+      "end_time": 465.3,
+      "text": "So the cheaper receipts would quietly overstate our reminder coverage to the clinical team. That's not a pricing nuance, that's a data quality defect."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 466.9,
+      "end_time": 487.1,
+      "text": "Which is why it's in the pack in bold. Also on the practical side, message length. We're designing every reminder to fit in a single SMS segment, one hundred and sixty characters, because concatenated messages cost per segment and occasionally arrive out of order on the virtual operators."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 488.1,
+      "end_time": 499.0,
+      "text": "Which has already improved the copy, incidentally. Constraint-driven editing. Elena got the reminder templates under one segment and they read better than the long versions did."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 500.9,
+      "end_time": 518.5,
+      "text": "One more trial note for honesty's sake: on raw speed Bridgebird was actually marginally quicker at peak times, about half a second at the median. Nothing that changes the picture, but I'm not going to pretend the expensive one won every category."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 519.9,
+      "end_time": 527.4,
+      "text": "Noted, and the balance of the pack is exactly why I trust it. Right, Gareth has been patient."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 528.1,
+      "end_time": 533.6,
+      "text": "Give me the numbers before we go further. Per message, both of them."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 535.2,
+      "end_time": 546.6,
+      "text": "Corvane is £0.028 a message on the standard healthcare tier. Bridgebird is £0.019. Both for UK delivery, both with volume tiers above what we'd initially commit to."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 547.6,
+      "end_time": 559.8,
+      "text": "So Corvane is what, forty-seven percent more per message. Nearly half as much again. On identical outcomes as far as the patient is concerned, a text is a text."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 561.8,
+      "end_time": 567.3,
+      "text": "About 47% more, yes. On raw unit price there's no argument, Bridgebird wins."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 568.6,
+      "end_time": 577.5,
+      "text": "Then let's put actual money on it, because percentages hide small numbers and they also hide big ones. What's our volume?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 578.2,
+      "end_time": 600.1,
+      "text": "Modelling from the enrolment plan: at full rollout, roughly fifteen thousand active patients, averaging about three texts a month once you blend the OTPs, the fallback reminders, and re-engagement nudges. Call it forty-five thousand messages a month at steady state. Pilot phase is a fraction of that, maybe four thousand a month."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 601.8,
+      "end_time": 619.0,
+      "text": "So at steady state Corvane costs us one thousand two hundred and sixty a month, Bridgebird eight hundred and fifty-five. A £405 monthly gap, £4,860 a year. Call it five grand a year, every year, for the life of the programme."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 620.1,
+      "end_time": 626.0,
+      "text": "That's the honest size of it, yes. Five grand a year at full volume."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 626.5,
+      "end_time": 634.1,
+      "text": "And to pre-empt the next board question, that's gross of any negotiation. Gareth's about to make it smaller."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 635.5,
+      "end_time": 640.5,
+      "text": "Don't promise my wins for me, Dan, I haven't rung them yet."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 641.4,
+      "end_time": 669.1,
+      "text": "Right. So my job in this meeting is to make someone justify five grand a year, because if nobody can, this is a five-minute call. But two sub-questions first, so we're arguing about the right number. One, is forty-five thousand a month the ceiling or the middle? If two-way messaging or appointment reminders arrive in a phase two, does volume double and the gap with it?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 670.9,
+      "end_time": 688.1,
+      "text": "Middle, honestly. Phase two ideas would grow it, but the fallback design also shrinks it over time, because the better our push delivery gets, the fewer texts we send. I'd plan on the forty-five thousand and revisit at the volume tiers."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 689.3,
+      "end_time": 705.3,
+      "text": "Two, what's the pilot-phase spend while we're proving any of this works? Because if the pilot is four thousand messages a month, the monthly gap during pilot is thirty-six pounds, and we're really arguing about the steady state."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 705.8,
+      "end_time": 717.6,
+      "text": "Correct, the pilot-phase difference is noise. This decision is about the shape of the programme at scale, and about which contract we're locked into when we get there."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 719.1,
+      "end_time": 725.0,
+      "text": "Good, then five grand a year stands as the thing to justify. Convince me."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 725.9,
+      "end_time": 736.0,
+      "text": "I'll take it, because for me this genuinely isn't a finely balanced decision, and I want to explain why rather than just assert it."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 737.8,
+      "end_time": 762.6,
+      "text": "Start with what a message actually contains. A phone number we hold because someone is a patient on a cardiology programme, plus content that, however carefully worded, exists because of their treatment. Under GDPR that's personal data in a health context from the moment it leaves us. Where it's processed and stored isn't a detail, it's a primary question."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 763.8,
+      "end_time": 796.2,
+      "text": "With Bridgebird, that data is routed through and processed on US infrastructure. That makes it an international transfer, which means transfer mechanisms, a transfer risk assessment, ongoing monitoring of the legal landscape on US access to data, and defending all of that at every Wrenfield privacy review for the life of the contract. It's not a form you fill in once, it's a standing liability that someone, in practice me and the data protection team, carries forever."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 796.8,
+      "end_time": 813.6,
+      "text": "With Corvane, processing stays in the EU, and the whole question simply never arises. No transfer, no TRA, no exposure to the next round of legal turbulence on transatlantic data flows. An entire category of risk deleted from the programme."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 815.2,
+      "end_time": 827.0,
+      "text": "Playing this straight though, transfers happen every day. Half our corporate tooling has US processing somewhere in the chain. We manage it with contracts. Why is this different?"
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 827.9,
+      "end_time": 865.7,
+      "text": "Two reasons. First, sensitivity: our corporate tooling isn't carrying patient-programme data. The bar rises with the data, and health context is the top of the scale. Second, our own policy: Wrenfield's information security standard explicitly prefers UK or EU processing for anything patient-related, and any exception needs a documented justification approved at director level. So the true Bridgebird price isn't £0.019, it's £0.019 plus an exception case I'd have to write, defend, and re-defend annually, with a real chance the privacy team simply says no after we've spent integration effort."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 867.7,
+      "end_time": 879.0,
+      "text": "How long does one of these transfer risk assessments actually take you, in person-days? I want the hidden cost in the same units as the visible one."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 880.3,
+      "end_time": 904.2,
+      "text": "For a vendor with no attestations, realistically eight to ten days of my team's time to do the first one properly, then an annual refresh at two or three days, plus legal review time we buy by the hour. Price that however you like, it dwarfs the messaging delta in year one and keeps costing after that."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 904.9,
+      "end_time": 916.7,
+      "text": "So on a crude reckoning the compliance overhead alone eats the saving before a single message is sent. Fine. That's the number I needed to hear said aloud."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 918.4,
+      "end_time": 937.3,
+      "text": "It's also worth saying Claire isn't on this call, but patient trust is her drum, and if a patient ever asks where does my data go, the answer stays inside Europe is one sentence. The alternative answer is a paragraph with a lawyer in it."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 938.3,
+      "end_time": 946.3,
+      "text": "That's the version I'd put on a slide, honestly. Residency isn't only a compliance control, it's an answerable question."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 948.3,
+      "end_time": 968.9,
+      "text": "And then there's the attestation gap, which for me is nearly as decisive as residency. Corvane's healthcare compliance pack is essentially a pre-assembled vendor assurance file, information security certification, healthcare-specific processing terms, breach notification commitments with defined timescales, subprocessor transparency, audit rights. My vendor assessment on that is days."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 970.2,
+      "end_time": 996.3,
+      "text": "Bridgebird has none of that, no healthcare attestations at all. Not because they're bad at what they do, but because healthcare isn't their market. My assessment becomes a from-scratch security review of a company with no compliance artefacts to show me, questionnaires, evidence chasing, weeks of elapsed time, and an uncertain outcome. That's cost too, it just doesn't appear on an invoice."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 997.0,
+      "end_time": 1022.7,
+      "text": "From the engineering side there's a security texture difference too, small things that tell you about a vendor. Corvane signs its delivery webhooks so we can verify events actually came from them, supports scoped API keys per environment, and rotates credentials through their console with zero downtime. Bridgebird uses a single static account token, and webhook verification is on the roadmap."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1024.4,
+      "end_time": 1039.9,
+      "text": "On the roadmap is vendor for no. And webhook forgery isn't theoretical for us, those receipts drive patient-facing behaviour. An attacker who can fake delivery events can suppress reminders. Signed webhooks move that from possible to impractical."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1041.0,
+      "end_time": 1053.2,
+      "text": "I did flag the static token to Bridgebird during the trial, to be fair, and they were receptive. But receptive isn't shipped, and we'd be building on the promise."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1053.7,
+      "end_time": 1073.0,
+      "text": "Also in Corvane's pack and worth minuting: breach notification with defined timescales measured in hours not working days, named subprocessors with change notice, and audit rights we'll never use but must have. Those clauses take weeks to negotiate from scratch, and here they're the starting template."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1074.5,
+      "end_time": 1100.1,
+      "text": "Can I add the operational angle? The SLA gap is real as well. Corvane commit to 99.95% with service credits and they publish their incident history, which I like, companies that show you their outages have working monitoring. Bridgebird offer 99.9% on the standard tier, best efforts language, credits only on the enterprise tier, which, note, is also not £0.019 anymore."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 1100.9,
+      "end_time": 1113.5,
+      "text": "What do service credits actually get us on 99.95%? In practice, if they're down for an hour, we get what, pounds off the bill? The patient still missed the reminder."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1115.3,
+      "end_time": 1137.2,
+      "text": "Credits aren't compensation, they're an incentive structure, and you're right that they don't retroactively deliver a text. What actually protects the patient is our failover design, queueing and retry on our side. The SLA tells you how often you'll need it, and the credits tell you the vendor believes their own number."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1138.3,
+      "end_time": 1151.4,
+      "text": "And the 99.95% commitment comes with an incident communication clause, status page plus proactive notification within fifteen minutes. With an unattested vendor you find out you're down from your own graphs."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 1151.9,
+      "end_time": 1156.1,
+      "text": "That I understand. Buying the vendor's confidence, not the refund."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1157.7,
+      "end_time": 1177.0,
+      "text": "And one thing from the trial worth putting on the record: functionally they were both good. This isn't a case of the cheap one being broken. If these were marketing messages I'd probably be arguing for Bridgebird. It's the context that decides it, not the engineering."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1177.9,
+      "end_time": 1184.2,
+      "text": "Which is the right way round to argue it, evidence first. Gareth, where's your needle?"
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 1186.0,
+      "end_time": 1210.8,
+      "text": "Moving, credit where due. James's point about the exception process is the one that lands for me, because I've watched those annual re-justifications eat days of senior time, and that's my budget line too, just hidden. Five grand a year against a standing compliance liability plus a from-scratch vendor review is not the trade it looked like on paper."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 1212.1,
+      "end_time": 1225.1,
+      "text": "But I'm not done. If we're paying the healthcare premium, I want the healthcare premium negotiated. Aisha, you said volume tiers above our initial commitment. What does the curve look like?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1225.7,
+      "end_time": 1242.5,
+      "text": "Published tiers drop the rate at a hundred thousand messages a month, which we won't hit in year one. But their sales engineer mentioned they do programme-based pricing for multi-year health deals, so there's clearly room below the rate card."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 1244.1,
+      "end_time": 1268.9,
+      "text": "There always is. Then my position is: I support Corvane on the condition that commercials come through me before signature, and I go in asking for the hundred-thousand tier rate against a two-year commitment. Worst case they say no and we've lost nothing. Best case the forty-seven percent premium becomes twenty and this meeting cost less than it looks."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1269.8,
+      "end_time": 1278.7,
+      "text": "That's a condition I'm happy to build into the decision. Anything else material before we formalise? Dan, integration effort, any difference?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1280.6,
+      "end_time": 1298.7,
+      "text": "Nothing decision-changing. Both are clean REST APIs with webhook receipts. Corvane's docs are older-fashioned but complete, and their sandbox behaved identically to production in Aisha's trial, which is more than most. I'd budget the same two-week integration either way, so effort doesn't discriminate."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1300.0,
+      "end_time": 1310.0,
+      "text": "Agreed. Bridgebird's developer experience is nicer, and I said so in the pack, but nicer docs don't move a procurement decision on patient data."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1310.8,
+      "end_time": 1333.4,
+      "text": "One condition from my side as well: the contract needs the region-pinning option Aisha mentioned exercised explicitly, traffic pinned to EU regions in the order form, not left as a default that could change. And I want their compliance pack attached to our vendor file before go-live, which is admin, but it's my admin."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1335.1,
+      "end_time": 1342.2,
+      "text": "Both noted for the order form. Then let me say it formally so the minutes are clean."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1343.3,
+      "end_time": 1365.5,
+      "text": "Proposal: Compass selects Corvane Health as SMS provider for the programme, on data residency and compliance grounds, EU processing, the healthcare compliance pack, and the 99.95% SLA, accepting the roughly 47% higher unit cost, £0.028 against Bridgebird's £0.019, with commercial negotiation through Gareth before signature and EU region-pinning written into the contract. Gareth?"
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 1367.5,
+      "end_time": 1383.9,
+      "text": "Agreed on those conditions. And I want it minuted that finance challenged the premium and was satisfied on the compliance case, because when someone asks me in Q3 why we pay 2.8p a text, I'm forwarding them these minutes."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1385.3,
+      "end_time": 1388.6,
+      "text": "Agreed, and happily. This is the defensible choice."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1389.4,
+      "end_time": 1389.9,
+      "text": "Agreed."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1391.6,
+      "end_time": 1392.1,
+      "text": "Agreed."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1393.3,
+      "end_time": 1408.8,
+      "text": "Then we're decided: Corvane Health it is. Actions before we drop to the details. Gareth, commercials and contract negotiation with Corvane, opening position the volume-tier rate on a two-year term, and you'll have that conversation started when?"
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 1409.3,
+      "end_time": 1427.3,
+      "text": "Their commercial contact is already in my inbox from the pack. I'll open negotiations tomorrow and I'd expect a concluded position by Friday the third of July. If they drag past that I'll flag it, because I know Dan wants the integration slot."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1428.8,
+      "end_time": 1450.6,
+      "text": "I do. I'm pencilling the integration for the sprint starting the sixth of July, Aisha leading, on the assumption the contract lands by the third. If it slips a few days we can start against the sandbox, but I don't want to write production credentials into a plan before there's a signature."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1451.5,
+      "end_time": 1466.2,
+      "text": "On credentials, when they do arrive: production API keys go into the managed secrets store, never into config files, and I want separate keys for staging and production from day one so revocation is surgical."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1468.0,
+      "end_time": 1477.2,
+      "text": "Standard practice on Compass already, and Corvane's scoped keys make it clean. You'll get the key inventory in the go-live security pack."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1478.4,
+      "end_time": 1485.9,
+      "text": "And the sandbox key from the trial gets revoked when I close the evaluation account, so nothing lingers."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1486.5,
+      "end_time": 1511.3,
+      "text": "Fine by me. I'll turn the trial harness into the real integration spike, the webhook receipt handling is half-built already from the evaluation, so two weeks is comfortable. I'll also draft the failover behaviour, what happens to reminders if Corvane has an outage, because 99.95% still leaves minutes a month and I'd rather the queue drains late than drops."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1512.8,
+      "end_time": 1527.5,
+      "text": "Good instinct. Queue and retry, never silently drop, a missed dose reminder that arrives an hour late with an apology beats one that never arrives. And add the outage case to the risk log, Maya."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1528.4,
+      "end_time": 1540.6,
+      "text": "I'll also wire an alert on receipt-failure rate. If delivery success drops below a threshold for fifteen minutes, we page ourselves rather than wait for patients to tell us."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1542.5,
+      "end_time": 1547.9,
+      "text": "Threshold and page destination in the runbook please, not just in your head."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1549.2,
+      "end_time": 1550.8,
+      "text": "In the runbook, promised."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1551.5,
+      "end_time": 1563.2,
+      "text": "Taking it. James, your actions: vendor assessment sign-off off the back of their compliance pack, and the residency pinning language to Gareth for the order form. By when?"
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1564.8,
+      "end_time": 1578.7,
+      "text": "Pack review is genuinely quick given what they publish, sign-off by end of next week, the second. Contract language to Gareth by Monday so it's in his opening draft, not a late addition."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 1579.7,
+      "end_time": 1583.4,
+      "text": "Appreciated, late additions are where discounts go to die."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 1585.4,
+      "end_time": 1601.7,
+      "text": "And for planning purposes I'll set the budget line at the un-negotiated rate, one thousand two hundred and sixty a month at steady state, so any discount I land shows up as an underspend rather than an optimistic forecast."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1603.1,
+      "end_time": 1605.2,
+      "text": "Sandbagging as fiscal prudence. Approved."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1605.9,
+      "end_time": 1615.5,
+      "text": "Also, procurement formality check, Gareth. Do we need a competitive tender record at this spend level or does the evaluation pack cover it?"
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 1617.2,
+      "end_time": 1634.0,
+      "text": "Pack covers it. A two-vendor evaluated comparison with a scored matrix is exactly what our procurement policy wants at this contract size. Just make sure the final pack version lands in the procurement file, Aisha, with the scores as presented."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1635.0,
+      "end_time": 1639.6,
+      "text": "I'll send the frozen version tomorrow with the trial data attached."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1641.6,
+      "end_time": 1655.1,
+      "text": "And while we've got everyone, three product-level details that shouldn't wait for the integration sprint. First, sender ID. Texts arrive from a name, not a number. Do they say Compass, or Wrenfield?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1656.5,
+      "end_time": 1673.7,
+      "text": "It matters more than it sounds, alphanumeric sender IDs can't be replied to, so whatever name we use, the message has to carry any reply path we need. My instinct is Compass, it's what the patient recognises from their phone screen."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1674.5,
+      "end_time": 1701.3,
+      "text": "Careful, though. Compass from an unknown sender means nothing to a patient who enrolled two months ago and forgot the app's name. And there's an anti-fraud angle, health-branded texts are a phishing magnet, so whatever we choose we should tell patients at onboarding exactly what sender name to expect and that we'll never ask for anything by text. That wording goes to Sofia's team."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1703.1,
+      "end_time": 1715.2,
+      "text": "There's also a length constraint worth knowing: alphanumeric sender IDs cap at eleven characters. Compass fits, Wrenfield Therapeutics doesn't, so the brand conversation has a hard technical rail anyway."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 1716.3,
+      "end_time": 1723.1,
+      "text": "Eleven characters may be the first constraint this programme has ever respected on the first attempt."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1723.6,
+      "end_time": 1736.2,
+      "text": "Let's not solve it now, it's an Elena and Sofia conversation. I'll put sender identity and anti-phishing wording on the agenda for the next patient-experience session. Second detail: quiet hours."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1737.6,
+      "end_time": 1756.9,
+      "text": "Already in the reminder engine design, no SMS before eight in the morning or after nine at night local time, and dose reminders that fall in quiet hours shift rather than drop. The OTP flow is exempt because the patient is actively enrolling at that moment."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 1757.8,
+      "end_time": 1768.3,
+      "text": "Does shifting a reminder out of quiet hours muddy the adherence data? If the dose was due at seven and the text goes at eight."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1770.1,
+      "end_time": 1780.6,
+      "text": "It's recorded as shifted. The analytics see both the scheduled time and the actual send time, so nobody mistakes a delivery policy for patient behaviour."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1781.7,
+      "end_time": 1782.6,
+      "text": "Good answer."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1783.1,
+      "end_time": 1789.9,
+      "text": "Good. Third: opt-out. Someone texts STOP to an alphanumeric sender that can't receive replies, what happens?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1791.4,
+      "end_time": 1814.1,
+      "text": "Corvane handles the carrier-level STOP behaviour on their side, and we get the opt-out event by webhook, so we can reflect it in the patient's channel preferences automatically. That event will want to land in the consent event log Dan's building in the current sprint, actually, channel preference changes are exactly what it's for."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1815.0,
+      "end_time": 1822.9,
+      "text": "Nice catch, and cheap to do since the log's designed generic. I'll add SMS opt-out as an event type."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1824.8,
+      "end_time": 1834.5,
+      "text": "And STOP must win instantly, even if the patient's in-app preferences say otherwise. A carrier opt-out is not a preference, it's an instruction."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1835.7,
+      "end_time": 1837.0,
+      "text": "Instant, and logged."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1837.6,
+      "end_time": 1857.8,
+      "text": "Two edge cases to park with owners before we recap. Stale numbers: patients change phones, and a number that starts hard-failing delivery should trigger a contact-details check in the app rather than us texting a stranger for six months. I'll design the failure-count threshold into the integration spike."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1859.4,
+      "end_time": 1872.8,
+      "text": "Make the threshold conservative. A recycled mobile number receiving programme messages is a disclosure incident, not an inconvenience. Better to nag the patient to confirm their number early than to keep transmitting."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1873.8,
+      "end_time": 1890.1,
+      "text": "Understood. Second edge: patients travelling. EU roaming delivers fine, Corvane covers UK numbers roaming under the same rate, so no action needed, just noting it was tested. Texts landed in Spain during the trial, thanks to my mum's holiday."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1892.1,
+      "end_time": 1902.2,
+      "text": "The most useful thing a parent has done for this programme yet. Both noted, first one into the spike, second into the test evidence."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1903.5,
+      "end_time": 1908.9,
+      "text": "And the stale-number handling can reuse the channel-preference plumbing, so it's cheap. Fine."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1909.6,
+      "end_time": 1919.3,
+      "text": "That's the second time this month a decision from one workstream has slotted straight into another. The consent log earning its keep already."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1921.0,
+      "end_time": 1942.4,
+      "text": "Long may it continue. Right, recap and we can all have twenty minutes back. Decision: Corvane Health selected as SMS provider on residency and compliance grounds, £0.028 a message against Bridgebird's £0.019, accepting roughly 47% higher unit cost, conditional on Gareth's commercial negotiation before signature and EU region-pinning in the contract."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1943.4,
+      "end_time": 1974.9,
+      "text": "Actions: Gareth opens commercials tomorrow, concluded position by Friday the third of July. James, contract residency language to Gareth by Monday, vendor sign-off by the second. Aisha, integration spike from the sixth, including failover and queue-drain behaviour. Dan, SMS opt-out event type into the consent log, integration slot planned for the sprint of the sixth. Me: outage risk to the risk log, sender identity and anti-phishing wording onto the patient-experience agenda. Anyone holding anything back?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1976.9,
+      "end_time": 1994.5,
+      "text": "One last practical: who tells Bridgebird? They put real effort into the trial and their sales engineer was genuinely helpful. I'd like us to decline properly, with the actual reason, no healthcare attestations and US routing, because that's feedback they can use."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1995.9,
+      "end_time": 2007.7,
+      "text": "I'll write it, and you're right. We may want them for something non-clinical one day, so we part on good terms. Aisha, anything technical you promised to return?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2008.5,
+      "end_time": 2019.8,
+      "text": "Just their sandbox credentials. I'll close the account and confirm the test data's deleted, which, given today's conversation, we should do properly and keep the deletion confirmation."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 2021.5,
+      "end_time": 2027.0,
+      "text": "Look at us, applying the standards. Keep the confirmation in the vendor file."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 2028.1,
+      "end_time": 2034.4,
+      "text": "Only that I reserve the right to be smug if I get the rate down."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2034.9,
+      "end_time": 2048.3,
+      "text": "If you get it down, Gareth, I'll minute the smugness. Thanks everyone, this was a model of how I want vendor calls to run, decision made, conditions clear, done in thirty-five minutes."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2049.8,
+      "end_time": 2057.3,
+      "text": "Thanks all. Dan, I'll walk you through the trial harness tomorrow morning so the spike estimate is real."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2058.2,
+      "end_time": 2060.7,
+      "text": "Nine thirty, bring the latency histograms."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 2062.5,
+      "end_time": 2067.5,
+      "text": "Thanks everyone. Pack review starts tonight, it's the fun kind of homework."
+    },
+    {
+      "speaker": "Gareth Lloyd",
+      "start_time": 2068.7,
+      "end_time": 2073.8,
+      "text": "You and I have very different definitions of fun, James. Bye all."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2074.3,
+      "end_time": 2075.2,
+      "text": "Bye everyone."
+    }
+  ]
+}

@@ -1,0 +1,469 @@
+{
+  "meeting": {
+    "title": "Compass — Daily Standup",
+    "held_at": "2026-07-21T09:30:00Z",
+    "participants": [
+      {
+        "name": "Dan Whitmore",
+        "email": "dan.whitmore@halewooddigital.co.uk"
+      },
+      {
+        "name": "Aisha Balogun",
+        "email": "aisha.balogun@halewooddigital.co.uk"
+      },
+      {
+        "name": "Rob Tanaka",
+        "email": "rob.tanaka@halewooddigital.co.uk"
+      },
+      {
+        "name": "Elena Sokolova",
+        "email": "elena.sokolova@halewooddigital.co.uk"
+      },
+      {
+        "name": "Priya Raman",
+        "email": "priya.raman@halewooddigital.co.uk"
+      }
+    ],
+    "duration_seconds": 900
+  },
+  "transcript": [
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2.3,
+      "end_time": 15.4,
+      "text": "Morning all, it's half nine, let's crack on. Usual order, yesterday, today, blockers, and keep it tight because there's a lot on. One reminder up front, retro is tomorrow at two."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 17.3,
+      "end_time": 27,
+      "text": "That's the combined retro and roadmap session, isn't it? Claire and Sofia are both joining, so it's not just us airing the laundry."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 28.5,
+      "end_time": 38.7,
+      "text": "It is, which is exactly why I want the big themes saved for tomorrow and today kept to the work. Aisha, kick us off."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 40.4,
+      "end_time": 56.5,
+      "text": "Morning. Yesterday I finished the session-timeout handling, so that's the first of the two high pen-test findings dealt with. Idle sessions now expire server-side after fifteen minutes and the app forces a clean re-authentication instead of failing silently."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 57.8,
+      "end_time": 64.6,
+      "text": "Fifteen minutes is the final number? I thought James wanted it aligned with Wrenfield's own policy."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 66.3,
+      "end_time": 77.8,
+      "text": "It is aligned, their internal standard is fifteen for anything patient-facing, so we matched it. The pen testers recommended anything under thirty, so we're comfortably inside both."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 79.3,
+      "end_time": 85.3,
+      "text": "Good, and that detail belongs in the evidence pack, not just in your head."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 87.4,
+      "end_time": 106.5,
+      "text": "It will be. Today I'm writing the automated tests around it, token refresh edge cases mostly, like what happens if the timeout lands mid-sync of the symptom diary. No blockers, but Priya, can you eyeball my evidence format before I attach it to the finding?"
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 107.6,
+      "end_time": 119.9,
+      "text": "Happy to. Use the same structure as the consent evidence pack, screenshots plus the test run export, and it drops straight into the readiness folder without James asking questions."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 120.7,
+      "end_time": 123.2,
+      "text": "Perfect, draft with you by lunchtime."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 124.5,
+      "end_time": 143.2,
+      "text": "Quick design question on the timeout while you're on it. When the session expires mid-way through a diary entry, what does the patient actually see? Because if we just dump them at the login screen and bin their half-written entry, that's a horrible moment."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 145.1,
+      "end_time": 158.6,
+      "text": "Right now the draft entry is held locally, so after they re-authenticate it's still there waiting. But the interstitial screen is a developer placeholder, it literally says session expired in grey text."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 159.9,
+      "end_time": 171,
+      "text": "Okay, I'll design a proper one this week, something reassuring, your entry is safe, just sign back in. I'll slot it in after the onboarding handover."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 173,
+      "end_time": 181.5,
+      "text": "Good, small thing but it's exactly the kind of edge a pen tester or a patient hits on day one."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 182.9,
+      "end_time": 191.4,
+      "text": "That's one of the two go-live conditions moving, which is what I want to see this week. Rob, you're up."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 192.2,
+      "end_time": 210.9,
+      "text": "I've got the other one, the verbose error pages. Yesterday I traced every place we render an exception to the user. There were four, two in the API and two in the web app, which is one more than the pen testers actually found."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 211.7,
+      "end_time": 213.8,
+      "text": "They'll enjoy hearing that. Today?"
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 215.1,
+      "end_time": 231.2,
+      "text": "Today I'm swapping all four for the generic error screen with a correlation ID, so support can still trace a problem without us leaking stack traces to the browser. Merged by end of day if review is quick."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 232,
+      "end_time": 236.7,
+      "text": "Send it my way, I'll turn the review around this afternoon."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 237.7,
+      "end_time": 242.3,
+      "text": "Any risk we blind ourselves in staging by scrubbing the responses?"
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 244.2,
+      "end_time": 259.9,
+      "text": "No, the full traces still go to the server logs, it's only the response body that changes. Priya, once it's merged you'll want to re-run the pen testers' reproduction steps so we close it like for like."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 261,
+      "end_time": 266.5,
+      "text": "Already on my list, I kept their original steps for exactly that reason."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 267.3,
+      "end_time": 283,
+      "text": "One real blocker from me. The Android emulator on the CI runner keeps timing out on the symptom diary tests, third day running. It's flakiness rather than a genuine failure, but it's eating my mornings re-running builds."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 284.6,
+      "end_time": 294,
+      "text": "I've hit it too. I'm fairly sure it's the runner image, it was updated last Tuesday and the timings changed straight after."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 294.7,
+      "end_time": 308.3,
+      "text": "Then let's stop donating days to it. Rob, pin the runner back to the previous image today. If tomorrow's builds are still flaky, escalate to me and I'll take it off you."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 309.9,
+      "end_time": 313.3,
+      "text": "Will do, I'll pin it straight after this."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 314.1,
+      "end_time": 315.3,
+      "text": "Elena."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 316.6,
+      "end_time": 334.4,
+      "text": "Yesterday was all onboarding, folding in Sofia's feedback from last Wednesday's check-in. The four-step flow is in the design file now, progress dots with step labels, the softer welcome wording, and consent promoted to its own full screen rather than a modal."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 336.4,
+      "end_time": 351.7,
+      "text": "Today I hand the updated screens to Rob for build, and then I start on the empty states for the symptom diary, first use, no data yet, that sort of thing. No blockers on my side."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 353,
+      "end_time": 363.7,
+      "text": "Can we do the handover straight after standup? Ten minutes, mostly the consent screen, because if it's a full screen now the back behaviour changes."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 365.5,
+      "end_time": 376.1,
+      "text": "Yes, grab me at ten. That is the main wrinkle, back from consent returns you to step one, it doesn't dismiss an overlay any more."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 378.2,
+      "end_time": 392.6,
+      "text": "While we're on it, does the consent screen still surface the version of the consent text? That label is part of the audit trail, it's what ties the patient's tap to a specific wording."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 394.2,
+      "end_time": 400.2,
+      "text": "It does, bottom of the screen, small but legible. Version number and effective date."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 401,
+      "end_time": 407.8,
+      "text": "Lovely. Then the build still matches what we verified end to end at Friday's readiness review."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 408.7,
+      "end_time": 411.7,
+      "text": "Good check. Right, Priya, your actual update."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 412.6,
+      "end_time": 424.5,
+      "text": "Yesterday I finished archiving the consent test evidence, the full end-to-end pack from the readiness review, so the consent thread is now genuinely closed rather than nearly closed."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 425.9,
+      "end_time": 442.5,
+      "text": "Today is regression planning for the new date. Working backwards from the twenty-second of September, the full regression pass has to start by the seventh, which means the pack needs to be final by the end of this sprint."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 443.2,
+      "end_time": 447.8,
+      "text": "That's tighter than it sounds when people say September out loud."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 449.5,
+      "end_time": 465.2,
+      "text": "It always is. What I need from everyone is stability. Any schema change from here on gets a heads-up in the channel before it merges, because every one costs me a re-run of the data setup scripts."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 466.1,
+      "end_time": 473.7,
+      "text": "Entirely fair. After the migration incident at the start of the month I think we've all internalised why."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 474.7,
+      "end_time": 490.8,
+      "text": "Once bitten. One tidy bit of news as well, Corvane closed the latency ticket yesterday, inside their SLA, so the SMS wobble from week two is formally done. I'll bring that to the retro as a vendor point."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 491.6,
+      "end_time": 503.9,
+      "text": "On Corvane, did their support portal credentials get rotated after that ticket? They emailed a temporary login and I want to make sure it didn't become a permanent one."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 506,
+      "end_time": 517,
+      "text": "Rotated Friday, and the new ones are in the vault, not in anyone's inbox. James actually asked the same thing, which tells you something about James."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 518.4,
+      "end_time": 523.5,
+      "text": "It tells you he's good at his job. Right, where were we."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 524.4,
+      "end_time": 541.8,
+      "text": "Good, that's a neat end to that saga. My turn then. Yesterday I reviewed Aisha's timeout branch and finished the capacity plan for the extra engineer Maya secured for the consent rework backlog. They started last Monday and are mostly through onboarding."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 543.6,
+      "end_time": 558.1,
+      "text": "Today I'm writing the retention note for the audit log, how long consent events live and where, and I'm sending Maya this week's updates for the risk log, she's circulating it every Thursday now."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 559.3,
+      "end_time": 568.6,
+      "text": "Does the risk log capture the CI flakiness? Across the three of us it has cost something like three days this sprint."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 570.4,
+      "end_time": 581,
+      "text": "From today it does. New bar, anything that costs the team more than a day gets a line in the log, however boring it looks."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 582.1,
+      "end_time": 592.3,
+      "text": "While we're near the risk log, the four medium pen-test findings. They're not go-live blockers, but are they scheduled anywhere, or are they drifting?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 593.7,
+      "end_time": 608.5,
+      "text": "Scheduled, next sprint, first week of August, and the new engineer takes at least two of them as their first solo pieces. The five lows are batched behind those. It's all in the plan Maya has."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 610.6,
+      "end_time": 617,
+      "text": "Good, that's all I wanted, a date attached to them rather than the word later."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 617.9,
+      "end_time": 633.6,
+      "text": "Can I raise one thing before we wrap the round? The medication reminder copy. The push notification says one thing and the in-app banner says another, and a patient will see both within seconds of each other."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 634.7,
+      "end_time": 647.9,
+      "text": "It's not final, that's the honest answer. Sofia is sending Wrenfield's approved tone-of-voice wording, it was due Friday and I chased yesterday. I'd hold off polishing either string until it lands."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 649.5,
+      "end_time": 666,
+      "text": "Agreed, but with a line in the sand. Elena, if the wording isn't with us by Wednesday, flag it to Maya and she'll raise it with Sofia directly. Client copy can't be blocking the build two months from go-live."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 668.1,
+      "end_time": 672.8,
+      "text": "Wednesday's the line then, and I'll chase again first thing tomorrow."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 674.1,
+      "end_time": 689,
+      "text": "Related, the quiet-hours logic. Rob and I found an odd case. If a patient logs their dose early, the reminder still fires at the scheduled time. Log it at six, get nagged at eight anyway."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 690.2,
+      "end_time": 696.2,
+      "text": "Confirmed it yesterday, it's real. The send job never checks the diary before firing."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 698,
+      "end_time": 704.4,
+      "text": "Is that the same job that handles the SMS fallback through Corvane, or push only?"
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 705.3,
+      "end_time": 716.3,
+      "text": "Same job, both channels, so one fix covers the texts as well. Single check before send, and neither channel nags someone who's already logged the dose."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 718.3,
+      "end_time": 720.8,
+      "text": "What does the fix cost us?"
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 722.4,
+      "end_time": 732.6,
+      "text": "Small. A diary check before send, half a day including tests. The data's already indexed by patient and date, so the query is cheap."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 734.2,
+      "end_time": 748.2,
+      "text": "Then it's this sprint. Rob, pick it up after the error pages, say Thursday, done Friday. Reminders that ignore what the patient already did undermine the whole habit loop we sold at discovery."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 749.6,
+      "end_time": 754.2,
+      "text": "Thursday it is, no complaints, it's a satisfying one to fix."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 756.2,
+      "end_time": 766.8,
+      "text": "I'll add the early-dose case to the regression pack today while it's fresh, plus a quiet-hours boundary case at ten at night for good measure."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 768.1,
+      "end_time": 784.2,
+      "text": "One more from me, thirty seconds. The batched-writes pattern from the migration fix, I want it to be the default for every data migration from now on, not just the consent table. Can I write it up properly?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 785.2,
+      "end_time": 793.7,
+      "text": "Yes, short ADR, half a page, and bring it to the retro tomorrow, it's the best lessons-learned item we've got."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 794.7,
+      "end_time": 798.9,
+      "text": "Done, it'll be in the channel by end of day."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 800.1,
+      "end_time": 810.7,
+      "text": "While we're queuing retro items, I've got one on design handover timing. I'll save the detail, just flagging it now so it isn't a surprise."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 812.4,
+      "end_time": 824.3,
+      "text": "Noted, stick it on the board. Right, summary so nobody can claim ambiguity. Aisha, timeout tests today, evidence draft to Priya by lunch, ADR by end of day."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 825.9,
+      "end_time": 837.4,
+      "text": "Rob, error pages merged today, runner image pinned this morning, reminder fix Thursday into Friday. Elena, handover at ten, chase Sofia tomorrow, Wednesday deadline on the wording."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 838.2,
+      "end_time": 849.3,
+      "text": "Priya, regression pack scoping plus Aisha's evidence review and the two new cases. Me, retention note, and risk log updates to Maya in time for Thursday."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 850.1,
+      "end_time": 859.5,
+      "text": "One genuinely last thing, are we moving standup to quarter past nine next sprint for the new joiner? I heard it mentioned."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 861.3,
+      "end_time": 872.8,
+      "text": "Proposed, not decided, it depends on their other commitments, so we'll settle it at the retro. Right, that's us, a minute under. Thanks all, go build things."
+    }
+  ]
+}

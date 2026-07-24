@@ -1,0 +1,425 @@
+{
+  "meeting": {
+    "title": "Wrenfield Check-in — Onboarding Screens",
+    "held_at": "2026-07-15T11:00:00Z",
+    "participants": [
+      {
+        "name": "Maya Iyer",
+        "email": "maya.iyer@halewooddigital.co.uk"
+      },
+      {
+        "name": "Elena Sokolova",
+        "email": "elena.sokolova@halewooddigital.co.uk"
+      },
+      {
+        "name": "Sofia Marchetti",
+        "email": "sofia.marchetti@wrenfieldtx.example"
+      }
+    ],
+    "duration_seconds": 900
+  },
+  "transcript": [
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3.9,
+      "end_time": 15.2,
+      "text": "Sofia, hello, can you hear us both alright? Elena's here with me, and we've got a crisp fifteen minutes, so we'll dive straight in if that suits."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 17.1,
+      "end_time": 27.6,
+      "text": "Loud and clear, Maya. And yes, let's crack on, I've got the adherence working group at half past, so a sharp finish helps me too."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 28.8,
+      "end_time": 45.6,
+      "text": "Perfect. Today is purely the onboarding screens. Elena walks you through the updated flow, you tell us what Wrenfield needs changed, and we agree what's in and what's out while we've got the breathing room to the twenty-second of September."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 47.1,
+      "end_time": 61.8,
+      "text": "Thanks Maya. Sofia, you should have the prototype link from my email this morning, I'll talk to the same screens. As of today onboarding is five steps, welcome, about you, consent, medication setup, and reminders."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 63,
+      "end_time": 70.1,
+      "text": "I've got it open now. I actually had a proper play with it on the train in."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 71.8,
+      "end_time": 76.4,
+      "text": "Even better, unsupervised testing. So, first impressions before I bias you?"
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 77.6,
+      "end_time": 91.5,
+      "text": "Honestly, it's close. The flow makes sense and it's quick, I got through in about four minutes. My notes are mostly tone, plus one structural thing. Shall I just go through the list?"
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 92.7,
+      "end_time": 95.7,
+      "text": "Please, that's exactly what today is for."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 96.6,
+      "end_time": 119.7,
+      "text": "The welcome screen first. The words are fine for a pitch deck, but optimise your treatment journey is not how we talk to patients, and it's not how our nurses talk either. It needs to sound like a person. Something closer to, this app helps you keep track of your medication and how you're feeling."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 121.1,
+      "end_time": 138.3,
+      "text": "That's genuinely useful, and it matches something our own content review flagged, the reading age is too high on the first two screens. We aim for a reading age of about nine for patient-facing copy. Is that consistent with your standards?"
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 139.9,
+      "end_time": 157.5,
+      "text": "It is, our patient information team work to the same target. Which brings me to an offer. We have approved tone-of-voice wording for the cardiology programme, patient-tested phrasing for exactly these moments. You should be using ours rather than inventing your own."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 159,
+      "end_time": 168.6,
+      "text": "We'd love that, and it saves a review cycle later because your team have already signed it off. When could we have it?"
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 170.3,
+      "end_time": 181.2,
+      "text": "I'll send the tone-of-voice pack plus suggested wording for the welcome and reminder screens by Friday. It all exists, it just needs pulling into one document."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 182.7,
+      "end_time": 192.3,
+      "text": "Friday the seventeenth then, and I'll note it as an action on you. Elena, does Friday still work back from your build handover?"
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 193.4,
+      "end_time": 205.1,
+      "text": "It works if it genuinely lands on Friday. I'll fold the wording in on Monday and have the revised prototype with everyone by end of Monday the twentieth."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 207.2,
+      "end_time": 220.7,
+      "text": "Understood, deadline accepted. Now the structural one. Five steps feels like one too many. Step two asks who I am, step four asks about my medication. Why is that two separate conversations?"
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 221.4,
+      "end_time": 235.7,
+      "text": "The honest answer is that it mirrored our data model rather than the patient's head. We can merge about you into medication setup, it's only three fields, and the flow drops to four steps."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 237.2,
+      "end_time": 244.7,
+      "text": "Four feels right. Our drop-off data from the old portal was brutal after the fourth screen of anything."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 246.3,
+      "end_time": 257.2,
+      "text": "Then let's call it decided, onboarding goes to four steps. Welcome, consent, your details and medication together, then reminders. Elena, any objection from the design side?"
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 258.6,
+      "end_time": 270.8,
+      "text": "None, it actually tidies the progress indicator too. Which is my question back, Sofia. Dots or a bar? We've mocked both, dots with step labels, or a percentage bar."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 272.1,
+      "end_time": 282.5,
+      "text": "Dots with labels, without hesitation. A percentage bar on a four-step form is theatre, and the labels tell the patient what's coming, which matters more."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 284.3,
+      "end_time": 288.1,
+      "text": "Dots it is, that was our lean as well."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 289.5,
+      "end_time": 301.2,
+      "text": "While we're on the flow, do you have a time-to-complete target? Four minutes on my run felt fine to me, but I'm not seventy-four with a new diagnosis."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 303.4,
+      "end_time": 320.2,
+      "text": "Under three minutes is what we're designing to with the four-step version, measured from app open to the home screen. We'll test it properly with the panel, not just with people like us who fill in forms for a living."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 321.3,
+      "end_time": 329.7,
+      "text": "And it becomes a number we can actually report at steering, which Claire will like far more than a screenshot."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 330.8,
+      "end_time": 348.9,
+      "text": "On consent I have a slightly bigger note. Right now it opens as a pop-up over another step. For something this important that feels buried. Knowing what your team has been through building the audit side of it, it deserves its own moment."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 350.7,
+      "end_time": 371.7,
+      "text": "You're not alone there, our compliance analyst had the same instinct. So yes, we'll promote consent to a full screen, its own step, no overlay. And the version of the consent text stays visible at the bottom, that label is part of the audit trail, so it can't be dropped."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 373.1,
+      "end_time": 389.9,
+      "text": "Keep the version label, our medical governance people will actively like seeing it. And to be clear, nothing about the consent wording itself changes here? That went through your compliance process in June and I don't want to reopen it."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 390.7,
+      "end_time": 405.8,
+      "text": "Nothing changes in the wording, this is purely presentation. If the wording ever does change, that triggers the re-consent flow, which is exactly what the June review set up. But that's not what we're doing today."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 406.6,
+      "end_time": 410.8,
+      "text": "Perfect, I just wanted it said out loud with witnesses."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 412.3,
+      "end_time": 426.5,
+      "text": "Next, medication setup. Can a patient skip it and come back later? Plenty of people download the app in the clinic car park, and they don't have their repeat prescription in front of them."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 428.3,
+      "end_time": 435,
+      "text": "At the moment, no, it blocks. You can't finish onboarding without at least one medication entered."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 436.8,
+      "end_time": 452.8,
+      "text": "I'd push hard on that. Nurse-led enrolment sessions won't always have the full list to hand either, and if the app dead-ends there, people delete it. That's not a hypothesis, we watched it happen with the old portal."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 455,
+      "end_time": 457.1,
+      "text": "What would you want instead?"
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 458.7,
+      "end_time": 470.5,
+      "text": "Let them skip, with a clear nudge. Something like, add your medications later from the home screen. Then the app reminds them once, gently. Not daily nagging, once."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 471.8,
+      "end_time": 486.4,
+      "text": "We can do that. Skip on medication setup, a single follow-up reminder after twenty-four hours, and the home screen shows a set-up card until it's done. I'll design the card as part of Monday's pass."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 487.5,
+      "end_time": 500.5,
+      "text": "Agreed, and I'll flag to Dan that it's a small logic change on the reminders side, not just design. So that's decided too, medication setup becomes skippable with a one-time nudge."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 502,
+      "end_time": 504.9,
+      "text": "Wonderful. That one genuinely matters to me."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 507,
+      "end_time": 517.1,
+      "text": "Two more, then I'm done. Accessibility. A lot of the programme's patients are over sixty-five. What size is the body text on these screens?"
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 519.1,
+      "end_time": 535.9,
+      "text": "Sixteen point minimum for body text, larger for headings, and everything passes double-A contrast in light and dark mode. We also test with the system font size turned up two notches, and the flow holds together at the largest setting."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 536.8,
+      "end_time": 544,
+      "text": "And tap targets? Arthritic thumbs are a real constraint in this population, the buttons can't be dainty."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 544.8,
+      "end_time": 558.6,
+      "text": "All the primary buttons are full width and comfortably over the recommended minimum. The one I'm watching is the date picker, if it feels fiddly in testing it gets replaced with simple dropdowns."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 559.6,
+      "end_time": 570.9,
+      "text": "Good answer. Put a line about all of that in the next steering pack, it pre-empts a question Claire will otherwise ask you in front of everyone."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 572.9,
+      "end_time": 580.1,
+      "text": "Noted, I'll add an accessibility summary to the pack. Anything on language, while we're in this territory?"
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 582,
+      "end_time": 588.3,
+      "text": "I was going to ask. English only at go-live is my assumption, is that right?"
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 589.7,
+      "end_time": 605.6,
+      "text": "English only for the twenty-second of September, yes, that's been the working assumption since discovery. If the programme expands we revisit, but I'd rather say that plainly now than have it surface as a surprise in month three."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 607.7,
+      "end_time": 617,
+      "text": "Agreed, and it matches the programme's current cohort anyway. Fine, noted as understood, not as a gap. Last one from me then."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 618.9,
+      "end_time": 636.1,
+      "text": "A wish rather than a note. The team here keep talking about a short welcome video from one of our cardiology nurses on the first screen. Thirty seconds, a friendly face, this is what the app is for. Is that feasible?"
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 638.2,
+      "end_time": 659.2,
+      "text": "Feasible, yes, but I'll be straight with you, not for the twenty-second of September. Video means filming, consent from the nurse, medical sign-off on the script, captions, and localisation questions we haven't scoped. I won't trade the go-live date for a nice-to-have, we've moved it once and once is enough."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 660.1,
+      "end_time": 669.3,
+      "text": "That's fair, I half expected it. Can we at least keep it alive somewhere rather than letting it die in a spreadsheet?"
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 670.8,
+      "end_time": 685,
+      "text": "Better than that. There's a roadmap session next Wednesday, the twenty-second, and you're already invited. I'll put the welcome video on the candidate list for phase two and it can fight its corner there."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 686.3,
+      "end_time": 698.5,
+      "text": "Deal. And while you're adding things, carer access should be on that list too. Family members managing medication for a parent, it comes up constantly in the patient panel."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 700.1,
+      "end_time": 714.4,
+      "text": "It's a big feature, accounts, permissions, some genuinely fiddly consent questions, so definitely not before go-live. But yes, it goes on the phase two list alongside the video. Two additions, both parked, both alive."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 716.2,
+      "end_time": 722.9,
+      "text": "For what it's worth, I'd love to design carer mode one day. But agreed, not now."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 724.5,
+      "end_time": 730,
+      "text": "Understood on both. Right, that's my whole list, and quicker than I feared."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 731.6,
+      "end_time": 754.3,
+      "text": "Then let me play it back so we're all carrying the same version of the truth. Decided today, onboarding drops to four steps. Consent becomes its own full screen with the version label kept. Medication setup becomes skippable with a one-time nudge and a home screen card. And dots with step labels for progress."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 756.3,
+      "end_time": 769.8,
+      "text": "Actions. Sofia sends the tone-of-voice pack and approved wording by Friday the seventeenth. Elena folds the wording and today's changes into the prototype and circulates it by end of Monday the twentieth."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 771.4,
+      "end_time": 783.5,
+      "text": "And I add the accessibility summary to the steering pack, and put the welcome video and carer access on the phase two candidate list for next Wednesday's roadmap session."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 785.6,
+      "end_time": 804.1,
+      "text": "That matches my notes exactly. One tiny thing, when Elena sends the prototype on Monday, can it go to me and the patient panel inbox together? Two of the panel members love having a poke around, and their feedback has been gold so far."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 806.3,
+      "end_time": 820.5,
+      "text": "Happy to, I'll copy the panel inbox on the send. And I'd genuinely welcome their reaction to the new welcome wording, they'll be reading their own team's words back at them, in a sense."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 821.5,
+      "end_time": 829.9,
+      "text": "They'll enjoy that enormously. They found two typos in the last build and were insufferable about it for a week."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 831.5,
+      "end_time": 837.8,
+      "text": "As is their right. Typo hunters are a QA team you don't have to pay."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 839.8,
+      "end_time": 846.5,
+      "text": "On that note, anything else before we give you five minutes back for the working group?"
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 848.1,
+      "end_time": 853.5,
+      "text": "Nothing from me, this was a good one. Same time in two weeks?"
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 854.6,
+      "end_time": 865.1,
+      "text": "Same time in two weeks, though we'll see you before that at the roadmap session. Thanks Sofia, and thank the panel for the train-journey testing."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 867,
+      "end_time": 869.5,
+      "text": "Will do. Bye both, speak Wednesday."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 870.7,
+      "end_time": 872,
+      "text": "Thanks Sofia, bye."
+    }
+  ]
+}

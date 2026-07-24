@@ -1,0 +1,2095 @@
+{
+  "meeting": {
+    "title": "Go-live Readiness Review",
+    "held_at": "2026-07-17T10:00:00Z",
+    "participants": [
+      {
+        "name": "Maya Iyer",
+        "email": "maya.iyer@halewooddigital.co.uk"
+      },
+      {
+        "name": "Dan Whitmore",
+        "email": "dan.whitmore@halewooddigital.co.uk"
+      },
+      {
+        "name": "Aisha Balogun",
+        "email": "aisha.balogun@halewooddigital.co.uk"
+      },
+      {
+        "name": "Rob Tanaka",
+        "email": "rob.tanaka@halewooddigital.co.uk"
+      },
+      {
+        "name": "Elena Sokolova",
+        "email": "elena.sokolova@halewooddigital.co.uk"
+      },
+      {
+        "name": "Priya Raman",
+        "email": "priya.raman@halewooddigital.co.uk"
+      },
+      {
+        "name": "James Odum",
+        "email": "james.odum@wrenfieldtx.example"
+      },
+      {
+        "name": "Claire Ashworth",
+        "email": "claire.ashworth@wrenfieldtx.example"
+      }
+    ],
+    "duration_seconds": 5400
+  },
+  "transcript": [
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3.5,
+      "end_time": 26.6,
+      "text": "Right, good morning everyone. It has just gone ten, so let's make a start. This is the go-live readiness review for Compass, we have the full ninety minutes booked, and I suspect we will use every one of them. Claire, James, thank you both for making the trip over to us for this one."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 27.8,
+      "end_time": 36.8,
+      "text": "Morning all. Happy to be here in person for once, it makes a change from the little rectangles on a screen."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 37.6,
+      "end_time": 44.9,
+      "text": "Morning. I have got the pen-test pack with me, so whenever you want it, I am ready."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 46.6,
+      "end_time": 67.1,
+      "text": "Perfect, you are actually first on the agenda. Before we start, a note on who is in the room. Sofia sends her apologies, she is at the patient services conference in Manchester, so Claire has kindly agreed to cover the support handover item on behalf of Sofia's team."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 67.7,
+      "end_time": 81.8,
+      "text": "Yes, Sofia briefed me yesterday afternoon, so I have her notes and her slides. If anything gets too detailed I will take it away, but I should be able to cover the essentials."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 83.9,
+      "end_time": 116.0,
+      "text": "Great. Gareth also sends apologies, but the commercials were settled at steering on the eighth so we do not need him today. So, the purpose of this meeting. At steering we moved go-live from the first of September to the twenty-second of September, and today is the formal readiness review against that new date. The outcome we need by the end of this session is a clear go, no-go, or conditional go for the twenty-second."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 117.0,
+      "end_time": 131.1,
+      "text": "And just to set expectations, my view walking in is that we are in decent shape, but there are two or three items that will need conditions attached rather than a clean pass."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 132.5,
+      "end_time": 162.5,
+      "text": "That is a fair preview. The agenda, then. James opens with the penetration test results, because frankly that gates everything else. Then Priya takes us through the consent flow verification, which we want to formally close today. Then the readiness checklist proper: infrastructure and rollback with Dan and Aisha, monitoring and alerting, data migration dry-run results from Rob, support handover and training via Claire, and the accessibility check from Elena."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 163.2,
+      "end_time": 178.6,
+      "text": "After the checklist we will review the go-live risk log, and then I want a formal sign-off round where every person at this table states their position on the record. Any objections to that running order?"
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 181.2,
+      "end_time": 193.6,
+      "text": "None from me. One request though, can we hold questions on the medium findings until I have been through all eleven? Otherwise we will rabbit-hole on the first one."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 194.5,
+      "end_time": 200.1,
+      "text": "Agreed, we will do the full read-through first and then discuss. Anyone else?"
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 201.6,
+      "end_time": 218.3,
+      "text": "Just a housekeeping one. I will be taking the compliance minutes today because this session forms part of the release evidence pack, so if you make a commitment, expect me to read it back to you at the end."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 219.4,
+      "end_time": 220.7,
+      "text": "Consider us warned."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 221.5,
+      "end_time": 235.2,
+      "text": "For context on my side, I am reporting the outcome of this meeting to the Wrenfield executive committee on Monday, so the more precise we are today, the easier my Monday becomes."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 237.1,
+      "end_time": 254.6,
+      "text": "Then we will aim to hand you a decision you can read out verbatim. One more piece of housekeeping, coffee is on the side, and we will take a two-minute comfort break around the hour mark rather than a formal pause."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 255.2,
+      "end_time": 261.6,
+      "text": "Seconded on the coffee, some of us were in at seven staging the demo environment."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 262.9,
+      "end_time": 270.2,
+      "text": "That is actually quite useful, half my actions from steering only survived because Priya wrote them down."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 271.4,
+      "end_time": 280.0,
+      "text": "Right, noted, Priya is the institutional memory as ever. James, the floor is yours. Take us through the pen test."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 280.8,
+      "end_time": 303.9,
+      "text": "Thanks Maya. So, background for anyone who has not tracked this closely. We commissioned Kestrel Assurance to run a full penetration test against the Compass staging environment, the API layer, and the mobile app builds. Testing ran from the sixth to the tenth of July, and we received the final written report on Tuesday."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 305.6,
+      "end_time": 323.6,
+      "text": "The headline is eleven findings in total. Two rated high, four medium, and five low. No criticals, which given this is a first full test of a new patient-facing platform, is honestly a better position than I feared when we scoped it."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 324.2,
+      "end_time": 334.0,
+      "text": "Sorry, before you carry on, how does that compare to what Kestrel would normally expect? I need a benchmark for my own reporting."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 336.1,
+      "end_time": 357.5,
+      "text": "Their lead tester said a first test on a greenfield health app typically lands between fifteen and twenty-five findings with at least one critical. So eleven and no criticals puts us better than typical. But the two highs are genuinely serious and I want nobody leaving this room thinking otherwise."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 358.5,
+      "end_time": 371.8,
+      "text": "Before the detail, can you say a word on scope and method for the minutes? The evidence pack needs to show the test was adequate, not just that we did one."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 373.2,
+      "end_time": 401.9,
+      "text": "Of course. Scope was the full staging environment, the public API, both mobile builds, and the web views, tested authenticated and unauthenticated, with test patient accounts we seeded for them. Method was their standard health-sector methodology, a week of manual testing on top of automated scanning, two testers, one of whom specialises in mobile. The report includes the methodology annex, so the pack can cite it directly."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 402.6,
+      "end_time": 406.0,
+      "text": "Perfect, that is exactly the sentence I needed."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 408.6,
+      "end_time": 411.6,
+      "text": "Understood. Take us through the highs first."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 412.5,
+      "end_time": 433.5,
+      "text": "High number one is session-timeout handling. When a user's session goes idle, the app hides the screen behind the login prompt, but the session token itself is never invalidated server-side. Kestrel demonstrated that a captured token remained valid for over twenty-four hours after the user had apparently logged out."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 435.0,
+      "end_time": 452.5,
+      "text": "And to be clear about the mechanics, the timeout today is enforced purely client-side. The app throws you back to the login screen after fifteen minutes, but the API will happily keep honouring the old token because we never revoke it."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 453.6,
+      "end_time": 476.3,
+      "text": "Exactly. On a patient's own phone the practical risk is modest, but think about shared devices, a family tablet, a library computer using the web view. Someone opens the symptom diary of the previous user without ever authenticating. For a cardiology support app holding medication schedules and symptom records, that is not acceptable."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 477.1,
+      "end_time": 480.5,
+      "text": "No, it is not. What is the fix?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 482.4,
+      "end_time": 509.4,
+      "text": "Three parts. Server-side idle expiry at fifteen minutes to match the client, an absolute session lifetime of twelve hours regardless of activity, and explicit token revocation on logout so signing out actually means something at the API. I have the design written up, it touches the auth middleware and the token store, and I estimate four days of build plus two of test."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 510.0,
+      "end_time": 516.4,
+      "text": "Which matches what Kestrel suggested as remediation, so no argument from me on the approach."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 517.7,
+      "end_time": 519.4,
+      "text": "Owner and date, Aisha?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 520.6,
+      "end_time": 530.9,
+      "text": "Me, and I will have it code-complete by the thirty-first of July, deployed to staging the same week so it is ready for retest."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 531.7,
+      "end_time": 543.3,
+      "text": "Before we leave high number one, a couple of questions. James, how did Kestrel actually demonstrate this? I want to understand the attack, not just the finding."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 545.0,
+      "end_time": 568.1,
+      "text": "They logged in on a test account, captured the bearer token from the traffic, waited out the client-side timeout so the app showed the login screen, and then replayed the token directly against the API from a separate machine. Full access to the diary and the medication schedule, twenty-six hours after the apparent logout."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 568.7,
+      "end_time": 582.0,
+      "text": "Which is a completely fair test, and slightly embarrassing in hindsight because we discussed server-side expiry back in April and parked it as a fast-follow. Lesson learned about parking security items."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 584.1,
+      "end_time": 593.1,
+      "text": "Does the fix change anything for how patients experience the app day to day? Sixty-eight-year-olds do not love being logged out."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 594.1,
+      "end_time": 613.8,
+      "text": "Minimal change. The app already shows the login screen after fifteen idle minutes, so the visible behaviour is the same, the difference is the server now agrees with it. Biometric unlock still works, so for most patients getting back in is a thumbprint, not a password."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 615.2,
+      "end_time": 622.9,
+      "text": "And that is the crucial bit for this cohort, the re-entry has to be one gesture. It is."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 623.6,
+      "end_time": 640.3,
+      "text": "One more detail worth minuting. Kestrel also checked whether tokens survive a password change, and currently they do, which the revocation work fixes for free since it is the same mechanism. Aisha's design covers it, I have reviewed it."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 642.9,
+      "end_time": 651.0,
+      "text": "It does, password change nukes every session for that account. That was actually the easiest of the three parts."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 651.9,
+      "end_time": 654.9,
+      "text": "Good. Thank you. High number two, James."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 656.4,
+      "end_time": 680.4,
+      "text": "High number two is verbose error pages leaking stack traces. If you throw an unhandled exception at the API, the response comes back with the full stack trace. File paths, framework version numbers, in one case a snippet of the SQL that failed. Kestrel triggered it reliably on the symptom-diary endpoint with a malformed date parameter."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 681.5,
+      "end_time": 702.5,
+      "text": "That one is mine, and honestly it is a configuration miss rather than a design flaw. Staging is still running with development-mode error handling switched on. But James is right that the fix is not just flipping the flag, because we would then be flying blind when something breaks."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 703.3,
+      "end_time": 704.5,
+      "text": "Go on."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 706.4,
+      "end_time": 729.9,
+      "text": "So the proper fix is a global exception handler. Anything unhandled returns a generic error page with a correlation ID, and the full detail, stack trace included, goes to our internal structured logs only. The correlation ID lets support tie a patient complaint to the exact log entry without anything sensitive ever leaving the server."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 730.5,
+      "end_time": 745.9,
+      "text": "And we will add a regression test that deliberately throws on every route class and asserts the response body contains no stack frames. Otherwise this creeps back in six months when someone adds a new controller."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 747.2,
+      "end_time": 753.6,
+      "text": "That test is a very good idea, put that in the evidence for the retest."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 754.8,
+      "end_time": 756.1,
+      "text": "Owner and date?"
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 756.9,
+      "end_time": 766.3,
+      "text": "Me. It is smaller than the session work, I will have it done by the twenty-eighth of July, on staging that week."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 768.0,
+      "end_time": 788.1,
+      "text": "Good. So let me state this plainly for the minutes, because it is the crux of today. The two high findings, session-timeout handling and the verbose error pages leaking stack traces, must close before go-live. That is a hard condition, not an aspiration. Everybody content with that?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 788.7,
+      "end_time": 789.9,
+      "text": "Agreed."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 792.0,
+      "end_time": 800.6,
+      "text": "Agreed, and Wrenfield security would not countersign the release without it, so it is a condition from our side regardless."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 801.6,
+      "end_time": 803.7,
+      "text": "Agreed from me as sponsor."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 805.1,
+      "end_time": 807.2,
+      "text": "Right. James, the four mediums."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 807.9,
+      "end_time": 841.7,
+      "text": "Medium one, no rate limiting on the SMS one-time-passcode endpoint. As it stands you could hammer it and both run up our Corvane bill and potentially enumerate registered phone numbers. Medium two, an outdated dependency in the PDF export library with a known vulnerability, there is a patched version available. Medium three, the staging API has an overly permissive cross-origin policy, effectively a wildcard. Medium four, several security headers are missing, no content security policy on the web views."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 844.3,
+      "end_time": 858.8,
+      "text": "None of those are exploitable in a way that directly exposes patient data today, which is why they are mediums, but my strong preference is that all four are fixed before go-live as well."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 859.7,
+      "end_time": 888.4,
+      "text": "And this is where I want to push back a little, James. Not on the substance, on the sequencing. Between now and the twenty-second of September my team is also carrying the migration rerun, the accessibility fixes, and the freeze from mid-September. If we gate go-live on all four mediums we are quietly rebuilding the schedule pressure that made us move the date in the first place."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 889.9,
+      "end_time": 900.2,
+      "text": "I hear that, but a wildcard origin policy on a health API is the sort of thing that ends up in an audit finding."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 901.3,
+      "end_time": 909.0,
+      "text": "On staging. Production config already locks origins down, Kestrel only tested staging. I can evidence that this afternoon."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 909.8,
+      "end_time": 926.5,
+      "text": "If you can show me the production config differs, medium three drops to a staging hygiene item, fine. But the rate limiting and the vulnerable dependency, those I do want before go-live. The dependency bump is what, a day?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 928.4,
+      "end_time": 942.1,
+      "text": "Half a day plus regression, the changelog is benign. Rate limiting is maybe two days including tuning the thresholds so we do not lock out genuine patients who mistype a code twice."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 942.7,
+      "end_time": 977.4,
+      "text": "Then here is a proposal. Mediums one and two, the rate limiting and the dependency, are fixed by the twelfth of September, before the freeze, owned by Aisha and Rob respectively. Medium three, Dan evidences the production configuration to James by end of this week, and if that satisfies him it closes as a staging-only item. Medium four, the security headers, goes into the first post-launch release within thirty days, tracked on the risk log. James, can you live with that?"
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 978.7,
+      "end_time": 991.1,
+      "text": "With one addition. If Dan's evidence on the origin policy does not satisfy me, medium three joins the pre-freeze list. On that basis, yes, I can live with it."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 992.3,
+      "end_time": 996.6,
+      "text": "That is fair, and I am confident on the evidence."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 997.4,
+      "end_time": 1003.8,
+      "text": "Agreed then, that is the treatment for the mediums. Priya, capture those owners and dates."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1005.5,
+      "end_time": 1020.5,
+      "text": "Captured. One clarification for the record, on the rate limiting, what are the actual thresholds, because if a patient support call comes in about being locked out, the advisors need to know what triggers it."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1021.1,
+      "end_time": 1042.1,
+      "text": "Draft thresholds are five code requests per number per hour and ten verification attempts before a thirty-minute lockout, with the lockout message telling the patient to ring support rather than leaving them stranded. I will confirm the final numbers with Sofia's team before it ships so the playbook matches."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1044.2,
+      "end_time": 1049.3,
+      "text": "That is exactly what I needed, and the playbook dependency is noted."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1050.3,
+      "end_time": 1058.4,
+      "text": "Sensible thresholds. Kestrel suggested something stricter but for this user group I would rather err towards patients getting in."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1059.8,
+      "end_time": 1061.9,
+      "text": "Good. The lows, James, briefly."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1062.6,
+      "end_time": 1092.1,
+      "text": "Quickly, because they are genuinely minor. Server version banner disclosure. Autocomplete enabled on one form field that should have it off. Missing cache-control headers on some static assets. A robots file that reveals a bit more of the URL structure than it needs to. And a TLS configuration note about one legacy cipher suite that should be retired. All five go on the backlog, none of them gate anything."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 1094.7,
+      "end_time": 1106.7,
+      "text": "The cipher one is literally a two-line config change, I will fold it in with the error-page work since I am in that part of the stack anyway."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1107.6,
+      "end_time": 1123.0,
+      "text": "Can I ask a process question rather than a technical one? The vulnerable dependency, the PDF library. How did we not know about that before an external firm told us? Is there not tooling for this?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1124.5,
+      "end_time": 1156.2,
+      "text": "There is, and the honest answer is that our dependency scanning runs but its output went to a channel nobody triaged weekly. The advisory for that library was published in May and sat in the noise. So the process fix, which matters more than the patch, is that dependency alerts now land in the sprint triage every Monday with a named owner, and anything rated high or critical gets a ticket the same day."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1157.3,
+      "end_time": 1168.9,
+      "text": "That is the right answer. The patch closes the finding, the triage change stops the next one, and I would like both mentioned in the retest evidence."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1169.7,
+      "end_time": 1179.5,
+      "text": "It also goes in the quality management record, because an auditor will ask the same question Claire just did, in less friendly language."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1181.4,
+      "end_time": 1186.1,
+      "text": "Then I withdraw the friendly version and consider it asked. Good."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1186.7,
+      "end_time": 1210.7,
+      "text": "Even better. Then the last piece from me is the retest. Kestrel are booked for the week commencing the third of August to retest both highs, plus whatever mediums are closed by then. We get a written retest letter, and my sign-off today will be explicitly conditional on that letter confirming the two highs are closed."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1212.0,
+      "end_time": 1221.0,
+      "text": "Understood, and that condition will be reflected in the outcome. Any other questions on the pen test before we move on?"
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1222.2,
+      "end_time": 1234.2,
+      "text": "One small one. Do any of the fixes change what patients actually see? If the session timeout starts logging people out properly, does the reminder flow survive that?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1235.0,
+      "end_time": 1259.8,
+      "text": "Good question. The idle timeout matches what the client already pretends to do, so the visible behaviour barely changes. The one real difference is the twelve-hour absolute limit, once in a blue moon someone gets asked to log in again mid-session. I will send you the screen states so you can check the copy on the re-login prompt."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1261.5,
+      "end_time": 1272.6,
+      "text": "Please do, because the current logged-out message is a bit abrupt and if more people are going to see it, it should at least be polite."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1273.2,
+      "end_time": 1287.7,
+      "text": "Nice catch, that is exactly the sort of thing this review is for. Action, Aisha to share the session-expiry screen states with Elena by end of next week. Right, pen test done. Priya, consent."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1289.8,
+      "end_time": 1314.6,
+      "text": "Thank you. So, quick recap of the requirement, because it is the yardstick for everything I am about to show. The compliance review on the eighteenth of June decided two things. First, explicit re-consent from every patient whenever the consent text changes version. Second, an immutable audit log of every consent event, grants, refusals, withdrawals, and re-consents alike."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1315.6,
+      "end_time": 1338.7,
+      "text": "Dan's team finished the implementation in the consent sprint, and over the last two weeks I have run the full verification. Fourteen test cases, executed end to end on staging against the production-candidate build, all evidenced with screenshots, API traces, and database extracts in the evidence pack, which went to James and Claire yesterday."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1340.1,
+      "end_time": 1349.1,
+      "text": "I saw it land, I have skimmed it, and it is thorough. Talk us through the highlights rather than all fourteen."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1349.8,
+      "end_time": 1375.9,
+      "text": "The ones that matter. Test three, version-change re-consent. We published a new version of the consent text on staging, and every test account was correctly intercepted at next login and could not proceed to any clinical feature until they had either re-consented or declined. Declining routes you to a screen explaining what stops working, it does not just dump you out."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1378.5,
+      "end_time": 1388.3,
+      "text": "That decline screen went through two rounds with Sofia's team, for what it is worth. The first draft read like a legal threat."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1389.2,
+      "end_time": 1417.0,
+      "text": "And the final version reads well. Test seven, audit log immutability. I attempted, with Dan's help and elevated database access, to update and to delete existing consent event rows. Both refused at the database layer, the table is append-only with the hash chain Dan's team added. Each event carries a hash of the previous event, so even a privileged tamper attempt breaks the chain visibly."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1418.5,
+      "end_time": 1429.6,
+      "text": "I replicated that myself against the evidence extract, for the record. The chain verifies from the first event to the last. I am satisfied on immutability."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1430.7,
+      "end_time": 1455.1,
+      "text": "Test eleven, withdrawal. A patient withdrawing consent has the withdrawal logged, reminders stop within the hour, and their data goes into the retention-hold state pending the deletion workflow. And test fourteen, the export. The data protection officer view produces a complete consent history for a named patient in under ten seconds, which Wrenfield's DPO asked for specifically."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1455.9,
+      "end_time": 1460.6,
+      "text": "She will be pleased, that was one of her red lines."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1462.5,
+      "end_time": 1474.1,
+      "text": "What is the retention position on the audit log itself? Consent events are the sort of thing you need years after the patient has left the programme."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1474.7,
+      "end_time": 1498.7,
+      "text": "Retention on consent events is fifteen years, held beyond the patient's participation, because the consent history is precisely what you need if a question arises later. That is in the retention schedule the DPO approved in June, and the deletion workflow explicitly excludes the consent audit trail, it anonymises the linkage rather than destroying the record."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1500.0,
+      "end_time": 1518.0,
+      "text": "Technically that means the event chain survives intact with the patient identifier replaced by a tombstone reference, so the chain still verifies end to end even after a deletion request. That took some careful design and I am quietly proud of it."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1519.2,
+      "end_time": 1526.9,
+      "text": "As you should be, that is the hardest corner of the whole requirement and most implementations fudge it."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1527.7,
+      "end_time": 1542.7,
+      "text": "Before you move on, one operational question about re-consent, because this lands on my desk eventually. When we next change the consent text for real, what does the rollout actually look like from Wrenfield's side?"
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1544.4,
+      "end_time": 1568.8,
+      "text": "Good question, and it is documented as a joint procedure. Wrenfield's legal team owns the text, they approve a new version, Sofia's team gets two weeks notice to brief the advisors, patients get an in-app notice that a change is coming, and then the version goes live and the re-consent intercept starts. Nothing is sprung on anyone."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1569.4,
+      "end_time": 1574.1,
+      "text": "And if a meaningful chunk of patients decline the new version?"
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1576.2,
+      "end_time": 1592.9,
+      "text": "Then that is a signal about the text, not the software, and it goes back to legal. The dashboard shows the re-consent acceptance rate in real time, so you would see a problem within hours, not at month end."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1593.9,
+      "end_time": 1602.5,
+      "text": "We tested that dashboard during the verification, by the way, it correctly tracked the staged accounts through the version change."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1603.9,
+      "end_time": 1610.3,
+      "text": "That answers it, thank you. Sorry, Maya, you were about to say something less comfortable."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1611.0,
+      "end_time": 1620.4,
+      "text": "I was. The elephant in the room, the second of July. Let's address it properly rather than pretend it did not happen."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1623.0,
+      "end_time": 1644.0,
+      "text": "Yes. For the record then. On the second of July the consent form was down on staging for roughly fifty minutes. Root cause, the audit-log database migration took a long-running lock on the consent events table while it backfilled, and the consent form could not write during that window."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1644.9,
+      "end_time": 1668.9,
+      "text": "And the fix at the time was to abort, reschedule the migration off-peak, and re-run it with batched writes so no batch held the lock for more than a couple of seconds. That completed cleanly on the evening of the second. But the more important part is what we changed so it cannot recur in production."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1670.4,
+      "end_time": 1698.2,
+      "text": "Two guardrails. Every migration now goes through a checklist that includes an explicit lock analysis, and the migration runner enforces a lock timeout, so anything that would block a live table for more than five seconds fails fast and rolls back instead of queueing behind itself. Both are in the runbook and both were used, successfully, in the migration dry-run Rob will talk about later."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1699.3,
+      "end_time": 1721.6,
+      "text": "I reviewed the incident write-up at the time and the guardrails since. My one residual question was whether the batched backfill left any gaps in the audit chain, and the evidence pack answers it, the chain verifies across the migration boundary. So from a security standpoint I consider the incident fully resolved."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1722.4,
+      "end_time": 1744.7,
+      "text": "Then I will say it formally. The consent flow has been verified end to end against the eighteenth of June requirements, the second of July staging incident is resolved with guardrails in place, and I am declaring the consent workstream closed as of today. It moves from the risk log to done."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1746.6,
+      "end_time": 1756.4,
+      "text": "That is a genuinely good moment, that thread has run since mid-June. Claire, as sponsor, are you content to record consent as closed?"
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1757.0,
+      "end_time": 1772.8,
+      "text": "Content and pleased. The consent rework was half the reason we moved the go-live date, so closing it three weeks after the steering decision, verified rather than merely finished, is exactly what I wanted to see today."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1774.1,
+      "end_time": 1783.5,
+      "text": "Closed it is. Priya, minute the closure with a reference to the evidence pack. Right, checklist proper. Dan, Aisha, infrastructure and rollback."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1784.7,
+      "end_time": 1807.4,
+      "text": "Okay. I will do the environment picture and the go-live day plan, Aisha will cover the rollback rehearsal, and we will tag-team on capacity. First, environments. Production has been fully built since the seventh of July, same infrastructure-as-code definitions as staging, no hand-edits, and the drift check runs nightly and is currently clean."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1808.2,
+      "end_time": 1833.4,
+      "text": "Deployment is blue-green. We stand the new release up alongside the old one, run the smoke suite against it while it takes no traffic, then switch traffic over at the load balancer. Which matters for go-live because launch day is technically just our first production traffic switch, the machinery is identical to what we will use every fortnight afterwards."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1835.1,
+      "end_time": 1844.5,
+      "text": "Where does the database sit in the blue-green picture? That is the classic gap, two application colours and one shared database mid-migration."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1845.1,
+      "end_time": 1872.1,
+      "text": "Shared database, and the discipline is that every migration must be backward-compatible for at least one release. Expand and contract, we add columns before we use them, we stop using columns before we drop them. So the old colour keeps working against the migrated schema for the whole switchover window. That rule is in the runbook and it is checked in code review."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1874.2,
+      "end_time": 1887.0,
+      "text": "And it is not theoretical, we have run that pattern on staging for six weeks now, eleven deployments, including the consent schema work which was the nastiest migration we have."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1888.0,
+      "end_time": 1897.0,
+      "text": "Before rollback, backups and disaster recovery, because readiness reviews always skip them and then regret it. What is the backup posture?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1898.4,
+      "end_time": 1926.2,
+      "text": "Continuous point-in-time recovery on the database with a five-minute recovery point objective, plus nightly full snapshots retained for thirty-five days, stored in a second region. And crucially, we do not just take backups, we restore one. A scripted restore test runs every Sunday against an isolated environment and posts its result, so a silently broken backup gets caught within a week, not during a disaster."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1926.9,
+      "end_time": 1935.0,
+      "text": "Weekly restore testing puts you in rare company, most vendors go pale when I ask. And full regional loss?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1937.6,
+      "end_time": 1968.0,
+      "text": "Documented in the disaster recovery annex, recovery time objective of four hours to stand up in the second region from the snapshots and infrastructure code. We have exercised the build half of it, standing up the full stack from code in the second region, which took ninety minutes. The full end-to-end drill including data restore is scheduled for October, after go-live, because doing it in August competes with the pen-test fixes."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 1968.9,
+      "end_time": 1979.6,
+      "text": "October is acceptable given the weekly restore tests, but put the drill date on the risk log so it does not drift into next year."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1981.1,
+      "end_time": 1989.2,
+      "text": "Noted, the disaster recovery drill goes on the log with an October date. Rollback. Talk us through the rehearsal."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1990.3,
+      "end_time": 2016.8,
+      "text": "We rehearsed the full rollback on the fifteenth of July, and I mean full. Scenario was a bad release discovered forty minutes after a traffic switch. Steps were, switch traffic back to the previous colour, verify the smoke suite against it, and then, because our scenario included a data-damaging bug, restore the database to a point-in-time snapshot from immediately before the release."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2017.6,
+      "end_time": 2039.9,
+      "text": "Traffic switch back took under a minute. The point-in-time restore of the staging database, which is production-sized because it holds the migration dry-run data, took eight minutes. End to end, decision to fully verified rollback, eleven minutes. Runbook version one point three documents every step with the actual commands, no prose hand-waving."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2041.8,
+      "end_time": 2050.4,
+      "text": "Eleven minutes is impressive, but help me with the patient-facing view. What does a patient see during those eleven minutes?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2051.0,
+      "end_time": 2078.8,
+      "text": "For the traffic switch itself, nothing, in-flight requests drain and new ones go to the healthy colour. If we restore the database, the app goes into a maintenance state, patients see a friendly holding screen and reminders queue rather than drop. The only genuine loss would be data written between the snapshot and the restore, which in the worst rehearsed case was a four-minute window."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 2080.1,
+      "end_time": 2089.1,
+      "text": "The holding screen is the one we designed in June, the one that gives a time estimate rather than just apologising?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2090.3,
+      "end_time": 2100.1,
+      "text": "That is the one, it is wired in and I have a screenshot of it live during the rehearsal for the evidence pack."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2100.9,
+      "end_time": 2126.6,
+      "text": "On capacity, we load-tested at three times the expected peak. Sofia's projections give us around one thousand two hundred concurrent users at the evening reminder spike, so we tested at three thousand six hundred sustained for an hour. API latency held under two hundred milliseconds at the ninety-fifth percentile, and the SMS dispatch queue drained in real time, no backlog."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 2128.3,
+      "end_time": 2148.0,
+      "text": "Worth adding that the reminder spike is the scary one because it is synchronised, everyone's eight o'clock reminders fire together. We stagger dispatch across a five-minute window per cohort, which flattens the spike by about sixty percent, and that staggering was on during the load test."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 2148.6,
+      "end_time": 2159.3,
+      "text": "What about the cutover window itself, DNS and certificates? The number of launches I have seen stumble on a certificate rather than the actual software."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2161.4,
+      "end_time": 2180.2,
+      "text": "Certificates are issued and auto-renewing on both colours, checked weekly by the monitoring Aisha will describe. DNS time-to-live drops to sixty seconds one week before go-live, so if we need to repoint anything on the day, propagation is a minute rather than an afternoon."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 2181.2,
+      "end_time": 2193.2,
+      "text": "Can I ask about the status page while we are on cutover? If something does go sideways on the day, where do patients and the support team look?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2194.6,
+      "end_time": 2216.0,
+      "text": "There is a public status page, plain language, three states, all good, degraded, and maintenance, with a short message the comms plan pre-drafts for each scenario. Sofia's advisors get the same information plus more detail through their channel, so a patient ringing in never knows more than the advisor answering."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2216.7,
+      "end_time": 2226.5,
+      "text": "Who is allowed to update the public page? That went wrong for us once before with the portal, three people posting contradictory messages."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2229.1,
+      "end_time": 2245.8,
+      "text": "One pen on the day, Maya holds it, with pre-approved wording for the likely scenarios so nothing has to be drafted under pressure. Anything outside the pre-approved set needs you or Maya to approve the text before it posts."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2246.7,
+      "end_time": 2248.0,
+      "text": "One pen. Good."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2249.5,
+      "end_time": 2252.1,
+      "text": "And the go-live day plan itself?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2253.2,
+      "end_time": 2285.7,
+      "text": "Monday the twenty-first we take the code freeze build, which has been on staging since the fifteenth, and deploy it to the idle production colour. Smoke suite and manual checks run that afternoon. Tuesday the twenty-second, seven in the morning, we assemble on a bridge call, run the final checklist, and switch traffic at eight, ahead of the first patient cohort invitations going out at ten. Aisha and Rob are on the bridge from our side."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 2286.5,
+      "end_time": 2302.3,
+      "text": "I will be on that bridge too, and I will have one of my infrastructure engineers on standby for anything on the Wrenfield network side, single sign-on for the support team, firewall rules, that sort of thing."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2304.2,
+      "end_time": 2312.3,
+      "text": "On the ten o'clock invitations, are we really inviting all twelve thousand patients on day one? That feels brave."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2312.9,
+      "end_time": 2342.4,
+      "text": "No, and thank you for asking because it is worth everyone hearing. Invitations go in three waves. Wave one on the twenty-second is about eight hundred patients, the cohort Sofia's team pre-briefed on their welcome calls. Wave two, roughly four thousand, goes a week later once hypercare has proven quiet. The remainder go in wave three in mid-October. So day one load is a fraction of the tested capacity."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2343.7,
+      "end_time": 2354.4,
+      "text": "Which means the load test at three thousand six hundred concurrent is actually headroom against wave three, not day one. Day one should barely register."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2355.6,
+      "end_time": 2366.7,
+      "text": "That is much more comfortable, and it matches how Sofia wants to pace the welcome calls anyway. Minute the wave sizes, please, my exec will ask."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2367.5,
+      "end_time": 2370.5,
+      "text": "Minuted, eight hundred, four thousand, remainder mid-October."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2372.2,
+      "end_time": 2390.2,
+      "text": "Good. Freeze dates, for everyone's calendars. Code freeze is the fifteenth of September. Between freeze and go-live, the only changes permitted are fixes for release-blocking defects, agreed jointly by Dan and James, and each one gets an entry in the risk log."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2390.8,
+      "end_time": 2403.2,
+      "text": "One more from me. If the twenty-second morning goes wrong, badly wrong, what is the fallback? Do we attempt again the next day, or is there a longer stand-down?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2405.3,
+      "end_time": 2438.7,
+      "text": "The runbook says we make the go, no-go call on the bridge at seven forty-five. If we switch and then roll back, we regroup at midday, and provided the cause is understood and fixed we can re-attempt as early as the following morning, the invitations to patients simply shift a day. If the cause is not understood, we stand down for a minimum of a week rather than thrash. Claire, you hold the re-attempt decision jointly with Maya."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2439.7,
+      "end_time": 2442.7,
+      "text": "That is the right shape, thank you."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2444.1,
+      "end_time": 2455.2,
+      "text": "Anything else on infrastructure? No? Then I am marking infrastructure and rollback as green on the checklist, with the freeze dates minuted. Monitoring and alerting, Aisha."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2455.9,
+      "end_time": 2484.1,
+      "text": "Right. The monitoring stack watches four layers, and I will take them in order of how quickly they would page someone. First, synthetic checks. Scripted patient journeys, login, open the symptom diary, record a dose as taken, run every five minutes from two separate regions against production. If two consecutive runs fail from both regions, that pages the on-call engineer directly, no human triage in between."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2486.7,
+      "end_time": 2508.1,
+      "text": "Second, service metrics. API error rate, latency at the ninety-fifth percentile, SMS delivery success rate from Corvane's delivery receipts, and consent event write failures, which after July second I will never not monitor. Each has a warning threshold that posts to the shared channel and a critical threshold that pages."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 2509.0,
+      "end_time": 2533.4,
+      "text": "The thresholds are not guesses either, they are set from six weeks of staging baselines plus the load test. Error rate warns at half a percent over five minutes, pages at two percent. SMS delivery warns if the success rate drops below ninety-seven percent over fifteen minutes, because Corvane's own delivery-success floor is ninety-nine and a half, separate from the ninety-nine point nine five uptime SLA."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 2534.9,
+      "end_time": 2544.3,
+      "text": "That SMS threshold will matter. When Corvane had their latency wobble in week two of the contract, how did it show up?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2545.4,
+      "end_time": 2565.1,
+      "text": "Delivery receipts slowed but did not fail, so under these thresholds it would have warned, not paged, which in hindsight is the correct severity, the staging soak messages landed a few minutes late. Corvane resolved it within their SLA window and their root-cause note is on file."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2565.9,
+      "end_time": 2592.9,
+      "text": "Third layer, logs. Structured application logs, ninety-day retention, with the personal-data scrubbing Rob built as part of the error-page work, so no patient identifiers land in log lines. And fourth, infrastructure health, disk, memory, certificate expiry, backup success. Backups in particular alert on failure and on silence, if the backup job does not report in, that is treated the same as a failure."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2594.8,
+      "end_time": 2608.1,
+      "text": "Can we pin down the severity definitions while everyone is in the room? Because priority one means different things in different organisations and that ambiguity costs minutes in a real incident."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2608.7,
+      "end_time": 2638.2,
+      "text": "Agreed, and they are written down, but let's say them aloud. Priority one, patients cannot use a core journey, login, reminders, or the diary, or there is any suspicion of a data integrity or confidentiality problem. That pages immediately, any hour. Priority two, a degraded but usable service, slow responses, a broken non-core feature, that is business hours response within four hours. Priority three is everything cosmetic, next sprint."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 2639.5,
+      "end_time": 2654.5,
+      "text": "And the suspicion wording in priority one is important, we page on suspicion of a data issue, we do not wait for confirmation. Confirmed data incidents also start the regulatory clock, which is Priya's territory."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2655.7,
+      "end_time": 2672.0,
+      "text": "It is, and the incident procedure has the breach assessment built into the first hour, so the seventy-two-hour reporting window never starts without us knowing. We walked that procedure on paper during the consent verification, for the record."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2672.8,
+      "end_time": 2677.9,
+      "text": "Good, severities minuted as stated. On-call, who carries the pager and when?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2679.6,
+      "end_time": 2705.3,
+      "text": "For the first four weeks after go-live, the hypercare period, Dan, Rob, and I rotate weekly, with the person off rotation as named backup. Out-of-hours cover is for priority-one incidents only, patient-facing outage or data integrity, everything else waits for the morning. After hypercare we review whether the rota can relax based on what the first month actually looked like."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 2705.9,
+      "end_time": 2726.9,
+      "text": "And there is an escalation path with actual names on it, not just roles. Fifteen minutes without acknowledgement, it escalates to Dan. Thirty minutes or anything touching patient data, Dan phones James's team, and the numbers are in the runbook and tested, we did a test call last Thursday."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 2729.0,
+      "end_time": 2754.2,
+      "text": "You did, and it reached the right person, which puts you ahead of most of our vendors. Two asks from my side. One, my operations centre wants read access to the dashboards rather than a weekly summary. Two, priority-one alerts should mirror into our incident channel automatically, so Wrenfield is never hearing about a patient-facing outage from a patient."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2755.2,
+      "end_time": 2773.6,
+      "text": "Both doable. Dashboard access is just accounts, I will have that this week. The alert mirroring needs a small integration, call it done by the seventh of August, and we will send a test alert through it so your team can confirm receipt."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2775.0,
+      "end_time": 2787.8,
+      "text": "Minute both of those, Aisha owns them, dashboard access this week, alert mirroring by the seventh of August with a confirmed test. Claire, anything from the business side on monitoring?"
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2788.5,
+      "end_time": 2803.9,
+      "text": "Only that I would like the weekly service report to include the SMS delivery rate and reminder timeliness, because those are the numbers my board asks about. Adherence support lives or dies on reminders actually arriving."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 2806.5,
+      "end_time": 2825.8,
+      "text": "There is a business dashboard alongside the technical ones, for what it is worth. Registrations, daily active patients, reminder delivery and acknowledgement rates, and re-consent rate when a version change is live. Sofia helped pick the metrics so it answers her questions, not just ours."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2826.7,
+      "end_time": 2840.0,
+      "text": "Can I have access to that one directly? I would rather glance at a live number than wait for a Friday report when the exec asks me something on a Tuesday."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2841.5,
+      "end_time": 2847.9,
+      "text": "Yes, same account setup as James's team, I will include you in this week's batch."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2849.0,
+      "end_time": 2866.1,
+      "text": "And during hypercare specifically, we will send a short daily summary at five o'clock, one paragraph, numbers and anything unusual, to this whole group. After the four weeks it drops back to the weekly report unless something is on fire."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 2866.9,
+      "end_time": 2876.7,
+      "text": "A daily one-pager for the first month is exactly right, that is what calmed everyone down on our claims platform launch last year."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2878.6,
+      "end_time": 2890.6,
+      "text": "Already in the draft report template, I will send you a sample this week so you can check it answers the board's questions before we lock the format."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2891.2,
+      "end_time": 2892.5,
+      "text": "Perfect, thank you."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2893.8,
+      "end_time": 2907.1,
+      "text": "Then monitoring and alerting is green, with two actions on Aisha. We are about forty minutes in, which is roughly on schedule. Rob, data migration, take us through the dry run."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 2908.3,
+      "end_time": 2925.8,
+      "text": "Right, migration. Quick framing first for Claire and James. We are moving the enrolled patient records out of Wrenfield's legacy patient-services database and into Compass, so that on day one the support team is not re-keying twelve thousand people by hand."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2926.6,
+      "end_time": 2929.2,
+      "text": "Which they would mutiny over, rightly."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 2930.9,
+      "end_time": 2944.2,
+      "text": "Quite. So, the dry run. We ran it on the fourteenth of July against a full copy of the legacy data. Twelve thousand four hundred and thirty-eight patient records in scope."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 2944.8,
+      "end_time": 2956.4,
+      "text": "The run took three hours and forty-two minutes end to end. That is comfortably inside the weekend cutover window, even if we had to run it twice."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2958.5,
+      "end_time": 2963.2,
+      "text": "And that time includes the validation pass, not just the load."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 2964.2,
+      "end_time": 2992.4,
+      "text": "It does. And for honesty, the first attempt at the dry run a week earlier was slower, nearly six hours, because we were rebuilding the search indexes row by row as the data loaded. The fourteenth of July run defers the index build until after the load, which is where most of the improvement came from, and that lesson is now baked into the cutover script."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2993.8,
+      "end_time": 3004.5,
+      "text": "Worth saying because it shows why we rehearse. Six hours would still have fitted the weekend, but with much less room to run anything twice."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 3005.2,
+      "end_time": 3012.9,
+      "text": "Exactly. Now, results. Twelve thousand four hundred and eleven records migrated cleanly and passed reconciliation. Twenty-seven were rejected."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 3015.5,
+      "end_time": 3017.6,
+      "text": "Rejected how? Dropped, or quarantined?"
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 3018.5,
+      "end_time": 3026.2,
+      "text": "Quarantined, never dropped. Every rejected row lands in a holding table with the reason attached, nothing silently disappears."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 3027.7,
+      "end_time": 3029.4,
+      "text": "Good. And the reasons?"
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 3030.5,
+      "end_time": 3048.9,
+      "text": "Two patterns. Twenty-three records have phone numbers in the old legacy format, no country code, some with spaces and brackets from the days of free-text entry. Our validator, quite rightly, refuses them because a bad number means a patient silently gets no reminders."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 3049.7,
+      "end_time": 3060.4,
+      "text": "The other four are duplicate patient identifiers. Two pairs of records that look like the same person entered twice, years apart, with slightly different spellings."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3062.3,
+      "end_time": 3070.9,
+      "text": "Ah. I know exactly where those came from, the twenty nineteen system merge. There will be a handful more lurking."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 3071.5,
+      "end_time": 3089.0,
+      "text": "There may be, and the process catches them, which is the point. For the phone numbers, we are adding a normalisation rule, strip the formatting, apply the UK country code where the pattern is unambiguous, and only reject genuinely unparseable numbers."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 3090.3,
+      "end_time": 3101.0,
+      "text": "With a caveat from me. Normalisation is fine, guessing is not. If a number is ambiguous, it must go to a human, not a heuristic."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 3102.2,
+      "end_time": 3112.0,
+      "text": "Agreed, and that is how it is built. Best guess ambiguity goes to the quarantine table for manual review, same as the duplicates."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3112.8,
+      "end_time": 3119.2,
+      "text": "Who does the manual review? That is a Wrenfield call, it is their patient data."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3120.9,
+      "end_time": 3133.7,
+      "text": "Sofia's team. They know these patients, they can phone them if a number is genuinely in doubt. Give us the quarantine list and a simple way to work through it."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 3134.3,
+      "end_time": 3144.6,
+      "text": "There is a review screen for exactly that, Elena designed it last sprint. Approve, correct, or merge, with an audit trail on every decision."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 3146.7,
+      "end_time": 3152.7,
+      "text": "It is deliberately boring, which for a data-correction screen is the highest compliment available."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3153.7,
+      "end_time": 3157.6,
+      "text": "Boring is exactly what I want near patient records."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3159.0,
+      "end_time": 3162.9,
+      "text": "So what is the plan from here to cutover?"
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 3163.6,
+      "end_time": 3191.8,
+      "text": "Second dry run on the eleventh of August with the normalisation rule in place. Target is fewer than ten quarantined records, all with clear reasons. Then the real thing, legacy entry freezes on the Friday evening, the eighteenth of September, we migrate over the weekend, validate on the Sunday, and Sofia's team works any remaining quarantine on the Monday before invitations go out on the twenty-second."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3194.4,
+      "end_time": 3206.0,
+      "text": "And walk me through the failure case, because this is the weekend I will be sitting by the phone. It is Sunday afternoon, validation fails. What happens?"
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 3206.9,
+      "end_time": 3236.9,
+      "text": "Depends what fails. If reconciliation flags a correctable pattern, we fix the rule, re-run from the source copy, and validate again, there is time in the window to do that twice. If something fundamental is wrong, we do not limp forward. The legacy portal is untouched until we declare success, so the fallback is simply, unfreeze legacy entry on Monday morning, patients notice nothing, and go-live moves while we investigate."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 3238.4,
+      "end_time": 3249.5,
+      "text": "That is the key design decision, the migration is rehearsable and reversible right up to the point we declare it done. We never modify the source."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3250.6,
+      "end_time": 3254.5,
+      "text": "So the worst case is a delay, never damage."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 3255.3,
+      "end_time": 3265.6,
+      "text": "Exactly. The only unrecoverable path would be running the two systems in parallel and merging later, which is why we are not doing that."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 3267.5,
+      "end_time": 3276.9,
+      "text": "Agreed, parallel running is where data integrity goes to die. What does validation actually check on the Sunday? Row counts, or content?"
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 3277.5,
+      "end_time": 3296.8,
+      "text": "Both. Row counts per table, then a field-level reconciliation on every migrated record, name, identifiers, programme enrolment, contact details, all compared source to target. The dry run reconciled at one hundred percent on the migrated rows, and we keep the reconciliation report as release evidence."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 3298.1,
+      "end_time": 3321.6,
+      "text": "And the data protection side is covered, for the minutes. The data protection impact assessment was updated on the tenth of July to cover the migration, the legacy copy we test against sits in the same secured environment as staging, and the test copy is destroyed after the second dry run, with a destruction certificate."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 3322.8,
+      "end_time": 3328.8,
+      "text": "That last part matters to me, do send me the certificate when it happens."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 3329.6,
+      "end_time": 3333.0,
+      "text": "You are on the distribution for it already."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 3334.7,
+      "end_time": 3364.7,
+      "text": "One important intersection with the consent work before we leave migration. Migrated patients have consented to the programme on paper, historically, but they have never seen the Compass consent text. So to be absolutely clear for the minutes, migration does not create consent records. Every migrated patient goes through the full in-app consent flow on first login, and until they do, only the minimum registration data is active for them."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 3365.3,
+      "end_time": 3379.4,
+      "text": "That is exactly how it is built, the migration loads them in a pre-consent state, and the consent flow Priya verified this morning is the only door in. No shortcuts, no bulk grandfathering."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 3381.5,
+      "end_time": 3389.2,
+      "text": "Which is the correct design, a migrated checkbox from twenty twenty-two would not survive contact with a regulator."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3390.2,
+      "end_time": 3397.5,
+      "text": "Does that create a support burden though? Twelve thousand people being asked to consent to something new-looking."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 3398.9,
+      "end_time": 3419.9,
+      "text": "It is why the consent screen went through so many drafts with Sofia's team. The version migrated patients see acknowledges they are already in the programme and explains this is the app asking, not the programme re-enrolling them. The welcome calls cover it too, it is script item three."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3420.6,
+      "end_time": 3427.0,
+      "text": "Then it is handled. Good, that would have been an awkward surprise in week one."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3429.6,
+      "end_time": 3437.7,
+      "text": "One patient-experience question. The people mid-programme, do they see anything odd on day one? Half a streak, missing history?"
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 3438.6,
+      "end_time": 3455.3,
+      "text": "We thought about that. Their reminder schedule carries over from day one, and their history shows a clean programme start marker rather than a fake imported streak. We tested the first-open experience with migrated test records, it reads sensibly."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3456.8,
+      "end_time": 3458.0,
+      "text": "Good answer."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3459.1,
+      "end_time": 3475.8,
+      "text": "Then migration is green with two dates minuted, second dry run on the eleventh of August, and the quarantine review process owned by Sofia's team with Rob supporting. Which brings us neatly to support. Claire, you have Sofia's brief."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3476.6,
+      "end_time": 3502.7,
+      "text": "I do, and I will do my best to do it justice. So, the support model. First line is Sofia's patient services team, five advisors plus Sofia. They take everything patients raise, phone and email, and the aim is that they resolve the common eighty percent themselves, password resets, how do I change my reminder time, where has my streak gone."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3504.6,
+      "end_time": 3522.6,
+      "text": "Second line is the Halewood service desk, eight until six on weekdays, for anything technical the advisors cannot resolve. And for priority-one issues out of hours, the on-call rota Aisha described, but only during the four-week hypercare period, after that we review."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3523.2,
+      "end_time": 3530.0,
+      "text": "That matches our side. What volumes is Sofia planning for? The advisors have day jobs already."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3531.3,
+      "end_time": 3557.8,
+      "text": "Her model, which she stresses is an estimate, is drawn from the portal launch three years ago. She expects around forty contacts a day in week one against the eight hundred wave-one patients, mostly how-do-I questions, tailing to single figures by week three. The wave two invitation bump repeats that curve at higher volume, which is one reason the waves are spaced."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 3559.0,
+      "end_time": 3569.7,
+      "text": "Forty a day across five advisors is comfortable, and the in-app help should absorb a chunk of the how-do-I traffic before it becomes a call."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3570.5,
+      "end_time": 3587.6,
+      "text": "Sofia's target, in fact, is that by week four, six out of ten common questions are answered in-app before anyone rings. She and Elena picked the top questions from the portal logs and made sure each has a help article."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 3589.3,
+      "end_time": 3600.4,
+      "text": "We did, and the analytics will tell us which articles get opened, so if patients are searching and not finding, we will see it and rewrite."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3601.0,
+      "end_time": 3605.3,
+      "text": "Good, that closes the loop. And the state of training?"
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3607.4,
+      "end_time": 3632.6,
+      "text": "Three sessions booked, the eighth, ninth, and tenth of September, all five advisors plus Sofia at each. Day one is the app itself, patient journeys end to end. Day two is the support playbook, diagnosis trees and the ticket process. Day three is a live rehearsal, Sofia is calling it the dress rehearsal, with Halewood people playing difficult patients."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 3633.6,
+      "end_time": 3640.0,
+      "text": "I have been volunteered as a difficult patient, and I intend to be extremely difficult."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3641.4,
+      "end_time": 3667.1,
+      "text": "Sofia is counting on it. The playbook itself, Sofia has drafted all the patient-facing content, and the technical annex, the how do I actually check what is wrong pages, came from Rob. The one gap is that the playbook needs a final review pass once the session-timeout change lands, because it changes what patients see when they are logged out."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 3667.8,
+      "end_time": 3678.1,
+      "text": "That is a fair dependency, my change is done end of July, so the playbook can update in early August, well before the training."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3680.7,
+      "end_time": 3696.1,
+      "text": "Then let's date it. Final playbook incorporating the session-timeout behaviour, reviewed and signed off by Sofia by the twenty-first of August. I will carry that action to Sofia since she is not here to defend herself."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3697.0,
+      "end_time": 3703.8,
+      "text": "She will accept it, she set the date herself in her notes, so you are safe."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3705.3,
+      "end_time": 3708.3,
+      "text": "Even better. What about the ticket tooling?"
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3709.4,
+      "end_time": 3734.2,
+      "text": "Sofia's team logs everything in the Wrenfield service desk tool, and there is a bridge into Halewood's tracker for second-line escalations, so a ticket keeps one reference number across both sides. Sofia's note says the bridge is built and tested with sample tickets, and she wants one full end-to-end test with a real advisor during the September training."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 3735.0,
+      "end_time": 3745.7,
+      "text": "The bridge was tested on the third of July from our side, both directions, attachments included. Happy to repeat it live in the training session."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3747.6,
+      "end_time": 3766.0,
+      "text": "Do, and let's capture the escalation matrix formally. First line Sofia's team, second line Halewood service desk within business hours, priority-one out of hours to the on-call engineer, and anything involving patient data integrity goes simultaneously to James's team. Is that everyone's understanding?"
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 3766.6,
+      "end_time": 3770.0,
+      "text": "That is the version in the runbook, yes."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3771.3,
+      "end_time": 3791.4,
+      "text": "And in Sofia's playbook, word for word. The last thing in her notes is a request. She wants a Halewood engineer reachable on a named channel during the first week of go-live, not for escalations, just for the advisors to ask quick questions while everything is new."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 3792.6,
+      "end_time": 3803.3,
+      "text": "That can be me. I am on the go-live bridge anyway, and I would rather answer five small questions early than one big ticket later."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3804.1,
+      "end_time": 3821.6,
+      "text": "Then that is minuted, Rob is the named engineer in the advisors' channel for week one of hypercare. While we are on support, the patient communications plan, since it is half Sofia's and half ours. Claire, does her brief cover it?"
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3823.3,
+      "end_time": 3856.2,
+      "text": "It does. Each wave gets a letter a week ahead, because this cohort still opens letters, then the invitation text message with their personal link on the day, and the welcome call within the first week for anyone in wave one who has not activated. The letter and the text were tested with the patient panel alongside the consent text, and the panel actually rewrote the text message, their version is shorter and warmer than ours was."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 3856.8,
+      "end_time": 3867.1,
+      "text": "Their version opens with your Compass reminders are ready instead of Wrenfield Therapeutics is pleased to announce, which tells you everything about the difference."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3869.2,
+      "end_time": 3882.0,
+      "text": "Sofia has also pre-agreed the escalation wording with the comms team in case we ever need to message all patients mid-incident, so that is not being drafted at midnight either."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3883.0,
+      "end_time": 3888.1,
+      "text": "Good. Elena, anything on the in-app help content before we leave support?"
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 3889.5,
+      "end_time": 3910.5,
+      "text": "Just that it is done and linked from every screen, short articles, no dead ends, and the tone matches the rest of the app. Sofia's team reviewed all of it and rewrote three articles in plainer language, which improved them, so the help content is genuinely a joint effort."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 3911.2,
+      "end_time": 3926.2,
+      "text": "One structural question on hypercare before we close support. Four weeks is the plan, but what are the exit criteria? Hypercare that ends on a calendar date rather than on evidence tends to end early."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3928.8,
+      "end_time": 3955.3,
+      "text": "Fair challenge, and there are criteria in the runbook. Hypercare ends when we have had five consecutive weekdays with no priority-one incidents, ticket volumes at or below Sofia's steady-state forecast, and the wave-two cohort fully activated. If those are not met at four weeks, hypercare extends week by week until they are, and the extension decision sits with me and Claire jointly."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3956.2,
+      "end_time": 3963.0,
+      "text": "Which means it can end late but never early, and I am comfortable holding that line."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 3964.5,
+      "end_time": 3968.8,
+      "text": "Then I am content, evidence-based exit is the right shape."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3969.9,
+      "end_time": 3983.6,
+      "text": "Sofia's summary line in her notes, for the record, is that support readiness is green provided the playbook lands by the twenty-first of August. She is comfortable with the twenty-second of September."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3984.4,
+      "end_time": 3989.1,
+      "text": "Green with one dated condition, minuted. Accessibility, Elena, you are up."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 3991.0,
+      "end_time": 4014.1,
+      "text": "Thank you. So, why this matters here, beyond it being the right thing to do. Our patient cohort skews older, the average age in the cardiology programme is sixty-eight, and a medication reminder that someone cannot read or operate is not a reminder at all. So accessibility for us is adherence, not just compliance."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 4014.7,
+      "end_time": 4031.8,
+      "text": "What we did. A full audit against the double-A level of the current accessibility guidelines, run on the ninth and tenth of July by an external specialist, plus moderated testing with three screen-reader users recruited through a patient advocacy panel."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 4033.1,
+      "end_time": 4037.4,
+      "text": "Real users, that is good. What came out of it?"
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 4038.6,
+      "end_time": 4048.0,
+      "text": "Fourteen issues in total. Eleven are already fixed and verified. Three remain open, and I will be straight about what they are."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 4048.8,
+      "end_time": 4079.2,
+      "text": "The fixed ones first, briefly. Contrast on the secondary buttons was below threshold, fixed across the design system in one change. Focus order in the symptom diary jumped around illogically for keyboard users, fixed. And the medication reminder toggles had no accessible labels, a screen reader just said switch, switch, switch, which for a medication list is genuinely dangerous. Fixed, and every toggle now reads the medication name and the state."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 4080.9,
+      "end_time": 4089.9,
+      "text": "That toggle one was the worst finding in my view, and I retested it myself on Tuesday. It reads correctly now."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 4090.5,
+      "end_time": 4096.1,
+      "text": "What was the screen-reader testing actually like? I have never watched a session."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 4098.2,
+      "end_time": 4126.4,
+      "text": "Humbling, is the honest answer. One participant, a gentleman in his seventies who has used a screen reader for a decade, got through onboarding faster than I do with my eyes open. Another got completely stuck on the date picker, which is one of the three open items, and hearing someone patiently trying the same trapped control four times teaches you more than any audit report."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 4127.4,
+      "end_time": 4142.8,
+      "text": "We recorded the sessions with consent, and the clips are in the evidence pack. I would genuinely recommend everyone watch the date picker one, it is three minutes and it will change how you review designs."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 4144.2,
+      "end_time": 4149.3,
+      "text": "Send me the link, I will make the exec watch it too."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 4150.0,
+      "end_time": 4179.5,
+      "text": "The three open ones, then. First, the heading structure on the settings screen skips a level, which makes screen-reader navigation clumsy but not impossible. Second, two of the onboarding illustrations still have placeholder alternative text. Third, the date picker in the diary had a focus trap, keyboard users could get in but not out. The fix for that is actually merged, it is awaiting verification by the external specialist."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 4182.1,
+      "end_time": 4186.4,
+      "text": "The heading fix is small, it is in this sprint."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 4187.3,
+      "end_time": 4200.1,
+      "text": "It is, and the alt text is a content task, not code. All three close by the seventh of August, and the specialist re-verifies the lot in the same pass."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 4201.6,
+      "end_time": 4206.3,
+      "text": "Is anything among those three a go-live blocker if it slipped?"
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 4207.4,
+      "end_time": 4229.7,
+      "text": "Honestly, no. They are real issues and I want them closed, but none of them stops a patient completing the core journeys, and the dangerous one, the toggles, is already fixed. I would not hold the release for these three, I would hold it if we found another toggle-class issue in re-verification."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 4230.5,
+      "end_time": 4256.6,
+      "text": "One thing to add on language, because it sits between accessibility and compliance. All patient-facing copy has been checked against a reading-age target, and the consent text was the hardest fight, legal wanted clauses, patients need sentences. The final version passed testing with the patient panel, everyone could explain back what they were consenting to, which is the actual legal test."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 4258.5,
+      "end_time": 4267.9,
+      "text": "That explain-back testing was Priya's idea and it caught two phrases the lawyers thought were plain English and no patient could parse."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 4268.5,
+      "end_time": 4269.7,
+      "text": "Such as?"
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 4271.0,
+      "end_time": 4287.3,
+      "text": "Data controller was the worst one. Nobody outside a privacy team knows what it means, and worse, several people confidently guessed wrong. The final text says who looks after your information and names Wrenfield, and understanding shot up."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 4288.5,
+      "end_time": 4297.9,
+      "text": "Is there an accessibility statement? Our public sector clients get asked for them constantly and I suspect Wrenfield's patient panel will too."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 4298.7,
+      "end_time": 4311.1,
+      "text": "Drafted, and it is honest, it lists the known limitations rather than pretending perfection. It publishes with the app on day one and gets updated after the August re-verification."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 4312.8,
+      "end_time": 4327.8,
+      "text": "Can I add one from the field? Sofia's advisors report that some patients on the current portal struggle with small text, and the workaround culture is grim, people photograph the screen and zoom the photo."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 4328.4,
+      "end_time": 4352.4,
+      "text": "We tested exactly that. The app respects the system text size the whole way up to the largest setting, and at maximum size every screen reflows rather than truncates. That was actually the change we agreed with Sofia at the check-in on the fifteenth, the onboarding screens were the last holdout and they reflow properly now."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 4354.5,
+      "end_time": 4364.8,
+      "text": "Then that is a real improvement over the portal, and I will make sure Sofia's team demos text scaling in the patient welcome calls."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 4365.8,
+      "end_time": 4388.1,
+      "text": "While I have you, Elena, one adjacent question the exec asked me. The streaks and the gentle nudges, the habit-loop design from the discovery workshop back in June. Did any of that survive contact with real older users, or did we build a fitness app for people who wanted a medicine cabinet?"
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 4389.5,
+      "end_time": 4419.9,
+      "text": "It survived, with adjustments. The panel liked streaks more than we expected, one participant compared it to her crossword run and was quite competitive about it. What we changed is the failure case, missing a dose never shows a broken streak in red, it shows a fresh start message, because for this cohort a lapse is often a hospital stay, not laziness, and shaming someone back from that is unforgivable design."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 4420.6,
+      "end_time": 4427.0,
+      "text": "That is a lovely answer and I am stealing it word for word for Monday."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 4429.6,
+      "end_time": 4448.4,
+      "text": "You are welcome to it. The re-engagement nudges are also capped, two gentle prompts and then it goes quiet and flags to the advisor dashboard instead, a human decides whether to call. Software nags, people care, and we put the caring where it belongs."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 4449.3,
+      "end_time": 4472.8,
+      "text": "One more thing and then I am done. Accessibility does not end at go-live, so I have added an accessibility check to the definition of done for every future feature, and the external specialist is booked for a light-touch quarterly review. It is in the support budget line already, Gareth signed it off at steering."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 4474.3,
+      "end_time": 4497.4,
+      "text": "Which is the right way to make it stick. So, accessibility is green, with the three minor items dated to the seventh of August and re-verification in the same pass. Minuted. Right, we are at about quarter past eleven, which gives us a comfortable twenty minutes for the risk log and the sign-off round."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 4498.5,
+      "end_time": 4505.8,
+      "text": "The risk log, then. I circulated version six yesterday, so headlines only, top five risks by exposure."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 4506.6,
+      "end_time": 4526.3,
+      "text": "Risk one, the two high pen-test findings miss the retest window. Likelihood low after today, impact severe because it moves the date. Mitigation is the July delivery dates Aisha and Rob committed to, plus the Kestrel retest booked for the week of the third of August."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 4528.2,
+      "end_time": 4536.8,
+      "text": "And I will chase the retest letter personally, Kestrel are usually prompt but I am not leaving it to chance."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 4537.4,
+      "end_time": 4563.1,
+      "text": "Risk two, the second migration dry run finds a new failure pattern. Mitigation, the run is on the eleventh of August, which leaves five clear weeks to react before the freeze. Risk three, Corvane delivery degradation at go-live scale. Mitigation, the thresholds Rob described plus the contractual SLA, and so far their week-two wobble is the only incident on file."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 4564.4,
+      "end_time": 4572.1,
+      "text": "For what it is worth, their delivery rate this month is ninety-nine point eight, above the delivery-success floor."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 4573.3,
+      "end_time": 4599.8,
+      "text": "Noted, that goes in the log. Risk four, staffing. This one I can close today. The commitment I made at steering on the eighth was a revised staffing plan within a week, adding an engineer for the consent rework. Plan was delivered on the thirteenth, and the new engineer, Tom Okafor, started Monday and is pairing with Rob on the error-page fix."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 4600.6,
+      "end_time": 4608.7,
+      "text": "He found an edge case in the correlation ID handling on day two, so he is already paying rent."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 4610.4,
+      "end_time": 4623.2,
+      "text": "Good sign. Risk five, the support playbook dependency on the session-timeout change, which we dated earlier, playbook by the twenty-first of August. That risk stays open but is well controlled."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 4623.8,
+      "end_time": 4646.5,
+      "text": "Can I flag one for consideration, actually? Risk six on the log is single points of expertise, and the honest example is that the token store internals currently live in my head and the design doc. If I am hit by the proverbial bus in August, the session fix has no second owner."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 4648.6,
+      "end_time": 4652.0,
+      "text": "What do you want to do about it?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 4653.0,
+      "end_time": 4666.7,
+      "text": "Tom pairs with me on the session work rather than staying exclusively with Rob. It costs Rob a pair for two weeks but it means two people can carry the highest-stakes fix."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 4668.1,
+      "end_time": 4676.2,
+      "text": "Fine by me, the error-page work is nearly done anyway and he has already seen the worst of it."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 4676.9,
+      "end_time": 4688.5,
+      "text": "Agreed, minute it, Tom pairs with Aisha on the session-timeout work from Monday. That is exactly the sort of flag the risk log exists for, thank you."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 4691.1,
+      "end_time": 4700.9,
+      "text": "What about scope creep between now and the freeze? That is the risk that kills dates in my experience, a hundred tiny asks."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 4701.8,
+      "end_time": 4726.6,
+      "text": "It is in the log as risk seven, and the control is blunt. Change freeze on scope is already in effect, anything new goes to the backlog for release two unless it is release-blocking, and release-blocking is defined in the runbook, not negotiated per request. You and I are the only two people who can jointly override it."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 4728.1,
+      "end_time": 4732.4,
+      "text": "Then I will guard my half of that lock jealously."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 4733.5,
+      "end_time": 4741.6,
+      "text": "And budget, briefly, since Gareth is not here to do it himself. Are we living within the revised envelope?"
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 4742.4,
+      "end_time": 4773.2,
+      "text": "We are. The revised total approved at steering was five hundred and eighteen thousand, including the thirty-eight for the slip. As of this week we are tracking about nine thousand under, and the only unbudgeted item since steering is the quarterly accessibility reviews, which fit inside the support line. Gareth gets the detailed tracker monthly, and nothing in today's actions changes the picture, the pen-test fixes were already costed in the slip."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 4775.1,
+      "end_time": 4785.4,
+      "text": "So I can tell the exec the date moved and the budget did not move again. That sentence is worth a lot on Monday."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 4786.0,
+      "end_time": 4821.9,
+      "text": "You can, and if that ever stops being true you will hear it from me before you hear it from a spreadsheet. Now, a commitment from me, on the record, since Priya is writing. From today until go-live, I will own and maintain the go-live risk log, and I will circulate the updated log to everyone in this meeting every Friday, with movements highlighted so you can read it in two minutes. If a risk changes materially mid-week, I will not wait for Friday."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 4823.2,
+      "end_time": 4828.3,
+      "text": "Captured word for word, and I will hold you to the Fridays."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 4829.5,
+      "end_time": 4837.6,
+      "text": "I would expect nothing less. Any risks anyone thinks are missing from the log before we go to sign-off?"
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 4838.4,
+      "end_time": 4851.7,
+      "text": "One candidate. Kestrel finding something new in the retest that is not on today's list. Low likelihood, but the log should acknowledge that a retest is a test, not a formality."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 4853.4,
+      "end_time": 4865.0,
+      "text": "Fair, it goes in as risk nine with the same mitigation as risk one, time to react before the freeze. Anyone else? No? Then, the sign-off round."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 4865.6,
+      "end_time": 4908.0,
+      "text": "Before I ask each of you to commit, the checklist summary as I have recorded it. Pen test, two highs in remediation with July dates and an August retest, mediums treated as agreed this morning. Consent, verified and closed. Infrastructure and rollback, green, rehearsed at eleven minutes. Monitoring and alerting, green with two dated actions. Migration, green with the second dry run on the eleventh of August. Support, green conditional on the playbook by the twenty-first of August. Accessibility, green with three minor items closing on the seventh of August. Anyone dispute that summary before it becomes the record?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 4910.1,
+      "end_time": 4911.8,
+      "text": "That matches my notes."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 4912.8,
+      "end_time": 4916.2,
+      "text": "And mine, which is the copy that counts."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 4917.6,
+      "end_time": 4940.3,
+      "text": "Then the question in front of each of you is the same. Are you ready to support go-live on the twenty-second of September, and if your answer carries conditions, state them precisely so Priya can minute them. I will go round the table and give my own position last. Dan, start us off."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 4941.0,
+      "end_time": 4956.8,
+      "text": "Go, conditional on the two high pen-test findings closing and the Kestrel retest confirming it in writing. Infrastructure, rollback, and the deployment machinery I am fully confident in, the rehearsal proved it. That is my only condition."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 4959.4,
+      "end_time": 4960.6,
+      "text": "Aisha."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 4961.5,
+      "end_time": 4981.6,
+      "text": "Go, same single condition, and since one of the two highs is mine to fix, I am effectively conditioning my sign-off on my own homework, which concentrates the mind. Monitoring and alerting will be fully in place by the seventh of August including the Wrenfield alert mirroring."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 4983.1,
+      "end_time": 4984.3,
+      "text": "Rob."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 4985.4,
+      "end_time": 5000.4,
+      "text": "Go. The error-page fix lands on the twenty-eighth of July, the second migration dry run is the eleventh of August, and both have slack behind them. No conditions beyond the shared one on the retest."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 5001.2,
+      "end_time": 5002.4,
+      "text": "Elena."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 5004.3,
+      "end_time": 5023.6,
+      "text": "Go. The three open accessibility items close by the seventh of August with external re-verification, and I want that noted as a commitment rather than a condition, I am not holding the release for them and I have explained why. Design and content are ready."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 5024.2,
+      "end_time": 5025.4,
+      "text": "Priya."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 5026.7,
+      "end_time": 5050.7,
+      "text": "Go, with the same condition as Dan, the written retest confirmation on both high findings. For the record, the consent workstream is verified and closed as of today, the compliance evidence pack is complete apart from the retest letter, and the data protection assessment covers the migration. Once that letter is in, my pack is complete."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 5051.9,
+      "end_time": 5053.1,
+      "text": "James."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 5053.9,
+      "end_time": 5083.4,
+      "text": "Conditional go, and let me be precise because my condition is the load-bearing one. Wrenfield security signs off when, one, the session-timeout fix and the error-page fix are deployed and, two, Kestrel's retest letter confirms both high findings are closed. I expect both by mid-August, and if that evidence lands, I sign without further conditions. The mediums are handled to my satisfaction by the treatment we agreed this morning."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 5085.1,
+      "end_time": 5089.4,
+      "text": "Thank you, that is exactly the precision we need. Claire."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 5090.0,
+      "end_time": 5118.7,
+      "text": "As sponsor, conditional approval. I approve go-live on the twenty-second of September, conditional on the two high penetration-test findings being fixed and confirmed closed by the retest, which is James's condition and I adopt it as mine. Everything else I have heard today, consent closed, migration on plan, support ready, accessibility strong, monitoring in place, gives me confidence rather than concern. Well done, all of you, genuinely."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 5120.8,
+      "end_time": 5131.1,
+      "text": "And my own position, go, with the same condition, and with the risk log commitment I made a moment ago. Which makes it unanimous."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 5132.1,
+      "end_time": 5161.6,
+      "text": "So let me state the formal outcome for the minutes, Priya, this is the paragraph that matters. This review grants conditional approval for Compass go-live on the twenty-second of September twenty twenty-six. The conditions are the two high pen-test findings, the session-timeout handling and the verbose error pages leaking stack traces, both fixed, both confirmed closed in writing by the Kestrel retest. No other conditions attach to the date."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 5163.0,
+      "end_time": 5170.3,
+      "text": "Minuted exactly as stated, and I will circulate the minutes and the decision record by close tomorrow."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 5171.0,
+      "end_time": 5203.5,
+      "text": "Supporting commitments, in brief. Aisha, session-timeout fix by the thirty-first of July and the alert mirroring by the seventh of August. Rob, error-page fix by the twenty-eighth of July and the second dry run on the eleventh of August. Elena, accessibility items closed by the seventh of August. Playbook with Sofia by the twenty-first of August. Mediums one and two before the freeze on the fifteenth of September. And the risk log from me, every Friday."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 5206.1,
+      "end_time": 5219.8,
+      "text": "When the retest letter arrives, I would like a short note to the steering group confirming the conditions are discharged, so the twenty-second becomes unconditional on paper as well as in practice."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 5220.7,
+      "end_time": 5229.3,
+      "text": "You will have it within a day of the letter. James, you will forward the letter the moment it lands?"
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 5230.8,
+      "end_time": 5243.2,
+      "text": "Within the hour it lands, and if Kestrel drag their feet I will be on the phone to their account manager. I want this closed as much as anyone."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 5244.3,
+      "end_time": 5262.7,
+      "text": "Then the next formal checkpoint is steering on the twelfth of August, where the retest letter should already be behind us, and the final go, no-go confirmation happens on the bridge at seven forty-five on the morning of the twenty-second, per the runbook."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 5263.5,
+      "end_time": 5270.3,
+      "text": "And between now and then, weekly delivery check-ins as normal, Thursdays, plus the Friday risk log."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 5272.2,
+      "end_time": 5285.0,
+      "text": "Is the retro still on for Wednesday the twenty-second of July? Because half of today's material, the rehearsal lessons especially, deserves a proper look-back rather than being buried in minutes."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 5285.6,
+      "end_time": 5300.1,
+      "text": "It is, Wednesday at two, and yes, bring the rehearsal lessons. Sofia and Claire are both joining that one, so the migration index story and the panel rewrites should all get an airing there."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 5301.4,
+      "end_time": 5308.7,
+      "text": "Good, I will bring the screen-reader clips too, the team should see them, not just the exec."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 5309.9,
+      "end_time": 5335.6,
+      "text": "Before we close, I do want to say one thing properly. Five weeks ago this programme had an unresolved consent problem, an untested security posture, and a date nobody believed in. Today I have watched this team walk through a readiness checklist and answer every hard question with evidence. Whatever happens on the twenty-second, this is what ready looks like."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 5336.4,
+      "end_time": 5358.7,
+      "text": "Thank you, Claire, that will do wonders for the team's Thursday. Right, we are a few minutes shy of half past, so let's give everyone that time back. Conditional go for the twenty-second of September, two conditions, both dated, owners clear. Thank you all, and Priya, over to you for the minutes."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 5360.4,
+      "end_time": 5362.5,
+      "text": "Already halfway written. Thanks everyone."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 5363.1,
+      "end_time": 5364.3,
+      "text": "Cheers all."
+    },
+    {
+      "speaker": "James Odum",
+      "start_time": 5366.4,
+      "end_time": 5368.1,
+      "text": "Thanks all, speak Thursday."
+    }
+  ]
+}

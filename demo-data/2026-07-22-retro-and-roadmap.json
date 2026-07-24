@@ -1,0 +1,1675 @@
+{
+  "meeting": {
+    "title": "Sprint Retro & Roadmap",
+    "held_at": "2026-07-22T14:00:00Z",
+    "participants": [
+      {
+        "name": "Maya Iyer",
+        "email": "maya.iyer@halewooddigital.co.uk"
+      },
+      {
+        "name": "Dan Whitmore",
+        "email": "dan.whitmore@halewooddigital.co.uk"
+      },
+      {
+        "name": "Aisha Balogun",
+        "email": "aisha.balogun@halewooddigital.co.uk"
+      },
+      {
+        "name": "Rob Tanaka",
+        "email": "rob.tanaka@halewooddigital.co.uk"
+      },
+      {
+        "name": "Elena Sokolova",
+        "email": "elena.sokolova@halewooddigital.co.uk"
+      },
+      {
+        "name": "Priya Raman",
+        "email": "priya.raman@halewooddigital.co.uk"
+      },
+      {
+        "name": "Claire Ashworth",
+        "email": "claire.ashworth@wrenfieldtx.example"
+      },
+      {
+        "name": "Sofia Marchetti",
+        "email": "sofia.marchetti@wrenfieldtx.example"
+      }
+    ],
+    "duration_seconds": 3600
+  },
+  "transcript": [
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2,
+      "end_time": 16.7,
+      "text": "Right, I think that's everyone on. Welcome, all — and thank you for protecting the full hour on a Wednesday afternoon, because I know diaries are absolutely brutal this week with the cutover planning starting up."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 17.8,
+      "end_time": 39.8,
+      "text": "So, today is a slightly unusual mix and that's deliberate. First half is our programme retrospective — the whole programme, not just the last sprint — and the second half is a first proper look at the phase two roadmap. I wanted both halves in the same room, with both companies in the room."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 40.8,
+      "end_time": 53.8,
+      "text": "Happy to be here. I'll be honest, I don't often get invited inside a supplier's retrospective, so I appreciate the openness — most agencies show us the highlights reel and nothing else."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 55.4,
+      "end_time": 66.8,
+      "text": "We'll try not to derail it — although I reserve the right to have opinions in the roadmap half, since that's rather the point of me being here."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 68,
+      "end_time": 78.2,
+      "text": "Same from me. And I've brought the write-up from the patient focus group, because I strongly suspect it's going to come up in both halves."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 79.7,
+      "end_time": 94.4,
+      "text": "It absolutely will. Format for the retro half is the classic three columns — what went well, what didn't go well, and actions with named owners and dates. I'm capturing on the board as we go."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 95,
+      "end_time": 107.2,
+      "text": "Then the roadmap half: phase two candidates after go-live, what stays out of scope — which matters just as much — and a rough sequencing we can all live with."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 109.2,
+      "end_time": 122.2,
+      "text": "One ground rule before we start. This is blameless. We are examining decisions and systems, not people, and that very much includes decisions I made. If it drifts personal, I'll call it."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 124.1,
+      "end_time": 132.7,
+      "text": "Can I check scope before we begin? Are we retro-ing just the consent sprint, or the whole programme back to discovery?"
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 133.4,
+      "end_time": 146.4,
+      "text": "Whole programme. Everything from the discovery workshop on the eleventh of June through to Friday's readiness review. The individual sprints have had their own mini-retros, so today is deliberately the wide-angle lens."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 147.8,
+      "end_time": 157.6,
+      "text": "Good, because the most interesting lessons cut across sprint boundaries. The consent story especially — that one spans about five weeks end to end."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 158.6,
+      "end_time": 164.7,
+      "text": "And can we agree upfront that the biscuits count as went well? Because they should."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 165.7,
+      "end_time": 175.9,
+      "text": "Noted for the minutes, Rob. Right — what went well. Shout them out, I'll capture them, and we'll pull the themes together at the end."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 176.7,
+      "end_time": 181.2,
+      "text": "I'll start, because mine is the oldest item on the list."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 181.7,
+      "end_time": 202.9,
+      "text": "The discovery workshop back on the eleventh of June. Wrenfield came in asking for push notifications, and instead of just quoting for push notifications we spent the whole afternoon pulling on what the actual problem was — which turned out to be adherence dropping off sharply after week three of the programme."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 204.4,
+      "end_time": 219.5,
+      "text": "Reframing it as a medication habit loop — scheduled reminders, streaks, gentle re-engagement — rather than a notification engine changed the entire shape of the product. That afternoon is the reason the app is what it is."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 221.4,
+      "end_time": 237.3,
+      "text": "I'll be honest, I walked into that workshop with a shopping list, and it was slightly uncomfortable being asked why for two solid hours. I remember texting Sofia at the break saying, they haven't agreed to build anything yet."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 238.4,
+      "end_time": 251.4,
+      "text": "But it was completely the right call. If you'd built what we asked for in the original brief, we'd have shipped notification spam and watched patients switch it off within a fortnight."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 252.5,
+      "end_time": 263.9,
+      "text": "The focus group backs that up with actual evidence now. We ran Elena's clickable prototype with eight patients from the cardiology programme, ages ranging from fifty-four to seventy-eight."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 264.9,
+      "end_time": 284.1,
+      "text": "And the thing they responded to wasn't the reminders at all — it was the streaks. One gentleman, seventy-one, said it was the first time a health app made him feel like he was getting somewhere rather than being nagged. That's a direct quote from the transcript."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 285.2,
+      "end_time": 290.1,
+      "text": "That quote went straight onto the studio wall, for what it's worth."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 291.9,
+      "end_time": 308.2,
+      "text": "The gentle re-engagement flow tested well too. When people missed a dose, the soft pick-up-where-you-left-off message landed far better than anything guilt-flavoured. Two of the eight said, unprompted, that they'd expected to be told off and were relieved they weren't."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 309.5,
+      "end_time": 319.7,
+      "text": "We also got two accessibility flags — larger text and better contrast on the streak screen — which Elena has already folded into the backlog."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 320.8,
+      "end_time": 341.2,
+      "text": "Worth noting both of those fixes are already in the phase one build, not waiting for phase two — the larger text option shipped two sprints ago and the contrast work went in with the streak screen polish last week. The focus group directly changed what's going live in September."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 343,
+      "end_time": 358.5,
+      "text": "It saved us engineering effort as well, which people forget. A generic notification engine would have been more code for a worse outcome. Scheduled reminders plus streaks plus the re-engagement journey is a much tighter, more testable build."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 360.2,
+      "end_time": 377.7,
+      "text": "Concretely, the whole reminder engine is one scheduler, one message template service, and the streak state machine. If we'd built the generic push platform from the original brief, I'd estimate half as much again in build time and a much nastier testing surface."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 379.8,
+      "end_time": 396.9,
+      "text": "And from the sponsor chair — when I show the prototype journey to our prescriber panel next month, the story is coherent. Here's the problem, here's the loop, here's what patients said about it. That story writes itself. A notification engine doesn't."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 398,
+      "end_time": 415.5,
+      "text": "One more thing I'd add. Maya committed in that room to a clickable prototype by the Friday, and it turned up on the Friday. Small thing on paper, but it set the tone for the entire engagement — commitments made here get met."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 416.1,
+      "end_time": 420.6,
+      "text": "Team effort, but thank you. It was rough around the edges."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 422,
+      "end_time": 429.3,
+      "text": "Rough or not, it's what we put in front of actual patients. You can't focus-group a requirements document."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 430.3,
+      "end_time": 441.3,
+      "text": "Capturing it then. Discovery reframe from push notifications to the habit loop, validated by the patient focus group, accessibility fixes already landed in the phase one build."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 443.4,
+      "end_time": 453.2,
+      "text": "And it started with Claire's team being willing to have their own brief challenged, which deserves saying out loud with them in the room."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 454.3,
+      "end_time": 473.5,
+      "text": "Next one from me — the SMS vendor decision. We took a fair bit of heat in June for recommending Corvane Health over Bridgebird, because forty-seven percent more per message is not a small gap on paper. Four weeks into the integration, I'd call that decision validated."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 475,
+      "end_time": 494.6,
+      "text": "The integration itself was the smoothest third-party onboarding I've done. Their sandbox actually matched production behaviour — which never happens — and we went from credentials to first delivered message in under a week, with the healthcare compliance pack answering most of Priya's evidence questions off the shelf."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 496.5,
+      "end_time": 510.4,
+      "text": "It genuinely did. That pack saved me weeks of assurance correspondence — their attestation letters slotted straight into the evidence pack with barely an edit, which I have never had from a vendor before."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 512.5,
+      "end_time": 534.9,
+      "text": "Some numbers to make it concrete. We've pushed a little over twelve thousand test messages through the staging soak since the end of June — delivery rate 99.7 percent inside thirty seconds, and the worst single day was 98.9 during the week-two wobble. The reminder engine has simply not been the risk on my list."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 536,
+      "end_time": 552.7,
+      "text": "And crucially, we've had a real test of them under pressure. Week two of the integration, delivery latency spiked one afternoon — reminder messages going out four, five minutes late. For a medication reminder tied to a dosing window, that matters."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 553.3,
+      "end_time": 570.8,
+      "text": "I raised the ticket. They acknowledged it inside twenty minutes, had a status page update within the hour, and root-caused it to a carrier-side routing issue by end of day, with a written incident summary the next morning. Resolved well inside their SLA."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 572.8,
+      "end_time": 581,
+      "text": "Honestly, it was textbook incident handling — better than some of our own, if we're being truthful in a retro."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 582.1,
+      "end_time": 598.8,
+      "text": "That's the 99.95 percent SLA doing exactly what we paid for. One latency wobble in week two, handled properly, closed within their commitments. A cheaper provider with no contractual teeth and we'd have been shrugging at each other for a week."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 599.4,
+      "end_time": 621,
+      "text": "From the compliance angle it's even clearer cut. The EU data residency has already paid for itself — James's data protection review would have been a very different conversation with patient phone numbers routing through US infrastructure. Bridgebird at £0.019 a message was never really £0.019 once you priced in the assurance work."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 622.6,
+      "end_time": 631.2,
+      "text": "Our DPO said exactly the same thing, for the record. She called the Corvane sign-off the easiest of the entire programme."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 632.4,
+      "end_time": 653.2,
+      "text": "And commercially, Gareth reran the numbers last week for his quarterly report. At pilot volumes the entire SMS line is a few hundred pounds a month — the £0.028 versus £0.019 argument was always noise against a £518k programme, and now we have incident evidence that the service difference is real."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 655,
+      "end_time": 668.9,
+      "text": "So logging it formally. Corvane Health at £0.028 a message, chosen on data residency and compliance grounds despite the higher unit cost. One latency wobble in week two, resolved within their SLA. Decision validated."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 670,
+      "end_time": 681.8,
+      "text": "Worth making sure James hears that framing too. He pushed hardest for the residency requirement in that vendor meeting, and he's not in the room to enjoy being right."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 683.9,
+      "end_time": 690,
+      "text": "He'll get it in writing — he and Gareth both get the retro summary tomorrow."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 691.5,
+      "end_time": 709.8,
+      "text": "Mine next, and slightly oddly it's the consent flow — given the same topic also appears on the other column. The end state is genuinely good: explicit re-consent on every version change of the consent text, and an immutable audit log of every consent event."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 711.6,
+      "end_time": 727.5,
+      "text": "We verified the whole flow end to end at Friday's readiness review — fourteen scenarios, including version-change re-consent and the audit trail queries — and called it closed. That evidence pack is the strongest I've assembled on any programme."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 728.1,
+      "end_time": 746.4,
+      "text": "The version-stamping design deserves the credit, and that's mostly Aisha's. Every consent record ties to the exact text version the patient saw, so when an auditor asks what this patient agreed to and when, we answer it in one query rather than an archaeology project."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 748.4,
+      "end_time": 759.4,
+      "text": "To be fair, it was Priya's requirements that made it buildable. Having what-will-the-auditor-ask written down before we designed the schema meant zero rework on the data model."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 761.1,
+      "end_time": 777.8,
+      "text": "One number for flavour: the audit log passed twenty thousand consent events in staging last week, mostly from the soak tests, and the immutability checks have held through every migration since the July incident. It's boring now. Boring is the achievement."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 778.8,
+      "end_time": 799.6,
+      "text": "From our side, the compliance review back on the eighteenth of June felt heavy at the time — I remember thinking two hours on consent text versioning was excessive. It wasn't. That work is precisely why Friday's review was boring, and boring is exactly what you want in a readiness review."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 801.8,
+      "end_time": 808.3,
+      "text": "Nicely put. What else belongs in the column? We've got room for the unglamorous ones too."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 809.6,
+      "end_time": 827.1,
+      "text": "The daily standups, honestly. Genuinely useful rather than status theatre — fifteen minutes, blockers surface, decisions get made or explicitly parked, done. Tuesday's is a good example: the localisation string issue came up there and it's on this agenda as a direct result."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 828.7,
+      "end_time": 847.5,
+      "text": "I'd add code review turnaround to that. We agreed a four-hour review SLA inside the team at the end of June and it's held — nothing has sat in review overnight since. For a codebase moving this fast, that's most of the reason quality held up."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 848.4,
+      "end_time": 854.9,
+      "text": "And it survived the pen-test fix period, which is exactly when habits like that usually collapse."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 855.8,
+      "end_time": 874.1,
+      "text": "Cross-company working, too. Sofia and I have basically operated as one design-and-engagement team since the onboarding check-in on the fifteenth. The onboarding screens went through three review rounds in a single week because we stopped waiting for formal review cycles and just got on calls."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 876.1,
+      "end_time": 879.8,
+      "text": "Agreed. Working sessions beat document ping-pong every single time."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 881.1,
+      "end_time": 901.1,
+      "text": "On delivery numbers, for the record: velocity stabilised at around forty points a sprint once the consent rework was absorbed, and the last two sprints came in within ten percent of forecast. That predictability is new for us at this scale, and it's what made the readiness review credible."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 902.9,
+      "end_time": 923.7,
+      "text": "The defect trend supports it. Escaped defects have fallen sprint on sprint since the end of June — three, then two, then zero in the last one. The test-first habit from the consent work spread to the rest of the codebase, which is what you always hope happens and rarely does."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 925.1,
+      "end_time": 949.1,
+      "text": "And the pen-test response deserves a mention on this side of the board. Eleven findings landed on us at once and the team had every one triaged with a severity and an owner inside two days. The two highs — the session timeout and the verbose error pages leaking stack traces — had remediation plans before the readiness review."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 949.8,
+      "end_time": 963.3,
+      "text": "Quick status since we're all here: the session-timeout fix merged on Monday and it's soaking in staging now. The error-page hardening is in review — Rob's on it — and merges by Friday."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 964.8,
+      "end_time": 977.8,
+      "text": "It will merge by Friday. The fix itself is done; what I'm tidying is the test suite, so the no-stack-traces check becomes a permanent regression gate rather than a one-off pen-test response."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 978.5,
+      "end_time": 993.6,
+      "text": "Good. Both highs closed before go-live is the explicit condition on the 22nd of September date, so keep me honest through the risk log. Right — I'm calling time on went-well. Strong column. Now the harder one."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 995.6,
+      "end_time": 1006.2,
+      "text": "What didn't go well. Same rules apply — blameless, specific, and ideally every item points at a change we can actually make. Who wants to open?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1007.6,
+      "end_time": 1020.6,
+      "text": "I'll take the obvious one. The second of July. The consent form was down for roughly fifty minutes in staging because the audit-log migration took an exclusive lock on the consent_events table."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1022.6,
+      "end_time": 1029.9,
+      "text": "And the decision that caused it is mine — I approved running that migration during the working day."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1030.6,
+      "end_time": 1048.1,
+      "text": "It's not just on you, Dan. I wrote the migration and didn't flag the lock behaviour. The table rewrite blocked everything queuing behind it until requests timed out, and on production data volumes the same migration would have held the lock considerably longer."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1049,
+      "end_time": 1064.1,
+      "text": "The saving grace is that it was staging. But I want us to be honest in the record that this was luck as much as judgement — the identical migration was scheduled for production the following week."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1064.6,
+      "end_time": 1076,
+      "text": "So let's mine it properly. Not the fix — we know the fix, the off-peak re-run with batched writes went through cleanly that evening. I want the lessons."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1077.7,
+      "end_time": 1090.3,
+      "text": "First lesson: migration scheduling is a decision, not a default. We treated run-it-when-the-code-is-ready as harmless. From now on, anything touching a table in the hot path gets a deliberate, named window."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1090.9,
+      "end_time": 1106,
+      "text": "Second: we never rehearsed against production-sized data. Staging had a few thousand consent events, local testing had a few hundred, and the lock held for seconds. Volume was the entire story, and we simply hadn't modelled it."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1107.7,
+      "end_time": 1128.1,
+      "text": "There's a process angle too. The migration went through change control as a code change, not as a data change — so nobody with operational context ever looked at it before it ran. The runbook should close that gap: data changes get a second pair of operational eyes, every time."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1129.3,
+      "end_time": 1134.2,
+      "text": "Agreed, and that's going into the runbook draft as its own section."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 1134.9,
+      "end_time": 1153.7,
+      "text": "Third lesson from me — detection. We found out because Sofia's team was mid-walkthrough and the form hung in front of them. Our monitoring paged nobody, because the service was technically up; it was just uselessly locked. We're monitoring liveness when we should be monitoring usefulness."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1154.8,
+      "end_time": 1175.2,
+      "text": "To put numbers on that gap: the lock went on at seven minutes past nine, and the first human report — Sofia's — reached us at nine twenty-two. Fifteen minutes of a core journey being dead while every dashboard showed green. That number should bother us more than the fifty."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 1176.7,
+      "end_time": 1188.5,
+      "text": "And our response-time graphs did show it, in hindsight — a cliff at seven minutes past. Nobody was looking, because nothing paged. The data was there; the alert wasn't."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1189.2,
+      "end_time": 1198.6,
+      "text": "I can confirm the discovery mechanism was me, refreshing a browser in front of two colleagues. Not my favourite demo of the programme."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1200,
+      "end_time": 1209.4,
+      "text": "Sorry again about that. Of all the moments for the form to hang, mid-walkthrough with your colleagues watching was the worst possible one."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1211.4,
+      "end_time": 1223.2,
+      "text": "It's fine — genuinely. The way the triage was run that same morning was actually reassuring to watch. But it does point at a fourth lesson: nobody told Wrenfield."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1224.8,
+      "end_time": 1241.9,
+      "text": "We found out it was fixed by trying the form again at lunchtime. Even for a staging incident, a one-line message saying we know, hold off until two o'clock, would have saved us an awkward hour and a slightly panicked email chain."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1242.7,
+      "end_time": 1250,
+      "text": "That's a fair challenge and it's going straight on the actions list. Priya, anything from the compliance side?"
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1250.9,
+      "end_time": 1263.9,
+      "text": "Two things. The incident itself became useful evidence, oddly — the audit log came through the outage intact with no gaps, which we then cited at the readiness review as resilience evidence."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1264.8,
+      "end_time": 1282.7,
+      "text": "But I don't want us retro-fitting a happy ending onto it. Fifty minutes of a consent form failing in production would plausibly have been reportable, and it would certainly have been a client notification. We were one environment away from a very different meeting."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1284.6,
+      "end_time": 1298.1,
+      "text": "For what it's worth, the transparency afterwards landed extremely well internally. The written incident summary Dan circulated within two days is the specific reason my leadership team didn't escalate. Keep doing that part."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1299.3,
+      "end_time": 1301.7,
+      "text": "Noted. The write-up habit stays, permanently."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1303,
+      "end_time": 1317.7,
+      "text": "Next, the big one — the go-live slip. Original date, the first of September, which the whole plan assumed. At the steering committee on the eighth of July we moved it to the 22nd of September."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1319.2,
+      "end_time": 1332.2,
+      "text": "And I want to ask the uncomfortable question directly, with the sponsor in the room. Two weeks on, was that the right decision — and could we have avoided ever needing it?"
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1334,
+      "end_time": 1342.6,
+      "text": "Right decision, without any question. I defended it to my board the week after, and I'd defend it again this afternoon."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1343.5,
+      "end_time": 1362.7,
+      "text": "The argument that landed was the pen test. Going live on the first of September with two open high-severity findings was never actually an option for a patient-facing health app. The real choice was between slipping honestly in July or slipping in a panic in late August."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1364.5,
+      "end_time": 1387.7,
+      "text": "Can I add what it looked like from the programme side? When the date moved, the thing that kept our internal stakeholders calm was that the new date came with conditions attached — the two highs, the retest, the risk log cadence. It read as control, not chaos. A bare date change would have read very differently."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1388.3,
+      "end_time": 1398.1,
+      "text": "Agreed on the decision itself. On whether it was avoidable — partly, I think. The pen test was booked too late in the plan."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1398.6,
+      "end_time": 1416.9,
+      "text": "If it had run three weeks earlier, the findings would have landed inside the original timeline with room to fix them. Security testing was scheduled as a pre-go-live gate when it should have been a mid-build activity. That's a planning lesson, not a security one."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1417.7,
+      "end_time": 1436,
+      "text": "That's fair, and I'll co-own it. We treated the pen test like an exam you sit at the end instead of a code review you run in the middle. Eleven findings, and honestly, four of the mediums we'd have caught ourselves with an earlier run."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1437.4,
+      "end_time": 1456.2,
+      "text": "For completeness on the two highs — the retest with the pen-test firm is booked for the week starting the third of August, which leaves clean runway before the 22nd. James is coordinating it from the Wrenfield side. That buffer only exists because we took the slip."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1456.9,
+      "end_time": 1477.3,
+      "text": "The consent rework fed the slip too, and that traces back to the June compliance review landing requirements we hadn't sized — the re-consent versioning and the audit log were real scope. I'll own that the original plan carried zero contingency for compliance-driven work. Every single week was spoken for."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1478.8,
+      "end_time": 1498.8,
+      "text": "The bit I'd examine from our side is that those requirements weren't actually new. Our own regulatory team would have said exactly the same thing in April if we'd put the question to them. The June review was simply the first time the right people sat in one room."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1499.8,
+      "end_time": 1508.4,
+      "text": "So there's a Wrenfield lesson in there about engaging our own compliance function earlier, and I'm taking that one away personally."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1509.2,
+      "end_time": 1514.5,
+      "text": "Thank you — that's a generous read, and I think an accurate one."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1515.4,
+      "end_time": 1532.9,
+      "text": "On the money, briefly, for completeness. The slip added roughly £38k, Gareth challenged it at steering — as he should — and we landed on a revised programme total of £518k once the addition was tied line by line to the pen-test scope."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1534.4,
+      "end_time": 1541.3,
+      "text": "I'd rather not have needed that conversation, but the governance worked: challenged, justified, approved in one sitting."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1542.9,
+      "end_time": 1558,
+      "text": "The slip also had a quieter cost worth naming. We'd soft-announced September to the patient advisory group, and walking that back took some very careful messaging — these are patients who volunteered their time and their enthusiasm."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1559.3,
+      "end_time": 1567,
+      "text": "My lesson: hold external dates until they've survived a readiness review, not a planning meeting. I won't pre-announce again."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1568.3,
+      "end_time": 1585.8,
+      "text": "Although, for what it's worth, the advisory group took the new date well once we explained the why — patient safety before deadlines is an easy story to stand behind. Two of them actually said the delay made them trust the app more."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1587.2,
+      "end_time": 1598.2,
+      "text": "Good principle, and it applies to the roadmap half of today too — no phase two dates leave this room until they've been through the same test."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1600,
+      "end_time": 1618.8,
+      "text": "A smaller one from me — the mid-sprint staffing change. The additional engineer Maya committed to at steering was absolutely the right call for the consent rework, but landing them mid-sprint cost us the best part of a week in onboarding at exactly our busiest point."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 1619.8,
+      "end_time": 1636.9,
+      "text": "Seconded, though to be fair to them, they were contributing useful code within the week, which is quicker than most. The real pain was on our side — the setup guide was three sprints stale and half the steps simply didn't work."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1638,
+      "end_time": 1654.7,
+      "text": "Which is its own finding: onboarding documentation rots fastest precisely when nobody is onboarding. We rewrote the guide as they worked through it, so the next joiner gets a tested path. Silver lining, but we shouldn't have needed the crash test."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1655.9,
+      "end_time": 1673.8,
+      "text": "The staffing commitment itself, for the record, was made at the eighth of July steering and delivered inside the week — so the mechanism worked. The onboarding cost is the part we tax ourselves on, and the runbook culture fix covers most of it."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1675.2,
+      "end_time": 1686.2,
+      "text": "Mine is small but real — the focus group happened later than it should have. We tested the prototype in early July, nearly a month after discovery."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 1688.4,
+      "end_time": 1700.6,
+      "text": "If we'd run it in June, the streak design insights would have been in the build a sprint earlier, instead of arriving as change requests into an already full sprint."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1702.5,
+      "end_time": 1715.5,
+      "text": "That one's shared, and mostly mine. Recruiting patients through the advisory group takes three weeks minimum with the consent and the scheduling, and I only started recruiting once the prototype already existed."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1716.5,
+      "end_time": 1723.8,
+      "text": "Lesson for phase two — recruitment starts the same week as design, not when the design is finished."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1725.8,
+      "end_time": 1731.5,
+      "text": "Great one, and there's an action in it. Last call on the difficult column."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1733.3,
+      "end_time": 1743.1,
+      "text": "One more, quickly — the risk log. Maya has circulated it weekly since the readiness review, exactly as committed, and it's now genuinely useful."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1743.6,
+      "end_time": 1761.1,
+      "text": "But before the seventeenth it lived in three different places and none of them agreed with each other. The single authoritative version only exists because go-live forced the consolidation. Phase two should start with one risk log from day one, not week six."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1762.7,
+      "end_time": 1783.9,
+      "text": "To be fair to us, the three-logs problem was partly tooling — steering wanted a spreadsheet, delivery wanted tickets, and the evidence pack wanted stable references. The consolidation works because the weekly circulation is the single source and everything else links to it. Phase two just needs that shape from the start."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1784.5,
+      "end_time": 1788.6,
+      "text": "Accepted, slightly sheepishly. Right — actions. Let's make these real."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1790.3,
+      "end_time": 1798,
+      "text": "Format: each action gets an owner and a date, and they all go into tomorrow's summary note. Migrations first."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1799.3,
+      "end_time": 1817.2,
+      "text": "Action one: a proper migration runbook. Any migration touching a table in the hot path gets a named off-peak window, a lock-impact assessment written down before it runs, and batched writes as the default pattern rather than the exception. I'll draft it with Aisha."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1818.2,
+      "end_time": 1832.1,
+      "text": "And I want a rehearsal step in there — every production migration runs against a production-sized copy first, no exceptions. We can automate the data seeding for that; I'll fold it into the draft."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1832.8,
+      "end_time": 1834.8,
+      "text": "Owner Dan with Aisha. Date?"
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1835.5,
+      "end_time": 1839.6,
+      "text": "End of the month — Friday the 31st of July."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1841.5,
+      "end_time": 1861.1,
+      "text": "Related one for me. The release checklist gets a migration evidence line — window agreed, rehearsal completed, rollback tested — so it's verifiable rather than aspirational. I'll have that in the checklist by Wednesday the 29th, which means it applies to everything we ship before go-live as well."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1863.3,
+      "end_time": 1872.7,
+      "text": "Captured, and I've written the rehearsal step in capitals because it's the one that would have saved us in July. Detection — Rob?"
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 1873.3,
+      "end_time": 1894.1,
+      "text": "Action: a synthetic journey check that actually submits a test consent form end to end every five minutes, staging and production, alerting on failure or on response times over a threshold. The liveness checks stay, but this catches the up-but-useless case that bit us. Running by Wednesday the 5th of August."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 1896.1,
+      "end_time": 1906.3,
+      "text": "One design constraint — make sure the synthetic submissions are flagged so they never pollute the consent audit log. Priya will hunt you down otherwise."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 1906.9,
+      "end_time": 1913.8,
+      "text": "Already in the design. Tagged test records, filtered at the query layer, purged on a weekly schedule."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 1914.6,
+      "end_time": 1931.7,
+      "text": "And point the check at the audit log write path as well as the form itself — July was precisely the case where the form eventually recovered but we needed to know the log had kept up. One extra assertion, big payoff."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 1933.7,
+      "end_time": 1938.6,
+      "text": "Good catch — I'll include a log-write assertion in the same journey."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 1939.6,
+      "end_time": 1942.5,
+      "text": "Then I approve of being thoroughly pre-empted."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 1944.3,
+      "end_time": 1948.4,
+      "text": "Comms next. Sofia, will you shape that one with me?"
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1950,
+      "end_time": 1965.5,
+      "text": "Yes. Action: an incident communications template — what Wrenfield gets told, by whom, through which channel, and within what time, for staging incidents as well as production ones. One page, named contacts on both sides, severity levels defined."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1966.2,
+      "end_time": 1974.8,
+      "text": "Maya and I will draft it by Friday the 7th of August and walk it past James for the security angle."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 1975.8,
+      "end_time": 1987.6,
+      "text": "Please include the patient advisory group in the escalation matrix — even if their row mostly reads not applicable below production severity. I want the thinking visible, not implicit."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 1989.8,
+      "end_time": 2001.2,
+      "text": "Will do — and I'll show the draft to the advisory group chair as well, so the patient-facing wording gets a sense check before it's ever actually needed."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2002.9,
+      "end_time": 2008.6,
+      "text": "Elena — the focus group timing lesson. Is that an action or a principle?"
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 2009.7,
+      "end_time": 2030.9,
+      "text": "Both. Action: I'll write the focus group findings up properly — the streaks insight, the re-engagement tone guidance, the two accessibility flags, and the feature requests we parked — as a single input document for phase two design. By Thursday the 30th of July, so it exists before any roadmap work starts."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 2032.1,
+      "end_time": 2048.8,
+      "text": "And I'll pair it with a standing one: patient recruitment for phase two research starts the same week phase two design starts. I'm provisionally booking the advisory group for October now — cancelling a session is free, scrambling for one isn't."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2050,
+      "end_time": 2066.3,
+      "text": "Lovely. Two of mine to close the list. I keep the weekly risk log circulation going through go-live, no lapse, and I'll bring a phase two risk log skeleton to the first phase two session so Priya's one-log-from-day-one actually happens."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2067.1,
+      "end_time": 2072.4,
+      "text": "Can the pen-test scheduling lesson get an action too? Otherwise it quietly evaporates."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2073.5,
+      "end_time": 2092.3,
+      "text": "Fair. Action: the phase two plan includes a mid-build security testing slot, booked with the testers at kick-off rather than bolted onto the end. I'll own getting it into the plan — the date is whenever we baseline phase two, and Maya holds me to it."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2093.7,
+      "end_time": 2101.4,
+      "text": "I'll hold it with the roadmap notes. Right, reading the full list back so nobody can claim surprise later."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2102.9,
+      "end_time": 2114.7,
+      "text": "Dan and Aisha — migration runbook with the rehearsal step and the operational review section, Friday the 31st of July. Priya — release checklist evidence line, Wednesday the 29th."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2115.7,
+      "end_time": 2127.5,
+      "text": "Rob — synthetic consent journey check with the audit log assertion, the 5th of August. Sofia and me — incident comms template, the 7th of August, walked past James."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2128.1,
+      "end_time": 2137.5,
+      "text": "Elena — focus group insights document, the 30th of July. Dan — mid-build security slot written into the phase two plan at baseline."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2139.5,
+      "end_time": 2147.2,
+      "text": "Plus mine: weekly risk log without a gap, and the retro summary to James and Gareth by tomorrow evening."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 2148.3,
+      "end_time": 2155.6,
+      "text": "Matches my notes, word for word. First retro I've been in where the actions might actually all happen."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2156.9,
+      "end_time": 2163.8,
+      "text": "It's a genuinely good list. Half of those actions make phase two cheaper before it's even scoped."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2165.7,
+      "end_time": 2169.8,
+      "text": "Which is the perfect segue. Second half — the roadmap."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2171.7,
+      "end_time": 2185.2,
+      "text": "Framing first. Go-live is the 22nd of September, conditional on the two pen-test highs closing, and nothing we say today changes that date or touches phase one scope. Phase two is everything after."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2186.7,
+      "end_time": 2203,
+      "text": "And to be explicit about governance: we are not committing scope or money this afternoon. Gareth isn't in the room, and phase two funding is a steering decision. What we can usefully do is shortlist, sequence, and agree what's out."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2204.6,
+      "end_time": 2221.3,
+      "text": "Agreed on the ground rules. I'll say upfront that I have real appetite for phase two, and so does my board — provided phase one lands well. The adherence numbers from the pilot will do the persuading, not any of us."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 2222.6,
+      "end_time": 2236.9,
+      "text": "And the patient side of that evidence is already in hand — we've got baseline adherence data from the pilot cohort's first month, so by November we'll have a before-and-after story rather than a promise."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2237.6,
+      "end_time": 2250.2,
+      "text": "Understood. Three candidates have emerged from the last six weeks of conversations — symptom diary enhancements, a clinician dashboard, and Spanish localisation. Let's take them in turn. Elena, the diary first?"
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 2252.1,
+      "end_time": 2266,
+      "text": "So the symptom diary shipped in phase one as a fairly plain daily log — free text and a severity slider. Three enhancement threads have come out of the testing and the focus group."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 2267.8,
+      "end_time": 2278,
+      "text": "One: trends. Patients want to see their fortnight at a glance — a simple chart — rather than scrolling back through a list of entries."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 2279.6,
+      "end_time": 2288.2,
+      "text": "Two: a shareable summary. Several focus group patients said, unprompted, that they'd want to show it to their cardiologist at appointments."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 2288.8,
+      "end_time": 2297,
+      "text": "Three: structured symptom tags instead of pure free text, which is also what makes the trend data actually mean something."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 2298.7,
+      "end_time": 2308.1,
+      "text": "The shareable summary was the single most requested item in the focus group — five of the eight raised it without being asked."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 2309.2,
+      "end_time": 2315.3,
+      "text": "People rehearse for appointments. They want to walk in with evidence rather than a memory."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 2317.1,
+      "end_time": 2333,
+      "text": "On the export side — if we do the summary, can we keep it to PDF only at first? Print-friendly, portable, one rendering path to test. The moment we add share-to-email or share-to-anything, Priya's identifier question triples in size."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 2333.7,
+      "end_time": 2344.3,
+      "text": "PDF first is fine by me. The patients described physically handing a phone or a sheet of paper to a nurse — nobody asked for email."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2345.8,
+      "end_time": 2351.9,
+      "text": "One rendering path also keeps the sizing honest. Every extra channel is a week, minimum."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2353.8,
+      "end_time": 2369.7,
+      "text": "It also connects straight into the programme's clinical story. Patients arriving at appointments with a structured symptom history is a visible, concrete benefit we can put in front of prescribers — that's the kind of thing that renews programmes."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2371.1,
+      "end_time": 2376,
+      "text": "On impact alone I'd rank the diary work first of the three."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2376.9,
+      "end_time": 2397.3,
+      "text": "Engineering view: it's the cheapest of the three by a distance — it builds on screens and tables that already exist, no new third parties, no new categories of data. My rough sizing is six to eight weeks for all three threads together. Though Priya should sanity-check the sharing piece."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2398.2,
+      "end_time": 2404.3,
+      "text": "Mostly agreed on the sizing, with one flag. A shareable export changes the data flow."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2404.8,
+      "end_time": 2424.4,
+      "text": "The moment a summary can leave the app — as a PDF, a print-out, whatever — we need to decide what identifiers it carries and what the patient is told at the point of export. It's solvable and it's small, but it's a compliance work item, not zero."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2425.7,
+      "end_time": 2439.2,
+      "text": "The structured tags need care too. If the trends are ever going to mean anything clinically, the tag vocabulary matters — we should not be inventing a symptom taxonomy ourselves over a sprint."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2439.9,
+      "end_time": 2456.2,
+      "text": "You wouldn't have to. Our medical affairs team already maintains a controlled symptom list for the cardiology programme. I can get you the vocabulary and a named clinical reviewer — that's Wrenfield effort, and I'm happy to commit it today."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 2457.1,
+      "end_time": 2459.5,
+      "text": "That would genuinely save us weeks."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 2460.4,
+      "end_time": 2472.6,
+      "text": "Could we also put the trends design in front of the advisory group at the October session? If the chart doesn't make sense to a seventy-eight-year-old, it doesn't make sense."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 2473.2,
+      "end_time": 2483.8,
+      "text": "That's exactly what I want the October session for — the trends chart and the summary layout, in front of real patients before we build either."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2484.5,
+      "end_time": 2498.4,
+      "text": "So diary enhancements: high patient pull, cheapest build, one small compliance work item, and Wrenfield supplies the clinical vocabulary. Strong candidate for the first slot. Dashboard next — Dan, you've been closest to it."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2499.3,
+      "end_time": 2510.7,
+      "text": "The clinician dashboard is the big one. The concept is a web view where a clinic team sees their programme patients' adherence and symptom trends in one place."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2512.3,
+      "end_time": 2526.6,
+      "text": "The pull is real — but I want to be honest about the size. It's a new audience, a new access model, and a set of clinical governance questions phase one never had to touch."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2527.9,
+      "end_time": 2536.5,
+      "text": "Phase one is patient-facing only. The moment a clinician can see patient data through our software, we are in different territory."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2537.1,
+      "end_time": 2553.4,
+      "text": "Strong agree. Clinician access means role-based access control, a clinical safety assessment, and a substantially bigger data protection assessment. None of that is a reason not to do it. All of it is a reason not to do it quickly."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2555.5,
+      "end_time": 2565.3,
+      "text": "Can I complicate it further? The clinicians in the pilot clinics genuinely want this — two cardiology nurses have collared Sofia about it directly."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2566.8,
+      "end_time": 2574.5,
+      "text": "But when I floated it with our medical governance lead, her first question was: is this a medical device?"
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2575.6,
+      "end_time": 2592.7,
+      "text": "If the dashboard flags patients as at risk, we may cross into regulated territory with everything that entails. If it only displays what the patient already sees in their own app, we probably don't. That framing decision is essentially the whole project."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 2593.6,
+      "end_time": 2599.7,
+      "text": "So the line is between a read-only mirror and anything that ranks, alerts, or recommends."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2601.6,
+      "end_time": 2607.7,
+      "text": "Exactly that. Her words were, the moment your software has an opinion, it's a device."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 2609.8,
+      "end_time": 2618.4,
+      "text": "Worth saying the nurses' actual ask is modest. It's tell-me-who's-stopped-logging — closer to an engagement report than a clinical decision tool."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 2618.9,
+      "end_time": 2624.2,
+      "text": "There might be a thin version that dodges most of the governance weight."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2625.3,
+      "end_time": 2644.9,
+      "text": "A thin read-only version is credible. But even that needs clinician identity, clinic-level permissions, and an audit trail of who viewed which patient's data and when. I'd size the thin version at a full quarter, and the discovery to choose thin versus thick at three to four weeks."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2645.7,
+      "end_time": 2663.2,
+      "text": "One thing in our favour — the data model is already dashboard-shaped. Adherence events and diary entries are cleanly separated per patient, so the read side is not the hard part. The hard part is identity, permissions, and governance, exactly as Dan says."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 2665.2,
+      "end_time": 2686,
+      "text": "Is there a version so thin it's an email? A weekly digest to the clinic — five patients haven't logged anything in seven days — needs no dashboard, no logins, no new surface at all. It might buy the nurses ninety percent of the value for two percent of the build."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2686.8,
+      "end_time": 2699,
+      "text": "That's a genuinely good discovery question. It still needs the governance conversation — it's still patient data leaving our boundary — but the scale of the ask is completely different."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2701,
+      "end_time": 2711.2,
+      "text": "Bring that option to the November workshop. My governance lead will like that there's a spectrum to choose from rather than a single big ask."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2712.3,
+      "end_time": 2728.2,
+      "text": "Which confirms the dashboard starts with a discovery workshop, not a build. Same playbook that worked in June — get the right people in a room before anyone writes a brief. Claire, could your governance lead join that discovery?"
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2729.7,
+      "end_time": 2737,
+      "text": "She'd insist on it. November would suit — she's consumed by an audit until the end of October."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2738.8,
+      "end_time": 2744.1,
+      "text": "November discovery, build decision after it, nothing promised before. Parking the dashboard there."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2744.9,
+      "end_time": 2748.2,
+      "text": "Localisation. Rob, you raised it at Tuesday's standup."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 2749,
+      "end_time": 2769,
+      "text": "Because it's the one where phase one choices are actively costing us money right now. Wrenfield's Spain pilot is a live possibility for early next year, and the codebase currently has English hardcoded in roughly two hundred places — I counted on Tuesday. Every sprint adds a few more."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 2769.5,
+      "end_time": 2777.2,
+      "text": "Externalising strings now is cheap and mechanical. Doing it after another six months of building is a genuine slog."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 2779.1,
+      "end_time": 2792.1,
+      "text": "Context from our side, because it matters for sequencing: the Spain expansion is not signed off. It's under evaluation for the first quarter of 2027, with a decision expected in the autumn."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 2793.3,
+      "end_time": 2804.3,
+      "text": "So localisation is speculative in a way the other two candidates aren't. But if it lands, they'll want the app ready in months, not the following summer."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2805.2,
+      "end_time": 2817.4,
+      "text": "Which is exactly why the groundwork and the translation are two different decisions, and we should stop letting them travel together — bundling them is what makes localisation look expensive."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2818.4,
+      "end_time": 2833.5,
+      "text": "String externalisation is a week or two of mechanical work plus a lint rule so every new string is born externalised. That's worth doing regardless of Spain — it's hygiene, and it never gets cheaper than now."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2834.4,
+      "end_time": 2843.4,
+      "text": "The actual Spanish translation, clinical review of the translated content, Spanish-language support arrangements — all of that waits for a signed pilot."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2845.6,
+      "end_time": 2852.5,
+      "text": "One careful point on that. Consent text in Spanish isn't a translation job, it's a regulatory job."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2853.3,
+      "end_time": 2866.3,
+      "text": "The re-consent versioning we built means every language variant becomes its own versioned document with its own audit trail — the plumbing already supports it, I checked when we designed the schema."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2868.5,
+      "end_time": 2882,
+      "text": "But the content approval path for Spanish consent text runs through Wrenfield's Spanish affiliate, and it will be slow. If the pilot is real, that path needs starting months before any build does."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 2883.1,
+      "end_time": 2900.6,
+      "text": "Timeline reality check on that: the affiliate's medical review committee meets monthly and rejects about half of first submissions on wording. Realistically that's a three-to-four-month lead time for approved Spanish consent text. Whoever plans the pilot needs that number in front of them."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 2901.3,
+      "end_time": 2909,
+      "text": "That number is exactly what I needed — it goes in the roadmap notes with your name against it."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 2910.2,
+      "end_time": 2922.4,
+      "text": "Noted and agreed — I'll make sure the Spain evaluation explicitly includes the consent approval lead time. That's exactly the kind of dependency that otherwise gets discovered in month eleven."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 2923.6,
+      "end_time": 2939.1,
+      "text": "So a concrete proposal. Externalisation and the lint rule go into the stabilisation window straight after go-live — low-risk, mechanical, exactly the right kind of work for that period. Translation and everything downstream waits for the pilot decision."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2940.3,
+      "end_time": 2946,
+      "text": "I like that split. Objections, before I write it down as the working position?"
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 2947.5,
+      "end_time": 2962.6,
+      "text": "None — but add layout tolerance to the groundwork. Spanish runs roughly twenty percent longer than English, and some of our button and card layouts will break. Far cheaper to fix while we're in the strings anyway."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 2964.5,
+      "end_time": 2982.8,
+      "text": "And tone doesn't translate one to one either. The gentle re-engagement copy took three rounds to get right in English — the Spanish version needs the same care with a native speaker, not a translation memory. That's a design cost, not just a vendor invoice."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 2983.9,
+      "end_time": 2990.4,
+      "text": "Agreed, but that's translation-phase work, not groundwork. Parking it on the right side of the split."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 2991.2,
+      "end_time": 3000.6,
+      "text": "Now the discipline half — what's out. Saying no today is what protects the yes list. I'll open the bidding with wearables integration."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3002.6,
+      "end_time": 3015.2,
+      "text": "It came up twice in the focus group, it's seductive, and it's a swamp of device APIs, consent questions, and data governance that we should not wander into in phase two."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 3016.2,
+      "end_time": 3023.9,
+      "text": "Hard agree. Every wearables conversation I've ever had ends in a device zoo and a permanent support burden. Out."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3025.1,
+      "end_time": 3035.3,
+      "text": "Out from our side too. Though I'd like the door left open in the architecture — no phase two decisions that make wearables impossible later."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 3036.1,
+      "end_time": 3039,
+      "text": "That's data-model-level, don't-paint-over-the-doorway stuff. Easily done. Fine."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 3039.9,
+      "end_time": 3053.4,
+      "text": "I'll offer one from our own side. The in-app chat idea — patients messaging the support team through the app. My own team floated it last month, and I'm ruling it out myself."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 3054.8,
+      "end_time": 3064.6,
+      "text": "It creates a clinical inbox that somebody has to staff, triage, and answer within a defined time. The nurses do not want another inbox."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 3066.2,
+      "end_time": 3077.6,
+      "text": "Agreed, and it carries real clinical safety weight — an unread urgent message sitting in an app inbox overnight is precisely the incident nobody ever wants to explain."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 3078.8,
+      "end_time": 3093.9,
+      "text": "Caregiver accounts came up in the focus group too — a spouse managing the reminders. It's a genuine need, but shared access to a health record is a full permissions redesign. Phase three at the earliest, surely."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 3094.6,
+      "end_time": 3104,
+      "text": "Agreed it's out, reluctantly. It was our seventy-one-year-old's second wish after the streaks, so let's keep it visibly parked rather than quietly deleted."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 3104.8,
+      "end_time": 3116.6,
+      "text": "One more small one — the home-screen widget idea from the June backlog grooming. Nice to have, tiny audience, fiddly across OS versions. I'd park it without a tear."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 3117.4,
+      "end_time": 3123.1,
+      "text": "Seconded. It kept sneaking back onto my sketches and I'll happily stop drawing it."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3124.6,
+      "end_time": 3136.4,
+      "text": "Parked list, not the bin — everything goes in the roadmap notes as deferred, with the reason attached. Anything else we should say no to now, while it's cheap?"
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 3137.5,
+      "end_time": 3146.1,
+      "text": "Revisiting the SMS vendor to save money. Someone will float it the moment the phase two budget lands on a desk."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 3148,
+      "end_time": 3153.3,
+      "text": "The answer is no. We spent half of today calling that decision validated."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3154.1,
+      "end_time": 3156.5,
+      "text": "Firmly agreed, and minuted in bold."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3158,
+      "end_time": 3164.5,
+      "text": "Sequencing, then. Let me play back what I've heard, and you can all shoot at it."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3165.5,
+      "end_time": 3174.9,
+      "text": "Go-live on the 22nd of September. Then roughly four weeks of stabilisation — bug fixes, the localisation groundwork, and Priya's export compliance scoping."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3175.4,
+      "end_time": 3184.8,
+      "text": "From mid-October, phase two proper opens with the symptom diary enhancements, with Wrenfield's clinical vocabulary arriving early so the tags work isn't blocked."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3185.7,
+      "end_time": 3195.1,
+      "text": "Dashboard discovery workshop in November with Claire's governance lead in the room, build decision after that, any build starting in the new year."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3195.7,
+      "end_time": 3202.6,
+      "text": "And Spanish translation held for the Spain pilot decision, currently pointed at the first quarter of 2027."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 3203.2,
+      "end_time": 3213.4,
+      "text": "Works for me, with the one tweak we've already agreed — the export compliance question starts during stabilisation so diary design isn't blocked in October."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 3214.6,
+      "end_time": 3232.9,
+      "text": "On team shape through the transition — we keep the core five on stabilisation, then the diary work runs with Aisha leading delivery while I split my time with the dashboard discovery. That keeps continuity without pretending I can be in two builds at once."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 3234.6,
+      "end_time": 3243.2,
+      "text": "Happy with that, with the caveat that discovery questions about data access come to me early, not after decisions are made."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3245.3,
+      "end_time": 3249,
+      "text": "Flagged. The discovery includes Aisha for the data sessions."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 3250.7,
+      "end_time": 3258,
+      "text": "And I can scope the export question in a day or two once Elena's insights document lands. Fine."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3258.7,
+      "end_time": 3271.3,
+      "text": "The shape works for me, and I think it works for my board. What I need from you, Maya, is a one-page version with rough costs attached, in time for steering."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3272,
+      "end_time": 3281.8,
+      "text": "If phase two funding is going to be approved cleanly, Gareth needs numbers with far more notice than we gave him on the £38k."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3283.1,
+      "end_time": 3293.3,
+      "text": "Entirely deserved. You'll have a costed one-pager a week before the next steering — working assumption is mid-August, and I'll confirm the date this week."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3294.7,
+      "end_time": 3304.1,
+      "text": "And I'll walk Gareth through it one to one before the meeting rather than at it. Which is the actual lesson from July."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3305.6,
+      "end_time": 3319.5,
+      "text": "Are you able to give me even a corridor for the diary work today? I'm not asking you to commit — I just don't want my board imagining either twenty thousand or two hundred."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3320.4,
+      "end_time": 3342,
+      "text": "A corridor, with every caveat attached: based on Dan's six-to-eight-week sizing and the team shape we just described, somewhere in the sixty to eighty range for the diary work, and the localisation groundwork is small enough to sit inside stabilisation. The dashboard I genuinely won't put a number on until after the discovery."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3343.7,
+      "end_time": 3346.1,
+      "text": "That's usable. Corridor understood, caveats heard."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 3348.2,
+      "end_time": 3358,
+      "text": "Can the one-pager lead with the focus group evidence? It's the strongest card we hold internally — product decisions traced directly to patient voice."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3360,
+      "end_time": 3363.7,
+      "text": "It'll open with it. So — are we agreed?"
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3365.4,
+      "end_time": 3387,
+      "text": "Phase two opens with the symptom diary enhancements from mid-October. Localisation groundwork and the export scoping happen in the stabilisation window. The dashboard goes to a November discovery with the governance lead. Spanish translation waits on the pilot decision. And wearables, in-app chat, caregiver accounts, and the widget are parked with reasons attached."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3389.1,
+      "end_time": 3390.3,
+      "text": "Agreed."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 3391.4,
+      "end_time": 3392.6,
+      "text": "Agreed."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 3393.6,
+      "end_time": 3396,
+      "text": "Agreed, with my compliance caveats standing."
+    },
+    {
+      "speaker": "Elena Sokolova",
+      "start_time": 3397.9,
+      "end_time": 3399.1,
+      "text": "Agreed."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 3399.9,
+      "end_time": 3401.1,
+      "text": "Agreed."
+    },
+    {
+      "speaker": "Aisha Balogun",
+      "start_time": 3403.1,
+      "end_time": 3404.3,
+      "text": "Agreed."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 3405.3,
+      "end_time": 3410.6,
+      "text": "Agreed — and I'll get the October advisory group session booked this week."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3411.4,
+      "end_time": 3419.1,
+      "text": "Then that's the roadmap, and we're almost exactly on the hour, which never happens. Two minutes on the close-out."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3421,
+      "end_time": 3432.8,
+      "text": "The biggest thing in my went-well column that we never quite said explicitly: this team ships. Six weeks ago we had a clickable prototype and a list of anxieties."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3433.5,
+      "end_time": 3445.3,
+      "text": "Today we have a verified consent flow, a validated vendor, a survivable slip, two pen-test highs nearly closed, and a phase two shape. That's rare, and it's worth naming."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3447.4,
+      "end_time": 3458,
+      "text": "I'll add the sponsor's version. This is the first supplier programme I've run where the difficult news has consistently reached me early enough to be useful."
+    },
+    {
+      "speaker": "Claire Ashworth",
+      "start_time": 3459.2,
+      "end_time": 3471,
+      "text": "The slip conversation in July was uncomfortable and correct, and today was the same. Keep being boring in readiness reviews and honest in retros, and we'll keep backing you."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 3471.9,
+      "end_time": 3487,
+      "text": "I'd like the retro itself minuted as evidence, honestly — a programme that can hold this conversation with the client in the room is the same programme that will handle production incidents well. It's the same muscle."
+    },
+    {
+      "speaker": "Dan Whitmore",
+      "start_time": 3488.3,
+      "end_time": 3492.4,
+      "text": "That's going on the wall next to Elena's patient quote."
+    },
+    {
+      "speaker": "Sofia Marchetti",
+      "start_time": 3493,
+      "end_time": 3512.2,
+      "text": "One from me before we close — thank you for doing the second half in the room rather than sending a deck by email. The advisory group will hear that their feedback shaped the actual roadmap, and that matters enormously for keeping them engaged into phase two."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3514,
+      "end_time": 3525.8,
+      "text": "Actions recap goes in my summary note tomorrow evening, along with a photo of the retro board. James and Gareth get the same note, flagged for the vendor validation."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3526.7,
+      "end_time": 3533.6,
+      "text": "Next formal checkpoint is the go-live cutover plan — Dan and I start drafting it next week."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3534.7,
+      "end_time": 3537.1,
+      "text": "Anything anyone needs before we drop?"
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 3539.2,
+      "end_time": 3543.3,
+      "text": "Just re-confirming Friday for the error-page merge. It's on track."
+    },
+    {
+      "speaker": "Priya Raman",
+      "start_time": 3544.3,
+      "end_time": 3553.7,
+      "text": "And I'll re-verify both pen-test highs in staging next week and update the risk log entries — Maya, that'll be in Thursday's circulation."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3555,
+      "end_time": 3561.5,
+      "text": "Perfect. Thank you all — genuinely good session, both halves. Same energy for the cutover, please."
+    },
+    {
+      "speaker": "Maya Iyer",
+      "start_time": 3563.6,
+      "end_time": 3565.6,
+      "text": "And enjoy the biscuits, Rob."
+    },
+    {
+      "speaker": "Rob Tanaka",
+      "start_time": 3567.7,
+      "end_time": 3568.9,
+      "text": "Already have."
+    }
+  ]
+}

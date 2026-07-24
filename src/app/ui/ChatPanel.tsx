@@ -33,9 +33,9 @@ const clock = (s: number) => {
 };
 
 const SUGGESTIONS = [
-  "What decisions were made about the Q3 roadmap?",
-  "What caused the API outage?",
-  "Who owns which action items?",
+  "What was decided in the steering committee?",
+  "How did the go-live date change over time?",
+  "What did Maya commit to across all the meetings?",
 ];
 
 function CitationChips({ citations, retrieved }: { citations: Citation[]; retrieved: Retrieved[] }) {
