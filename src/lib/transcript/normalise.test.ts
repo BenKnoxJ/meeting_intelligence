@@ -110,6 +110,17 @@ describe("normaliseTranscript", () => {
     );
   });
 
+  it("drops a banner even when the speech above was cut off mid-sentence", () => {
+    const cutOff = [
+      "Sarah Chen: Morning everyone, quick sync.",
+      "James Okafor: So basically we should just--",
+      "Recording stopped",
+    ].join("\n");
+    const parsed = parseTranscript(normaliseTranscript(cutOff, { title: "Sync" }));
+    expect(parsed.utterances).toHaveLength(2);
+    expect(parsed.utterances[1].text).toBe("So basically we should just--");
+  });
+
   it("tells VTTs with no speaker tags apart from ones with only one", () => {
     const noTags = "WEBVTT\n\n00:00:01.000 --> 00:00:04.000\nHello team.\n";
     expect(() => normaliseTranscript(noTags, { title: "X" })).toThrow(/no speaker tags/);

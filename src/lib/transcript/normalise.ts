@@ -60,13 +60,14 @@ function fromPlain(text: string): RawUtterance[] {
     if (!match) {
       // A wrapped line belongs to whoever was speaking; losing it silently
       // would lose real content from the corpus. But it has to read like a
-      // wrap: the previous fragment stopped mid-sentence, or this line
-      // carries on in lowercase. A capitalised standalone line after a
-      // finished sentence ("Recording stopped") is a banner, not speech.
+      // wrap from both sides: the previous fragment stopped mid-sentence AND
+      // this line carries on in lowercase. Anything less gets dropped —
+      // banners like "Recording stopped" trail interrupted speech too, and a
+      // dropped line is recoverable where a corrupted utterance is not.
       const last = utterances[utterances.length - 1];
       const trailing = line.trim();
       const midSentence = last && !/[.!?]["')\]]?$/.test(last.text);
-      if (last && trailing && (midSentence || /^[a-z]/.test(trailing))) {
+      if (last && trailing && midSentence && /^[a-z]/.test(trailing)) {
         last.text += ` ${trailing}`;
         last.end_time = Math.round((last.end_time + trailing.split(/\s+/).length / WORDS_PER_SECOND) * 10) / 10;
         cursor = last.end_time + 1;
