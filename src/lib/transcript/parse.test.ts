@@ -9,8 +9,8 @@ function validDoc(overrides: Record<string, unknown> = {}) {
       title: "Weekly Sync",
       held_at: "2026-07-14T09:30:00Z",
       participants: [
-        { name: "Sarah Chen", email: "sarah.chen@meridianapps.io" },
-        { name: "James Okafor", email: "james.okafor@meridianapps.io" },
+        { name: "Sarah Chen", email: "sarah.chen@meridianapps.example" },
+        { name: "James Okafor", email: "james.okafor@meridianapps.example" },
       ],
       duration_seconds: 120,
     },
@@ -30,8 +30,8 @@ describe("parseTranscript", () => {
     expect(parsed.heldAt).toEqual(new Date("2026-07-14T09:30:00Z"));
     expect(parsed.durationSeconds).toBe(120);
     expect(parsed.participants).toEqual([
-      { name: "Sarah Chen", email: "sarah.chen@meridianapps.io" },
-      { name: "James Okafor", email: "james.okafor@meridianapps.io" },
+      { name: "Sarah Chen", email: "sarah.chen@meridianapps.example" },
+      { name: "James Okafor", email: "james.okafor@meridianapps.example" },
     ]);
     expect(parsed.utterances.map((u) => u.speaker)).toEqual(["Sarah Chen", "James Okafor"]);
   });

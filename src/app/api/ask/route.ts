@@ -2,8 +2,6 @@ import { NextResponse } from "next/server";
 import { answerQuestion } from "../../../lib/llm/answer";
 import { MAX_QUESTION_CHARS } from "../../../lib/limits";
 
-export { MAX_QUESTION_CHARS };
-
 export async function POST(req: Request) {
   const body = (await req.json().catch(() => null)) as {
     question?: unknown;

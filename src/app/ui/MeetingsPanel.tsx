@@ -156,7 +156,7 @@ export function MeetingsPanel({
           className="hidden"
           onChange={(e) => {
             const file = e.target.files?.[0];
-            if (file) upload(file);
+            if (file) upload(file, pasteDate ? { held_at: pasteDate } : {});
             e.target.value = "";
           }}
         />
@@ -198,6 +198,14 @@ export function MeetingsPanel({
                 <p className="text-xs text-foreground-muted">
                   A transcript file: this app&apos;s JSON, or a Teams VTT export.
                 </p>
+                <input
+                  type="date"
+                  title="Meeting date (optional — VTT files carry no date)"
+                  value={pasteDate}
+                  onChange={(e) => setPasteDate(e.target.value)}
+                  aria-label="Meeting date (optional)"
+                  className="rounded-lg border bg-background px-3 py-2 text-sm text-foreground-muted"
+                />
                 <button
                   onClick={() => fileInput.current?.click()}
                   disabled={uploading}
@@ -256,16 +264,16 @@ export function MeetingsPanel({
                 </button>
               </>
             )}
+            {error && (
+              <p role="alert" className="rounded-lg bg-danger-soft p-3 text-sm text-danger">
+                {error}
+              </p>
+            )}
             <button onClick={() => setAdding(false)} className="text-left text-xs text-foreground-muted hover:text-accent">
               Cancel
             </button>
           </div>
           </div>
-        )}
-        {error && (
-          <p role="alert" className="rounded-lg bg-danger-soft p-3 text-sm text-danger">
-            {error}
-          </p>
         )}
       </div>
     </aside>

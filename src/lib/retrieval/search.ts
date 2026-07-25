@@ -53,14 +53,22 @@ export async function searchChunks(
   const vec = `[${vector.join(",")}]`;
   const meetingId = opts.meetingId ?? null;
 
-  // Both arms run concurrently. The meeting filter is a null-tolerant
-  // condition so one query shape serves the filtered and unfiltered case.
+  // Both arms run concurrently. The unscoped vector query has no where
+  // clause at all so the vector index stays usable; the scoped shape reads
+  // one meeting's chunks exactly.
   const [vectorRows, keywordRows] = (await Promise.all([
-    sql`
+    meetingId === null
+      ? sql`
       select c.id, c.meeting_id, m.title, m.held_at, c.chunk_index, c.speakers,
              c.start_seconds, c.end_seconds, c.content
       from chunks c join meetings m on m.id = c.meeting_id
-      where (${meetingId}::int is null or c.meeting_id = ${meetingId})
+      order by c.embedding <=> ${vec}::vector
+      limit ${ARM_LIMIT}`
+      : sql`
+      select c.id, c.meeting_id, m.title, m.held_at, c.chunk_index, c.speakers,
+             c.start_seconds, c.end_seconds, c.content
+      from chunks c join meetings m on m.id = c.meeting_id
+      where c.meeting_id = ${meetingId}
       order by c.embedding <=> ${vec}::vector
       limit ${ARM_LIMIT}`,
     sql`

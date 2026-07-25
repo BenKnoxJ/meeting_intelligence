@@ -5,13 +5,26 @@ What changed and when. The reasoning behind decisions lives in [docs/decisions](
 ## Unreleased
 
 ### Added
+- Go-live audit recorded in docs/go-live-audit.md: what was checked, found, fixed and accepted
+- Optional date field on the upload tab, since Teams VTT files carry no date
+- New chat is a permanent button in the header
+
+### Fixed
+- Docker quick start: the image build referenced a deleted folder, and the schema was never applied; the image now applies the schema on boot and the compose path is proven
+- Fictional demo domains moved to reserved .example addresses after one turned out to be a real company's live domain
+- Pasted transcripts with wrapped lines no longer lose the wrapped text
+- Very large transcripts are refused up front instead of hanging inside rate limit pacing
+- Upload errors now show inside the add-meeting popup instead of behind it
+- Reloading with a saved chat no longer flashes or logs a hydration error
+- The model never asks clarifying questions, it interprets or says it could not find
+- Vector search uses its index when unscoped; stored records are real json values now
 - Add a meeting with two tabs: upload a file (JSON or Teams VTT) or paste a transcript (JSON, VTT, or plain "Name: text" lines with a title); everything is normalised into one shape before ingestion, with timestamps estimated from speaking pace when there are none
 - Search box over the meetings list, matching titles and people
 - The chat is saved in the browser and survives a refresh, with a New chat button
 - Meeting briefs restructured: dated header, numbered sections with counts, long lists collapsed
 - Eval set: 18 questions with known answers run against the live pipeline with npm run eval, covering facts, cross meeting threads, dates, memory follow ups and refusals; currently 18 of 18 on retrieval and grounding
 - Guardrails written up in docs/guardrails.md, including the deliberate limits
-- One structured log line per ask and per ingest with timing, chunk and token counts
+- One structured log line per ask and per ingest: timing and chunk counts on both, token counts on ask
 - Sources under an answer are collapsed behind a small toggle; New chat and Add a meeting are proper buttons; adding a meeting opens as a popup with a required title prompt for pasted plain text
 - Meeting records: summary, decisions and action items extracted at upload, stored with the meeting and shown as a brief when a meeting is selected; a backfill command fills them in for existing meetings
 - Chat memory within a session, so follow up questions like "who owns that?" work

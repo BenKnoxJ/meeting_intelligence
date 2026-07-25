@@ -89,6 +89,43 @@ describe("normaliseTranscript", () => {
     const messy = "Recording started\n" + PLAIN + "\nRecording stopped";
     const parsed = parseTranscript(normaliseTranscript(messy, { title: "Sync" }));
     expect(parsed.utterances).toHaveLength(3);
+    // Junk must be dropped, not glued onto the last speaker's words.
+    expect(parsed.utterances[2].text).toBe("Good, then we are done here.");
+  });
+
+  it("keeps wrapped continuation lines with their speaker", () => {
+    const wrapped = [
+      "Sarah Chen: We agreed to move the launch to Friday because the",
+      "vendor slipped a week on the integration work.",
+      "James Okafor: Understood. I will update the plan tonight",
+      "and send it round tomorrow morning.",
+    ].join("\n");
+    const parsed = parseTranscript(normaliseTranscript(wrapped, { title: "Sync" }));
+    expect(parsed.utterances).toHaveLength(2);
+    expect(parsed.utterances[0].text).toBe(
+      "We agreed to move the launch to Friday because the vendor slipped a week on the integration work.",
+    );
+    expect(parsed.utterances[1].text).toBe(
+      "Understood. I will update the plan tonight and send it round tomorrow morning.",
+    );
+  });
+
+  it("drops a banner even when the speech above was cut off mid-sentence", () => {
+    const cutOff = [
+      "Sarah Chen: Morning everyone, quick sync.",
+      "James Okafor: So basically we should just--",
+      "Recording stopped",
+    ].join("\n");
+    const parsed = parseTranscript(normaliseTranscript(cutOff, { title: "Sync" }));
+    expect(parsed.utterances).toHaveLength(2);
+    expect(parsed.utterances[1].text).toBe("So basically we should just--");
+  });
+
+  it("tells VTTs with no speaker tags apart from ones with only one", () => {
+    const noTags = "WEBVTT\n\n00:00:01.000 --> 00:00:04.000\nHello team.\n";
+    expect(() => normaliseTranscript(noTags, { title: "X" })).toThrow(/no speaker tags/);
+    const oneTag = "WEBVTT\n\n00:00:01.000 --> 00:00:04.000\n<v Sarah Chen>Hello team.</v>\n";
+    expect(() => normaliseTranscript(oneTag, { title: "X" })).toThrow(/only one speaker line/);
   });
 
   it("rejects text with no recognisable speaker lines", () => {

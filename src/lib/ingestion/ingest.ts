@@ -4,7 +4,7 @@ import { db } from "../db/client";
 import { embedTexts } from "../llm/embeddings";
 import { extractMeetingRecord, type MeetingRecord } from "../llm/extract";
 import { chunkTranscript } from "../transcript/chunk";
-import { parseTranscript } from "../transcript/parse";
+import { parseTranscript, TranscriptParseError } from "../transcript/parse";
 
 export interface IngestResult {
   meetingId: number;
@@ -30,6 +30,14 @@ export async function ingestTranscript(
 
   const parsed = parseTranscript(raw);
   const chunks = chunkTranscript(parsed);
+  // A transcript this big would sit inside the free tier's pacing for a very
+  // long time; refuse it plainly instead of hanging the upload.
+  const estimatedTokens = chunks.reduce((sum, c) => sum + Math.ceil(c.content.length / 4), 0);
+  if (estimatedTokens > 60_000) {
+    throw new TranscriptParseError([
+      "this transcript is too large to ingest in one go (over roughly 45,000 words) — split it into parts",
+    ]);
+  }
   // Embedding and extraction run together; a failed extraction never blocks
   // the upload, the meeting just carries an empty record.
   const [vectors, record] = await Promise.all([
@@ -49,10 +57,10 @@ export async function ingestTranscript(
     const [meeting] = await tx`
       insert into meetings (title, held_at, participants, duration_seconds, source_filename,
                             summary, decisions, action_items)
-      values (${parsed.title}, ${parsed.heldAt}, ${JSON.stringify(parsed.participants)}::jsonb,
+      values (${parsed.title}, ${parsed.heldAt}, ${JSON.stringify(parsed.participants)}::text::jsonb,
               ${parsed.durationSeconds}, ${sourceFilename}, ${record?.summary ?? null},
-              ${JSON.stringify(record?.decisions ?? [])}::jsonb,
-              ${JSON.stringify(record?.actionItems ?? [])}::jsonb)
+              ${JSON.stringify(record?.decisions ?? [])}::text::jsonb,
+              ${JSON.stringify(record?.actionItems ?? [])}::text::jsonb)
       returning id
     `;
     for (const [i, chunk] of chunks.entries()) {

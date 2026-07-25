@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { POST, MAX_QUESTION_CHARS } from "./route";
+import { POST } from "./route";
+import { MAX_QUESTION_CHARS } from "../../../lib/limits";
 
 // Each test installs its own fake via the holder; hooks never touch a
 // mock object directly (touching one in beforeEach trips a vitest 4 bug
@@ -32,7 +33,7 @@ beforeEach(() => {
 describe("POST /api/ask", () => {
   it("never serializes a raw model error into the response", async () => {
     const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
-    holder.answerQuestion = () => Promise.reject(new Error("401 invalid x-api-key: sk-ant-secret"));
+    holder.answerQuestion = () => Promise.reject(new Error("401 invalid x-api-key: FAKE-KEY-FOR-LEAK-TEST"));
     const res = await POST(ask({ question: "q" }));
     expect(res.status).toBe(502);
     const text = JSON.stringify(await res.json());

@@ -1,26 +1,13 @@
 import { NextResponse } from "next/server";
 import { db } from "../../../lib/db/client";
 import { ingestTranscript } from "../../../lib/ingestion/ingest";
-import { MAX_UPLOAD_BYTES } from "../../../lib/limits";
+import { declaredOversized, MAX_UPLOAD_BYTES } from "../../../lib/limits";
 import { NormaliseError, normaliseTranscript } from "../../../lib/transcript/normalise";
 import { TranscriptParseError } from "../../../lib/transcript/parse";
 
-// A multi-hour meeting transcript is well under 1MB of JSON; 5MB is headroom,
-// not a target.
-export { MAX_UPLOAD_BYTES };
 
-// Checked against the Content-Length header before the body is read, so an
-// honest oversized upload is refused up front instead of buffered first.
-// The header is advisory though — a client that omits or fakes it gets
-// caught by the file size check after parsing instead. The slack covers
-// multipart framing around the file itself.
-export function declaredOversized(contentLength: string | null): boolean {
-  const declared = Number(contentLength);
-  return Number.isFinite(declared) && declared > MAX_UPLOAD_BYTES + 64 * 1024;
-}
-
-// A jsonb column can come back as a string depending on the driver's type
-// handling; one unreadable value degrades to empty, not a failed list.
+// Rows written before the text→jsonb cast fix store JSON as a quoted
+// string; this unwraps them, and one unreadable value degrades to empty.
 function parseJsonb(value: unknown): unknown {
   if (typeof value !== "string") return value ?? [];
   try {

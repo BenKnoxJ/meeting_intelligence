@@ -45,8 +45,8 @@ const textSchema = z
 const utteranceSchema = z
   .object({
     speaker: nameSchema,
-    start_time: z.number().finite().nonnegative(),
-    end_time: z.number().finite().nonnegative(),
+    start_time: z.number().finite().nonnegative().max(604800, "beyond a week-long meeting"),
+    end_time: z.number().finite().nonnegative().max(604800, "beyond a week-long meeting"),
     text: textSchema,
   })
   .refine((u) => u.end_time >= u.start_time, {
@@ -66,7 +66,7 @@ const documentSchema = z.object({
     participants: z
       .array(z.object({ name: nameSchema, email: z.email().nullable().optional() }))
       .optional(),
-    duration_seconds: z.number().int().positive().optional(),
+    duration_seconds: z.number().int().positive().max(604800).optional(),
   }),
   speakers: z.record(z.string(), nameSchema).optional(),
   transcript: z.array(utteranceSchema).min(1, "must contain at least one utterance"),
