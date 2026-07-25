@@ -5,13 +5,19 @@ What changed and when. The reasoning behind decisions lives in [docs/decisions](
 ## Unreleased
 
 ### Added
+- The demo pack ships inside the repo as a database dump, restored automatically on the first boot of a fresh volume. docker compose up now opens with nine meetings and their briefs, no API keys spent. The container also pins its own port so a stray PORT in .env cannot break the compose mapping
 - Every chunk gets one sentence of context written at ingest, so a fragment can be found by a question that never uses its words. This fixed a real case where the model cited a delivery rate that was not in the sources: the chunk holding the true figure never named the vendor, so retrieval could not find it and the model filled the gap. Citations still quote only what was said
 - A repair command, npm run backfill:contexts, fills in contexts that failed during ingest
 - Meetings can be deleted from the app
 - Answers can reason now. Asked whether a meeting went well, it weighs up what was said instead of saying it could not find that information. It still refuses when the facts are not there
 - The summary, decisions and action items extracted at upload are sent to the model with the sources, so questions about action items stop coming back empty
 - Answers stream in as they are written instead of arriving all at once. A nice to have rather than something the product needed, the answers were already right
-- Decision records 019, 020 and 022
+- start.sh: one command to start the app, it finds free ports on its own, writes the choice back to .env, and prints the address to open
+- A getting started guide, docs/getting-started.md, walking a clean machine to a working app and a first upload. Tested end to end by an independent run on a machine with the default ports already taken
+- A demo guide, docs/demo-guide.md, a feature tour with seven screenshots
+- README rewritten against the assignment's submission list, one section per asked topic
+- An architecture overview, docs/architecture.md
+- Decision records 019, 020, 021, 022 and 023
 
 ### Removed
 - pino, which went in with the scaffold and was never used
