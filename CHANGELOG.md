@@ -2,32 +2,31 @@
 
 What changed and when. The reasoning behind decisions lives in [docs/decisions](./docs/decisions), not here.
 
-## Unreleased
-
-### Added
-- The demo pack ships inside the repo as a database dump, restored automatically on the first boot of a fresh volume. docker compose up now opens with nine meetings and their briefs, no API keys spent. The container also pins its own port so a stray PORT in .env cannot break the compose mapping
-- Every chunk gets one sentence of context written at ingest, so a fragment can be found by a question that never uses its words. This fixed a real case where the model cited a delivery rate that was not in the sources: the chunk holding the true figure never named the vendor, so retrieval could not find it and the model filled the gap. Citations still quote only what was said
-- A repair command, npm run backfill:contexts, fills in contexts that failed during ingest
-- Meetings can be deleted from the app
-- Answers can reason now. Asked whether a meeting went well, it weighs up what was said instead of saying it could not find that information. It still refuses when the facts are not there
-- The summary, decisions and action items extracted at upload are sent to the model with the sources, so questions about action items stop coming back empty
-- Answers stream in as they are written instead of arriving all at once. A nice to have rather than something the product needed, the answers were already right
-- start.sh: one command to start the app, it finds free ports on its own, writes the choice back to .env, and prints the address to open
-- A getting started guide, docs/getting-started.md, walking a clean machine to a working app and a first upload. Tested end to end by an independent run on a machine with the default ports already taken
-- A demo guide, docs/demo-guide.md, a feature tour with seven screenshots
-- README rewritten against the assignment's submission list, one section per asked topic
-- An architecture overview, docs/architecture.md
-- Decision records 019, 020, 021, 022 and 023
-
-### Removed
-- pino, which went in with the scaffold and was never used
-
 ## 2026-07-25
 
 ### Added
+- The demo pack ships inside the repo as a database dump, restored automatically on the first boot of a fresh volume. docker compose up now opens with nine meetings and their briefs, no API keys spent. The container also pins its own port so a stray PORT in .env cannot break the compose mapping (#21)
+- start.sh: one command to start the app, it finds free ports on its own, writes the choice back to .env, and prints the address to open (#21)
+- A getting started guide, docs/getting-started.md, walking a clean machine to a working app and a first upload. Tested end to end by an independent run on a machine with the default ports already taken (#21)
+- A demo guide, docs/demo-guide.md, a feature tour with seven screenshots (#21)
+- README rewritten against the assignment's submission list, one section per asked topic (#21)
+- An architecture overview, docs/architecture.md (#21)
+- Every chunk gets one sentence of context written at ingest, so a fragment can be found by a question that never uses its words. This fixed a real case where the model cited a delivery rate that was not in the sources: the chunk holding the true figure never named the vendor, so retrieval could not find it and the model filled the gap. Citations still quote only what was said (#20)
+- A repair command, npm run backfill:contexts, fills in contexts that failed during ingest (#20)
+- Meetings can be deleted from the app (#19)
+- Answers can reason now. Asked whether a meeting went well, it weighs up what was said instead of saying it could not find that information. It still refuses when the facts are not there (#17)
+- The summary, decisions and action items extracted at upload are sent to the model with the sources, so questions about action items stop coming back empty (#17)
+- Answers stream in as they are written instead of arriving all at once. A nice to have rather than something the product needed, the answers were already right (#16)
+- Decision records 019, 020, 021, 022 and 023 (#15, #16, #17, #20)
 - Go-live audit recorded in docs/go-live-audit.md: what was checked, found, fixed and accepted (#14)
 - Optional date field on the upload tab, since Teams VTT files carry no date (#14)
 - New chat is a permanent button in the header (#14)
+
+### Changed
+- Suggested prompts match the selected meeting, and Add a meeting moved above the list (#18)
+
+### Removed
+- pino, which went in with the scaffold and was never used (#15)
 
 ### Fixed
 - Docker quick start: the image build referenced a deleted folder, and the schema was never applied; the image now applies the schema on boot and the compose path is proven (#14)
