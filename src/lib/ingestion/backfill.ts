@@ -9,7 +9,7 @@ export async function backfillRecords(files: string[]): Promise<boolean> {
   const sql = db();
   let allOk = true;
   for (const file of files) {
-    // One bad file loses its own record, not the rest of the batch — the
+    // One bad file loses its own record, not the rest of the batch, the
     // same tolerance the ingest path gives extraction.
     try {
       const parsed = parseTranscript(readFileSync(file, "utf8"));
@@ -22,7 +22,7 @@ export async function backfillRecords(files: string[]): Promise<boolean> {
         where title = ${parsed.title}`;
       if (updated.count === 0) allOk = false;
       console.log(
-        `${parsed.title}: ${record.decisions.length} decisions, ${record.actionItems.length} action items (${updated.count} row${updated.count === 0 ? " — no matching meeting" : ""})`,
+        `${parsed.title}: ${record.decisions.length} decisions, ${record.actionItems.length} action items (${updated.count} row${updated.count === 0 ? ", no matching meeting" : ""})`,
       );
     } catch (err) {
       allOk = false;

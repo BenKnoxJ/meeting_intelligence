@@ -78,7 +78,7 @@ export async function extractMeetingRecord(
     model: process.env.GENERATION_MODEL ?? "claude-haiku-4-5",
     max_tokens: 2500,
     // Same note as the answer path: valid on Haiku 4.5, rejected by newer
-    // model families — revisit on a config model swap.
+    // model families, revisit on a config model swap.
     temperature: 0,
     system: SYSTEM,
     messages: [

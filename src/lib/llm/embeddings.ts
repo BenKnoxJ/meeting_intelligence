@@ -9,7 +9,7 @@ export const EMBEDDING_DIMENSIONS = 1024;
 // The free tier allows 10k tokens per minute. Each request stays under
 // 8k estimated tokens (4 chars per token, close enough for budgeting) and
 // consecutive batches are paced so a rolling minute never exceeds the
-// budget either — otherwise any transcript needing two batches would 429.
+// budget either, otherwise any transcript needing two batches would 429.
 const BATCH_TOKEN_BUDGET = 8000;
 const WINDOW_TOKEN_BUDGET = 10000;
 const WINDOW_MS = 60_000;
@@ -18,7 +18,7 @@ const estimateTokens = (text: string) => Math.ceil(text.length / 4);
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
 // The pacing meter lives at module level so the budget holds for the whole
-// process — a multi-file seed or back-to-back uploads share one meter, not
+// process, a multi-file seed or back-to-back uploads share one meter, not
 // a fresh one per call.
 let windowStart = 0;
 let windowTokens = 0;
@@ -96,7 +96,7 @@ async function requestBatch(
   for (const vector of vectors) {
     if (!Array.isArray(vector) || vector.length !== EMBEDDING_DIMENSIONS) {
       throw new EmbeddingError(
-        `expected ${EMBEDDING_DIMENSIONS}-dimension vectors, got ${Array.isArray(vector) ? vector.length : typeof vector} — model and schema disagree`,
+        `expected ${EMBEDDING_DIMENSIONS}-dimension vectors, got ${Array.isArray(vector) ? vector.length : typeof vector}, model and schema disagree`,
       );
     }
     if (!vector.every((value) => typeof value === "number" && Number.isFinite(value))) {

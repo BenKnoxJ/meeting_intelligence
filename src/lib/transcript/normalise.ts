@@ -1,5 +1,5 @@
-// Turns what people actually have — a Teams VTT export, or plain
-// "Name: text" lines — into the transcript contract, so everything
+// Turns what people actually have (a Teams VTT export, or plain
+// "Name: text" lines) into the transcript contract, so everything
 // downstream (parse, chunk, embed, retrieve) stays untouched. Our own JSON
 // passes straight through.
 
@@ -61,8 +61,8 @@ function fromPlain(text: string): RawUtterance[] {
       // A wrapped line belongs to whoever was speaking; losing it silently
       // would lose real content from the corpus. But it has to read like a
       // wrap from both sides: the previous fragment stopped mid-sentence AND
-      // this line carries on in lowercase. Anything less gets dropped —
-      // banners like "Recording stopped" trail interrupted speech too, and a
+      // this line carries on in lowercase. Anything less gets dropped.
+      // Banners like "Recording stopped" trail interrupted speech too, and a
       // dropped line is recoverable where a corrupted utterance is not.
       const last = utterances[utterances.length - 1];
       const trailing = line.trim();
@@ -110,9 +110,9 @@ export function normaliseTranscript(
     throw new NormaliseError(
       isVtt
         ? utterances.length === 1
-          ? "only one speaker line was recognised in this VTT — a transcript needs at least two"
-          : "this VTT has no speaker tags — export it from Teams with speaker attribution on, or paste the transcript as lines like \"Sarah Chen: what she said\""
-        : "fewer than two speaker lines were recognised — supported: this app's JSON, a Teams VTT export, or lines like \"Sarah Chen: what she said\"",
+          ? "only one speaker line was recognised in this VTT, a transcript needs at least two"
+          : "this VTT has no speaker tags. Export it from Teams with speaker attribution on, or paste the transcript as lines like \"Sarah Chen: what she said\""
+        : "fewer than two speaker lines were recognised. Supported: this app's JSON, a Teams VTT export, or lines like \"Sarah Chen: what she said\"",
     );
   }
 

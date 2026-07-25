@@ -163,7 +163,7 @@ describe("searchChunks", () => {
   });
 
   it("keeps the best-scored chunks when cutting to the final limit", async () => {
-    // Chunk 30 is last in the vector arm but first in the keyword arm — its
+    // Chunk 30 is last in the vector arm but first in the keyword arm, its
     // fused score beats every single-arm chunk, so it must survive the cut
     // and lead the results even though it was inserted late.
     const vectorRows = Array.from({ length: 30 }, (_, i) => row(i + 1));

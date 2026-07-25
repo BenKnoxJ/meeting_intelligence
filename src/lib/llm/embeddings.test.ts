@@ -139,7 +139,7 @@ describe("embedTexts", () => {
     vi.useFakeTimers();
     try {
       const { fetchFn, calls } = fakeVoyage([{}]);
-      // ~8k estimated tokens each, so one per batch — together they exceed
+      // ~8k estimated tokens each, so one per batch, together they exceed
       // the 10k-per-minute budget and the second must wait for a new window.
       const big = "x".repeat(32000);
       const promise = embedTexts([big, big], "document", fetchFn);
@@ -162,7 +162,7 @@ describe("embedTexts", () => {
       await embedTexts([big], "document", fetchFn);
       expect(calls).toHaveLength(1);
       // A second call in the same minute must wait for a fresh window, even
-      // though it is a new invocation — the meter is shared.
+      // though it is a new invocation, the meter is shared.
       const promise = embedTexts([big], "document", fetchFn);
       await vi.advanceTimersByTimeAsync(1000);
       expect(calls).toHaveLength(1);
