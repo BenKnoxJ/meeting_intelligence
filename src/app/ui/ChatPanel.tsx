@@ -24,6 +24,9 @@ export interface Exchange {
   retrieved?: Retrieved[];
   truncated?: boolean;
   error?: string;
+  // Set while the answer is still arriving. Kept out of the saved chat so a
+  // refresh mid-answer never restores half a sentence.
+  streaming?: boolean;
 }
 
 const pad = (n: number) => String(n).padStart(2, "0");

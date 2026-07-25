@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { answerQuestion } from "../../../lib/llm/answer";
+import { streamAnswer } from "../../../lib/llm/answer";
 import { MAX_QUESTION_CHARS } from "../../../lib/limits";
 
 export async function POST(req: Request) {
@@ -48,29 +48,54 @@ export async function POST(req: Request) {
     history = rawHistory as Array<{ question: string; answer: string }>;
   }
 
-  try {
-    const started = Date.now();
-    const result = await answerQuestion(question, { meetingId, history });
-    console.log(
-      JSON.stringify({
-        at: "ask",
-        ms: Date.now() - started,
-        chunks: result.retrieved.length,
-        citations: result.citations.length,
-        tokens_in: result.usage.inputTokens,
-        tokens_out: result.usage.outputTokens,
-        truncated: result.truncated,
-        scoped: meetingId !== undefined,
-      }),
-    );
-    return NextResponse.json(result);
-  } catch (err) {
-    // Model/API errors can carry request details; they go to the server log
-    // only, never into the response body.
-    console.error("answer failed:", err);
-    return NextResponse.json(
-      { error: "The answer service had a problem. Try again." },
-      { status: 502 },
-    );
-  }
+  // One JSON object per line: {"t":"text","v":"..."} many times, then one
+  // {"t":"done",...} or {"t":"error",...}. Everything above this point can
+  // still fail with a real status code; once the first byte is written the
+  // status is fixed, so a failure mid-answer has to travel as a line.
+  const started = Date.now();
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const line = (obj: unknown) => controller.enqueue(encoder.encode(JSON.stringify(obj) + "\n"));
+      try {
+        for await (const event of streamAnswer(question, { meetingId, history })) {
+          if (event.type === "text") {
+            line({ t: "text", v: event.text });
+            continue;
+          }
+          const result = event.answer;
+          line({ t: "done", ...result });
+          console.log(
+            JSON.stringify({
+              at: "ask",
+              ms: Date.now() - started,
+              chunks: result.retrieved.length,
+              citations: result.citations.length,
+              tokens_in: result.usage.inputTokens,
+              tokens_out: result.usage.outputTokens,
+              truncated: result.truncated,
+              scoped: meetingId !== undefined,
+              streamed: true,
+            }),
+          );
+        }
+      } catch (err) {
+        // Model/API errors can carry request details; they go to the server
+        // log only, never into the response body.
+        console.error("answer failed:", err);
+        line({ t: "error", message: "The answer service had a problem. Try again." });
+      } finally {
+        controller.close();
+      }
+    },
+  });
+
+  return new Response(stream, {
+    headers: {
+      "content-type": "application/x-ndjson; charset=utf-8",
+      "cache-control": "no-store",
+      // Proxies that buffer would defeat the point of streaming at all.
+      "x-accel-buffering": "no",
+    },
+  });
 }
