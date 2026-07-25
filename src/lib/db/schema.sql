@@ -44,6 +44,8 @@ CREATE INDEX IF NOT EXISTS chunks_embedding_idx ON chunks USING hnsw (embedding 
 -- index. A generated column's expression cannot be altered, so the column is
 -- dropped and rebuilt. Both statements are guarded, so a fresh database
 -- created by the block above skips them and a container restart is a no-op.
+-- Assumes one container runs schema on boot, which compose guarantees here;
+-- racing replicas would serialize on the lock and redo harmless work.
 ALTER TABLE chunks ADD COLUMN IF NOT EXISTS context text;
 
 DO $$

@@ -7,8 +7,11 @@ import { parseTranscript } from "../transcript/parse";
 
 // Repairs chunks whose context is missing, usually because the API was
 // overloaded partway through an ingest. Chunking is deterministic, so the
-// file's chunks line up with the stored rows by chunk index. Matches by
-// title, which is unique across the seeded set, same as the record backfill.
+// file's chunks line up with the stored rows by chunk index. Titles are not
+// unique, so a title matching more than one meeting is refused outright, and
+// every row is checked against the freshly chunked text before anything is
+// written. A mismatch is skipped and reported, never repaired blind, which
+// also catches rows written by an older version of the chunker.
 export async function backfillContexts(files: string[]): Promise<boolean> {
   const sql = db();
   let allOk = true;
@@ -16,19 +19,48 @@ export async function backfillContexts(files: string[]): Promise<boolean> {
     try {
       const parsed = parseTranscript(readFileSync(file, "utf8"));
       const chunks = chunkTranscript(parsed);
+      const matches = await sql`
+        select id from meetings where title = ${parsed.title}`;
+      if (matches.length > 1) {
+        allOk = false;
+        console.error(
+          `${parsed.title}: ${matches.length} meetings share this title, refusing to repair any of them`,
+        );
+        continue;
+      }
+      if (matches.length === 0) {
+        allOk = false;
+        console.error(`${parsed.title}: no matching meeting`);
+        continue;
+      }
+
       const missing = await sql`
-        select c.id, c.chunk_index
-        from chunks c join meetings m on m.id = c.meeting_id
-        where m.title = ${parsed.title} and c.context is null
-        order by c.chunk_index`;
+        select id, chunk_index, content
+        from chunks
+        where meeting_id = ${matches[0].id} and context is null
+        order by chunk_index`;
       if (missing.length === 0) {
         console.log(`${parsed.title}: nothing to repair`);
         continue;
       }
 
-      const targets = missing.map((row) => chunks[row.chunk_index as number]);
+      // Only rows whose stored text matches the freshly chunked text are
+      // repaired. Anything else means the file and the database disagree.
+      const aligned = missing.filter(
+        (row) => chunks[row.chunk_index as number]?.content === row.content,
+      );
+      const skipped = missing.length - aligned.length;
+      if (skipped > 0) {
+        allOk = false;
+        console.error(
+          `${parsed.title}: ${skipped} row${skipped === 1 ? "" : "s"} did not match the file's chunks and were left alone`,
+        );
+      }
+      if (aligned.length === 0) continue;
+
+      const targets = aligned.map((row) => chunks[row.chunk_index as number]);
       const contexts = await contextualiseChunks(parsed, targets);
-      const repaired = missing
+      const repaired = aligned
         .map((row, i) => ({ row, chunk: targets[i], context: contexts[i] }))
         .filter((r) => r.context !== null);
 
@@ -44,10 +76,10 @@ export async function backfillContexts(files: string[]): Promise<boolean> {
           set context = ${r.context}, embedding = ${`[${vectors[i].join(",")}]`}::vector
           where id = ${r.row.id}`;
       }
-      const failed = missing.length - repaired.length;
+      const failed = aligned.length - repaired.length;
       if (failed > 0) allOk = false;
       console.log(
-        `${parsed.title}: repaired ${repaired.length} of ${missing.length} missing contexts${failed ? `, ${failed} still failing` : ""}`,
+        `${parsed.title}: repaired ${repaired.length} of ${aligned.length} missing contexts${failed ? `, ${failed} still failing` : ""}`,
       );
     } catch (err) {
       allOk = false;
