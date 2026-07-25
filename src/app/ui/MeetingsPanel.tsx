@@ -19,12 +19,14 @@ export function MeetingsPanel({
   loadFailed,
   onScope,
   onUploaded,
+  onDeleted,
 }: {
   meetings: MeetingRow[];
   scope: number | null;
   loadFailed: boolean;
   onScope: (id: number | null) => void;
   onUploaded: () => void;
+  onDeleted: (id: number) => void;
 }) {
   const fileInput = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
@@ -35,6 +37,28 @@ export function MeetingsPanel({
   const [pasteTitle, setPasteTitle] = useState("");
   const [pasteDate, setPasteDate] = useState("");
   const [query, setQuery] = useState("");
+  const [confirmingDelete, setConfirmingDelete] = useState<number | null>(null);
+  const [deleting, setDeleting] = useState<number | null>(null);
+  const [deleteError, setDeleteError] = useState<{ id: number; message: string } | null>(null);
+
+  async function deleteMeeting(id: number) {
+    setDeleting(id);
+    setDeleteError(null);
+    try {
+      const res = await fetch(`/api/meetings/${id}`, { method: "DELETE" });
+      if (!res.ok) {
+        const body = await res.json().catch(() => null);
+        setDeleteError({ id, message: body?.error ?? "The meeting could not be deleted. Try again." });
+        return;
+      }
+      setConfirmingDelete(null);
+      onDeleted(id);
+    } catch {
+      setDeleteError({ id, message: "The meeting could not be deleted. Check the connection and try again." });
+    } finally {
+      setDeleting(null);
+    }
+  }
 
   async function upload(file: File | null, fields: Record<string, string> = {}): Promise<boolean> {
     setUploading(true);
@@ -127,28 +151,69 @@ export function MeetingsPanel({
         <ul className="flex flex-col gap-2">
           {shown.map((m) => {
             const scoped = scope === m.id;
+            const confirming = confirmingDelete === m.id;
             return (
               <li key={m.id}>
-                <button
-                  onClick={() => onScope(scoped ? null : m.id)}
-                  aria-pressed={scoped}
-                  className={`w-full rounded-lg border p-3 text-left transition-colors ${
+                <div
+                  className={`relative w-full rounded-lg border p-3 text-left transition-colors ${
                     scoped
                       ? "border-accent bg-accent-soft"
                       : "bg-surface hover:border-foreground-muted/40"
                   }`}
                 >
-                  <span className="block text-sm font-medium">{m.title}</span>
-                  <span className="mt-1 block font-mono text-xs text-foreground-muted">
-                    {m.held_at ? `${new Date(m.held_at).toLocaleDateString("en-GB", { timeZone: "UTC" })} · ` : ""}
-                    {m.participants.length} people
-                  </span>
-                  {scoped && (
-                    <span className="mt-1 block text-xs text-accent">
-                      Questions are scoped to this meeting
+                  <button
+                    onClick={() => onScope(scoped ? null : m.id)}
+                    aria-pressed={scoped}
+                    className="block w-full pr-16 text-left"
+                  >
+                    <span className="block text-sm font-medium">{m.title}</span>
+                    <span className="mt-1 block font-mono text-xs text-foreground-muted">
+                      {m.held_at ? `${new Date(m.held_at).toLocaleDateString("en-GB", { timeZone: "UTC" })} · ` : ""}
+                      {m.participants.length} people
                     </span>
+                    {scoped && (
+                      <span className="mt-1 block text-xs text-accent">
+                        Questions are scoped to this meeting
+                      </span>
+                    )}
+                  </button>
+                  <div className="absolute right-2 top-2 flex items-center gap-1 text-xs">
+                    {confirming ? (
+                      <>
+                        <span className="text-foreground-muted">Delete?</span>
+                        <button
+                          onClick={() => deleteMeeting(m.id)}
+                          disabled={deleting === m.id}
+                          aria-label={`Confirm delete ${m.title}`}
+                          className="font-medium text-danger hover:underline disabled:opacity-50"
+                        >
+                          {deleting === m.id ? "…" : "yes"}
+                        </button>
+                        <button
+                          onClick={() => setConfirmingDelete(null)}
+                          disabled={deleting === m.id}
+                          aria-label={`Cancel delete ${m.title}`}
+                          className="text-foreground-muted hover:text-accent disabled:opacity-50"
+                        >
+                          no
+                        </button>
+                      </>
+                    ) : (
+                      <button
+                        onClick={() => setConfirmingDelete(m.id)}
+                        aria-label={`Delete ${m.title}`}
+                        className="rounded px-1.5 py-0.5 text-foreground-muted hover:bg-danger-soft hover:text-danger"
+                      >
+                        ✕
+                      </button>
+                    )}
+                  </div>
+                  {deleteError?.id === m.id && (
+                    <p role="alert" className="mt-2 text-xs text-danger">
+                      {deleteError.message}
+                    </p>
                   )}
-                </button>
+                </div>
               </li>
             );
           })}
