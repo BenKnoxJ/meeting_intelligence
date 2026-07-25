@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { parseJsonb } from "../../../lib/db/jsonb";
 import { db } from "../../../lib/db/client";
 import { ingestTranscript } from "../../../lib/ingestion/ingest";
 import { declaredOversized, MAX_UPLOAD_BYTES } from "../../../lib/limits";
@@ -8,15 +9,6 @@ import { TranscriptParseError } from "../../../lib/transcript/parse";
 
 // Rows written before the text→jsonb cast fix store JSON as a quoted
 // string; this unwraps them, and one unreadable value degrades to empty.
-function parseJsonb(value: unknown): unknown {
-  if (typeof value !== "string") return value ?? [];
-  try {
-    return JSON.parse(value);
-  } catch {
-    return [];
-  }
-}
-
 export async function GET() {
   try {
     const sql = db();
@@ -28,9 +20,9 @@ export async function GET() {
       order by m.created_at desc`;
     const meetings = rows.map((m) => ({
       ...m,
-      participants: parseJsonb(m.participants),
-      decisions: parseJsonb(m.decisions),
-      action_items: parseJsonb(m.action_items),
+      participants: parseJsonb(m.participants, []),
+      decisions: parseJsonb(m.decisions, []),
+      action_items: parseJsonb(m.action_items, []),
     }));
     return NextResponse.json({ meetings });
   } catch (err) {

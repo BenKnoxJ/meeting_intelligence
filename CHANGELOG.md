@@ -5,6 +5,8 @@ What changed and when. The reasoning behind decisions lives in [docs/decisions](
 ## Unreleased
 
 ### Added
+- Answers can reason now. Asked whether a meeting went well, it weighs up what was said instead of saying it could not find that information. It still refuses when the facts are not there
+- The summary, decisions and action items extracted at upload are sent to the model with the sources, so questions about action items stop coming back empty
 - Answers stream in as they are written instead of arriving all at once. A nice to have rather than something the product needed, the answers were already right
 - Decision records 019, 020 and 022
 

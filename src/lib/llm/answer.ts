@@ -1,5 +1,6 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { searchChunks, type RetrievedChunk } from "../retrieval/search";
+import { fetchRecords, type MeetingRecord } from "../retrieval/records";
 
 export interface Citation {
   source: number;
@@ -24,11 +25,12 @@ const REFUSAL = "I could not find anything about that in your meetings.";
 // Instructions live in the system channel, which the transcript content
 // cannot write to; the sources go in the user turn inside tags.
 const RULES = `Rules:
-- Answer using only the numbered sources provided. Do not use outside knowledge.
-- Cite the source number in square brackets immediately after each claim, like [2]. One number per bracket.
-- If the sources do not contain the answer, say you could not find it in the meetings. Do not guess.
+- Answer using only the numbered sources and the meeting notes provided. Do not use outside knowledge.
+- Cite the source number in square brackets immediately after each claim, like [2]. One number per bracket. The meeting notes are not numbered and are not cited.
+- Think about what the sources mean. You can summarise, compare, weigh things up and reach a conclusion from them. Questions asking for a view, like whether a meeting went well or what stood out, are fair to answer that way as long as the facts behind the view are there.
+- If the facts you would need are not in the sources or the notes, say you could not find it in the meetings. Do not guess and do not invent detail.
 - The conversation history is only there to help you understand what the question refers to. Never answer from it, answer from the sources.\n- Never ask the user a clarifying question. Interpret the question using the conversation, and if it still cannot be answered from the sources, say you could not find it.
-- Write in a friendly, plain tone: short paragraphs and simple lists, no headings, no preamble about the sources.`;
+- Write in a friendly, plain tone: short paragraphs and simple lists, no headings, no em dashes, no preamble about the sources.`;
 
 const DAY = (d: Date) =>
   `${d.toLocaleDateString("en-GB", { weekday: "long", timeZone: "UTC" })} ${d.getUTCDate()} ${d.toLocaleDateString("en-GB", { month: "long", timeZone: "UTC" })} ${d.getUTCFullYear()}`;
@@ -51,6 +53,23 @@ const clock = (seconds: number) => {
   const s = seconds % 60;
   return h ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`;
 };
+
+// The extracted record is model output over user transcripts, so it crosses
+// the same trust boundary as the transcript itself and is escaped the same way.
+function recordBlock(record: MeetingRecord): string {
+  const date = record.heldAt ? DAY(new Date(record.heldAt)) : "unknown";
+  const lines: string[] = [];
+  if (record.summary) lines.push(`Summary: ${escapeText(record.summary)}`);
+  for (const decision of record.decisions) lines.push(`Decision: ${escapeText(decision)}`);
+  for (const action of record.actionItems) {
+    const owner = action.owner ? `${escapeText(action.owner)}: ` : "";
+    const due = action.due ? ` (due ${escapeText(action.due)})` : "";
+    lines.push(`Action: ${owner}${escapeText(action.item)}${due}`);
+  }
+  if (!lines.length) return "";
+  const attrs = `meeting="${escapeAttr(record.title)}" date="${escapeAttr(date)}"`;
+  return `<notes ${attrs}>\n${lines.join("\n")}\n</notes>`;
+}
 
 function sourceBlock(chunk: RetrievedChunk, id: number): string {
   const date = chunk.heldAt ? DAY(new Date(chunk.heldAt)) : "unknown";
@@ -125,6 +144,7 @@ const EMPTY_RETRIEVAL: Answer = {
 
 interface AnswerDeps {
   search?: typeof searchChunks;
+  records?: typeof fetchRecords;
   client?: AnswerClient;
   now?: () => Date;
 }
@@ -150,6 +170,17 @@ async function prepare(
 
   const sources = chunks.map((chunk, i) => sourceBlock(chunk, i + 1)).join("\n");
 
+  // Retrieval returns fragments. The notes say what each meeting was about,
+  // which is what a question like "what happened here" actually needs. A
+  // failed lookup costs the notes, not the answer.
+  const records = await (deps.records ?? fetchRecords)([
+    ...new Set(chunks.map((chunk) => chunk.meetingId)),
+  ]).catch(() => [] as MeetingRecord[]);
+  const notes = records
+    .map(recordBlock)
+    .filter(Boolean)
+    .join("\n");
+
   // Recent turns give follow-up questions their referents; the rules keep
   // answers grounded in the sources regardless.
   const history = (opts.history ?? [])
@@ -164,7 +195,7 @@ async function prepare(
     system: `You answer questions about the user's meetings. Today is ${today}.\n\n${RULES}`,
     // The question and history are escaped like source text, so neither can
     // forge or close a source block.
-    content: `${conversation}${sources}\n\nQuestion: ${escapeText(question)}`,
+    content: `${conversation}${notes ? `${notes}\n\n` : ""}${sources}\n\nQuestion: ${escapeText(question)}`,
   };
 }
 
