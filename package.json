@@ -13,7 +13,8 @@
     "ingest": "tsx --env-file-if-exists=.env src/lib/ingestion/ingest.ts",
     "seed": "tsx --env-file-if-exists=.env src/lib/ingestion/ingest.ts samples/*.json demo-data/*.json",
     "backfill": "tsx --env-file-if-exists=.env src/lib/ingestion/backfill.ts",
-    "eval": "tsx --env-file-if-exists=.env eval/run.ts"
+    "eval": "tsx --env-file-if-exists=.env eval/run.ts",
+    "backfill:contexts": "tsx --env-file-if-exists=.env src/lib/ingestion/backfill-contexts.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.114.0",

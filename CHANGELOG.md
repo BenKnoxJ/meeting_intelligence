@@ -5,6 +5,9 @@ What changed and when. The reasoning behind decisions lives in [docs/decisions](
 ## Unreleased
 
 ### Added
+- Every chunk gets one sentence of context written at ingest, so a fragment can be found by a question that never uses its words. This fixed a real case where the model cited a delivery rate that was not in the sources: the chunk holding the true figure never named the vendor, so retrieval could not find it and the model filled the gap. Citations still quote only what was said
+- A repair command, npm run backfill:contexts, fills in contexts that failed during ingest
+- Meetings can be deleted from the app
 - Answers can reason now. Asked whether a meeting went well, it weighs up what was said instead of saying it could not find that information. It still refuses when the facts are not there
 - The summary, decisions and action items extracted at upload are sent to the model with the sources, so questions about action items stop coming back empty
 - Answers stream in as they are written instead of arriving all at once. A nice to have rather than something the product needed, the answers were already right

@@ -25,7 +25,12 @@ CREATE TABLE IF NOT EXISTS chunks (
   start_seconds integer NOT NULL,
   end_seconds integer NOT NULL,
   content text NOT NULL,
-  content_tsv tsvector GENERATED ALWAYS AS (to_tsvector('english', content)) STORED,
+  -- One sentence written at ingest saying where this chunk sits in its
+  -- meeting, so a fragment can be found by a question that never uses its
+  -- words. See ADR 021. Null when contextualising was skipped or failed.
+  context text,
+  content_tsv tsvector GENERATED ALWAYS AS
+    (to_tsvector('english', coalesce(context, '') || ' ' || content)) STORED,
   embedding vector(1024),
   UNIQUE (meeting_id, chunk_index),
   CHECK (end_seconds >= start_seconds)
@@ -34,6 +39,30 @@ CREATE TABLE IF NOT EXISTS chunks (
 -- Keyword search index and vector similarity index for hybrid retrieval.
 CREATE INDEX IF NOT EXISTS chunks_tsv_idx ON chunks USING gin (content_tsv);
 CREATE INDEX IF NOT EXISTS chunks_embedding_idx ON chunks USING hnsw (embedding vector_cosine_ops);
+
+-- Existing databases predate the context column and its place in the search
+-- index. A generated column's expression cannot be altered, so the column is
+-- dropped and rebuilt. Both statements are guarded, so a fresh database
+-- created by the block above skips them and a container restart is a no-op.
+-- Assumes one container runs schema on boot, which compose guarantees here;
+-- racing replicas would serialize on the lock and redo harmless work.
+ALTER TABLE chunks ADD COLUMN IF NOT EXISTS context text;
+
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_attrdef d
+    JOIN pg_attribute a ON a.attrelid = d.adrelid AND a.attnum = d.adnum
+    WHERE a.attrelid = 'chunks'::regclass
+      AND a.attname = 'content_tsv'
+      AND pg_get_expr(d.adbin, d.adrelid) LIKE '%context%'
+  ) THEN
+    ALTER TABLE chunks DROP COLUMN content_tsv;
+    ALTER TABLE chunks ADD COLUMN content_tsv tsvector GENERATED ALWAYS AS
+      (to_tsvector('english', coalesce(context, '') || ' ' || content)) STORED;
+    CREATE INDEX IF NOT EXISTS chunks_tsv_idx ON chunks USING gin (content_tsv);
+  END IF;
+END $$;
 
 -- Meeting record extracted at ingest: summary, decisions, action items.
 -- Nullable summary doubles as the "extraction pending/failed" marker so the

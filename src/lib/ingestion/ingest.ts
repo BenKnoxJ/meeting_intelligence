@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { basename } from "node:path";
 import { db } from "../db/client";
+import { contextualiseChunks } from "../llm/contextualise";
 import { embedTexts } from "../llm/embeddings";
 import { extractMeetingRecord, type MeetingRecord } from "../llm/extract";
 import { chunkTranscript } from "../transcript/chunk";
@@ -22,10 +23,12 @@ export async function ingestTranscript(
     embed?: typeof embedTexts;
     sql?: ReturnType<typeof db>;
     extract?: typeof extractMeetingRecord;
+    contextualise?: typeof contextualiseChunks;
   } = {},
 ): Promise<IngestResult> {
   const embed = deps.embed ?? embedTexts;
   const extract = deps.extract ?? extractMeetingRecord;
+  const contextualise = deps.contextualise ?? contextualiseChunks;
   const sql = deps.sql ?? db();
 
   const parsed = parseTranscript(raw);
@@ -38,18 +41,22 @@ export async function ingestTranscript(
       "this transcript is too large to ingest in one go (over roughly 45,000 words). Split it into parts",
     ]);
   }
-  // Embedding and extraction run together; a failed extraction never blocks
-  // the upload, the meeting just carries an empty record.
-  const [vectors, record] = await Promise.all([
-    embed(
-      chunks.map((c) => c.content),
-      "document",
-    ),
-    extract(parsed).catch((err): MeetingRecord | null => {
-      console.error("extraction failed:", err instanceof Error ? err.message : err);
-      return null;
-    }),
-  ]);
+  // Extraction runs alongside everything else; a failed extraction never
+  // blocks the upload, the meeting just carries an empty record.
+  const recordPromise = extract(parsed).catch((err): MeetingRecord | null => {
+    console.error("extraction failed:", err instanceof Error ? err.message : err);
+    return null;
+  });
+
+  // Context comes before embedding because the context is part of what gets
+  // embedded (ADR 021). What gets quoted to the user is still the chunk
+  // text alone.
+  const contexts = await contextualise(parsed, chunks);
+  const vectors = await embed(
+    chunks.map((c, i) => (contexts[i] ? `${contexts[i]}\n\n${c.content}` : c.content)),
+    "document",
+  );
+  const record = await recordPromise;
 
   const meetingId = await sql.begin(async (tx) => {
     // postgres.js maps JS arrays to Postgres arrays, so jsonb and vector
@@ -65,9 +72,9 @@ export async function ingestTranscript(
     `;
     for (const [i, chunk] of chunks.entries()) {
       await tx`
-        insert into chunks (meeting_id, chunk_index, speakers, start_seconds, end_seconds, content, embedding)
+        insert into chunks (meeting_id, chunk_index, speakers, start_seconds, end_seconds, content, context, embedding)
         values (${meeting.id}, ${chunk.chunkIndex}, ${chunk.speakers}, ${chunk.startSeconds},
-                ${chunk.endSeconds}, ${chunk.content}, ${`[${vectors[i].join(",")}]`}::vector)
+                ${chunk.endSeconds}, ${chunk.content}, ${contexts[i]}, ${`[${vectors[i].join(",")}]`}::vector)
       `;
     }
     return meeting.id as number;
