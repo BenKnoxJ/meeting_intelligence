@@ -36,10 +36,16 @@ const clock = (s: number) => {
   return h ? `${h}:${pad(m)}:${pad(s % 60)}` : `${m}:${pad(s % 60)}`;
 };
 
-const SUGGESTIONS = [
+const UNSCOPED_SUGGESTIONS = [
   "What was decided in the steering committee?",
   "How did the go-live date change over time?",
   "What did Maya commit to across all the meetings?",
+];
+
+const SCOPED_SUGGESTIONS = [
+  "What was decided in this meeting?",
+  "What are the action items?",
+  "Summarise this meeting for me.",
 ];
 
 // Inline [1] and [1, 3] markers become markdown links the renderer turns
@@ -268,7 +274,7 @@ export function ChatPanel({
             </p>
             {hasMeetings && (
               <div className="mt-6 flex flex-col gap-2">
-                {SUGGESTIONS.map((s) => (
+                {(scoped ? SCOPED_SUGGESTIONS : UNSCOPED_SUGGESTIONS).map((s) => (
                   <button
                     key={s}
                     onClick={() => onAsk(s)}
