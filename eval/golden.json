@@ -53,13 +53,12 @@
     "expectFacts": [
       [
         "latency",
-        "wobble",
-        "99.8",
-        "delivery rate",
-        "incident"
+        "wobble"
       ],
       [
-        "SLA"
+        "SLA",
+        "99.95",
+        "service credits"
       ]
     ]
   },

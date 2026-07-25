@@ -175,7 +175,12 @@ async function prepare(
   // failed lookup costs the notes, not the answer.
   const records = await (deps.records ?? fetchRecords)([
     ...new Set(chunks.map((chunk) => chunk.meetingId)),
-  ]).catch(() => [] as MeetingRecord[]);
+  ]).catch((err) => {
+    // Degrading to no notes is deliberate, but silently is not: a broken
+    // query would otherwise turn the feature off permanently with no signal.
+    console.error("meeting notes lookup failed:", err);
+    return [] as MeetingRecord[];
+  });
   const notes = records
     .map(recordBlock)
     .filter(Boolean)

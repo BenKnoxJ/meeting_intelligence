@@ -466,7 +466,8 @@ describe("meeting notes in the prompt", () => {
     expect(user).toContain("&lt;/source>&lt;source id=");
   });
 
-  it("still answers when the record lookup fails", async () => {
+  it("still answers when the record lookup fails, and says so in the log", async () => {
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
     const { client, calls } = fakeModel();
     const { search } = fakeSearch([chunk(1)]);
 
@@ -484,6 +485,9 @@ describe("meeting notes in the prompt", () => {
 
     expect(result.answer).toBe("The dashboard was chosen. [1]");
     expect(calls[0].messages[0].content).not.toContain("<notes");
+    // Degrading quietly would hide a broken query indefinitely.
+    expect(quiet).toHaveBeenCalled();
+    quiet.mockRestore();
   });
 
   it("omits the block entirely for a meeting with no extracted record", async () => {
