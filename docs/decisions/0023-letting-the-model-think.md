@@ -1,0 +1,7 @@
+# ADR 023 - Letting the model think
+
+Decision: The rules now say the model can summarise, compare, weigh things up and reach a conclusion from the sources, and that questions asking for a view are fair to answer that way. It still refuses when the facts behind an answer are not there. The summary, decisions and action items extracted at upload are sent with the sources as meeting notes. Notes are not numbered and are not cited. If the notes cannot be loaded the answer still goes ahead without them.
+
+Reason: Asked whether a meeting went well, it used to say it could not find that information, with the whole transcript in front of it. The old rule told it to answer only what the sources said, which stopped it inventing things and also stopped it thinking. Those are two different things and the rules now separate them. It was also never shown the record it extracts at upload, so questions about action items came back empty while the action items sat in the database. Notes are escaped like transcript text because they are model output over someone's meeting, so they cross the same boundary. They are not cited because they are not a source you can point at, and a citation number that maps to nothing is worse than none.
+
+Update: this made one eval question flaky, and chasing that found a real defect underneath it, described in ADR 018. The defect is not caused by this change, it shows up on the version before it, but this change is what made it visible.

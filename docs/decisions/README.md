@@ -25,3 +25,4 @@ One record per decision, written as I made it. What I decided, then why. Where l
 | [019](./0019-observability.md) | Observability | one log line per ask and per ingest |
 | [020](./0020-prompt-injection.md) | Prompt injection and the trust boundary | escaping and forged speakers |
 | [022](./0022-streaming-the-answer.md) | Streaming the answer | the words arrive as they are written |
+| [023](./0023-letting-the-model-think.md) | Letting the model think | reasoning allowed, invention still not |
