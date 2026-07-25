@@ -37,12 +37,25 @@ export function MeetingsPanel({
   const [pasteTitle, setPasteTitle] = useState("");
   const [pasteDate, setPasteDate] = useState("");
   const [query, setQuery] = useState("");
-  const [confirmingDelete, setConfirmingDelete] = useState<number | null>(null);
-  const [deleting, setDeleting] = useState<number | null>(null);
+  // Keyed by meeting id so one row's confirm/delete phase can never leak into another's.
+  const [rowPhase, setRowPhase] = useState<Record<number, "confirming" | "deleting">>({});
   const [deleteError, setDeleteError] = useState<{ id: number; message: string } | null>(null);
 
+  function setRowConfirming(id: number) {
+    setRowPhase((prev) => ({ ...prev, [id]: "confirming" }));
+  }
+
+  function clearRowPhase(id: number) {
+    setRowPhase((prev) => {
+      if (!(id in prev)) return prev;
+      const next = { ...prev };
+      delete next[id];
+      return next;
+    });
+  }
+
   async function deleteMeeting(id: number) {
-    setDeleting(id);
+    setRowPhase((prev) => ({ ...prev, [id]: "deleting" }));
     setDeleteError(null);
     try {
       const res = await fetch(`/api/meetings/${id}`, { method: "DELETE" });
@@ -51,12 +64,14 @@ export function MeetingsPanel({
         setDeleteError({ id, message: body?.error ?? "The meeting could not be deleted. Try again." });
         return;
       }
-      setConfirmingDelete(null);
+      clearRowPhase(id);
       onDeleted(id);
     } catch {
       setDeleteError({ id, message: "The meeting could not be deleted. Check the connection and try again." });
     } finally {
-      setDeleting(null);
+      // On failure, drop back to "confirming" (not cleared) so the row still shows yes/no with the error.
+      // On success the row is already gone from `meetings`, so this is a harmless no-op.
+      setRowPhase((prev) => (prev[id] === "deleting" ? { ...prev, [id]: "confirming" } : prev));
     }
   }
 
@@ -151,7 +166,9 @@ export function MeetingsPanel({
         <ul className="flex flex-col gap-2">
           {shown.map((m) => {
             const scoped = scope === m.id;
-            const confirming = confirmingDelete === m.id;
+            const phase = rowPhase[m.id];
+            const confirming = phase === "confirming" || phase === "deleting";
+            const isDeleting = phase === "deleting";
             return (
               <li key={m.id}>
                 <div
@@ -183,15 +200,15 @@ export function MeetingsPanel({
                         <span className="text-foreground-muted">Delete?</span>
                         <button
                           onClick={() => deleteMeeting(m.id)}
-                          disabled={deleting === m.id}
+                          disabled={isDeleting}
                           aria-label={`Confirm delete ${m.title}`}
                           className="font-medium text-danger hover:underline disabled:opacity-50"
                         >
-                          {deleting === m.id ? "…" : "yes"}
+                          {isDeleting ? "…" : "yes"}
                         </button>
                         <button
-                          onClick={() => setConfirmingDelete(null)}
-                          disabled={deleting === m.id}
+                          onClick={() => clearRowPhase(m.id)}
+                          disabled={isDeleting}
                           aria-label={`Cancel delete ${m.title}`}
                           className="text-foreground-muted hover:text-accent disabled:opacity-50"
                         >
@@ -200,7 +217,7 @@ export function MeetingsPanel({
                       </>
                     ) : (
                       <button
-                        onClick={() => setConfirmingDelete(m.id)}
+                        onClick={() => setRowConfirming(m.id)}
                         aria-label={`Delete ${m.title}`}
                         className="rounded px-1.5 py-0.5 text-foreground-muted hover:bg-danger-soft hover:text-danger"
                       >
