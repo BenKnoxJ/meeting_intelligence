@@ -49,6 +49,22 @@ function fakeEmbed() {
   return { embed, calls };
 }
 
+// No unit test may reach the real model. Tests that care about contexts
+// inject their own contextualise through deps; everything else gets nulls,
+// which is the documented degrade path.
+vi.mock("../llm/contextualise", () => ({
+  contextualiseChunks: async (_p: unknown, chunks: unknown[]) => chunks.map(() => null),
+}));
+
+function fakeContextualise(prefix = "About the roadmap meeting") {
+  const calls: { chunkCount: number }[] = [];
+  const contextualise = async (_parsed: unknown, chunks: { content: string }[]) => {
+    calls.push({ chunkCount: chunks.length });
+    return chunks.map((_, i) => `${prefix} ${i}`);
+  };
+  return { contextualise, calls };
+}
+
 const sampleRaw = readFileSync(
   join(process.cwd(), "samples/product-sync-q3-roadmap.json"),
   "utf8",
@@ -175,5 +191,40 @@ describe("ingestTranscript", () => {
     await expect(ingestTranscript(sampleRaw, null, { embed, sql, extract: fakeExtract() })).rejects.toThrow(
       "insert failed",
     );
+  });
+});
+
+describe("chunk context (ADR 021)", () => {
+  it("stores each chunk's context and embeds it ahead of the chunk text", async () => {
+    const { sql, queries } = fakeSql();
+    const { embed, calls } = fakeEmbed();
+    const { contextualise } = fakeContextualise();
+
+    await ingestTranscript(sampleRaw, null, {
+      embed,
+      sql,
+      extract: fakeExtract(),
+      contextualise,
+    });
+
+    // What gets embedded is the context, a blank line, then the spoken text.
+    expect(calls[0].texts[0]).toMatch(/^About the roadmap meeting 0\n\n/);
+    // What gets stored keeps them in separate columns.
+    const chunkInserts = queries.filter((q) => q.text.includes("insert into chunks"));
+    expect(chunkInserts.length).toBeGreaterThan(0);
+    // Context travels as its own insert value, not glued into the content.
+    expect(chunkInserts[0].values).toContain("About the roadmap meeting 0");
+  });
+
+  it("falls back to the plain chunk text when a context is missing", async () => {
+    const { sql } = fakeSql();
+    const { embed, calls } = fakeEmbed();
+    const contextualise = async (_p: unknown, chunks: { content: string }[]) =>
+      chunks.map(() => null);
+
+    await ingestTranscript(sampleRaw, null, { embed, sql, extract: fakeExtract(), contextualise });
+
+    expect(calls[0].texts[0]).not.toContain("\n\nnull");
+    expect(calls[0].texts[0]).not.toMatch(/^null/);
   });
 });

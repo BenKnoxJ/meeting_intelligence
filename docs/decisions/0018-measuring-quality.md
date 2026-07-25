@@ -11,3 +11,5 @@ Chasing that turned up something worse than a flaky test. On some runs the model
 I left the test alone. I could have widened the accepted wordings until it went green, and I started to, but that is tuning the test to the answer and the first attempt accidentally accepted the wrong number as ground truth. Seventeen or eighteen out of eighteen with the reason written down is worth more than eighteen every time.
 
 The real gap this exposes: the eval checks that the right meeting was retrieved, not that the fact the answer depends on was retrieved. That is why the retrieval work in ADR 013 matters more than it first looked.
+
+Update: the vendor question settled down once ADR 021 landed. The chunk with the real figure is retrieved now, the answer gives 99.7 every time, and the score is back to 18 of 18 on repeated runs with the test unchanged.
