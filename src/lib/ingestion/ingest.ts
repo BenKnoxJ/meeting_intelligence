@@ -35,7 +35,7 @@ export async function ingestTranscript(
   const estimatedTokens = chunks.reduce((sum, c) => sum + Math.ceil(c.content.length / 4), 0);
   if (estimatedTokens > 60_000) {
     throw new TranscriptParseError([
-      "this transcript is too large to ingest in one go (over roughly 45,000 words) — split it into parts",
+      "this transcript is too large to ingest in one go (over roughly 45,000 words). Split it into parts",
     ]);
   }
   // Embedding and extraction run together; a failed extraction never blocks

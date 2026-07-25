@@ -16,7 +16,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Questions are capped at 1000 characters." }, { status: 400 });
   }
   // A wrong-typed filter is refused rather than silently widened to all
-  // meetings — the wrong failure mode for a scope filter.
+  // meetings, the wrong failure mode for a scope filter.
   const rawMeetingId = body?.meetingId;
   if (rawMeetingId !== undefined && (!Number.isInteger(rawMeetingId) || (rawMeetingId as number) < 1)) {
     return NextResponse.json(

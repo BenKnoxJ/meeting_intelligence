@@ -200,7 +200,7 @@ export function MeetingsPanel({
                 </p>
                 <input
                   type="date"
-                  title="Meeting date (optional — VTT files carry no date)"
+                  title="Meeting date (optional, VTT files carry no date)"
                   value={pasteDate}
                   onChange={(e) => setPasteDate(e.target.value)}
                   aria-label="Meeting date (optional)"

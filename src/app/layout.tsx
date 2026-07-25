@@ -10,7 +10,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
   title: BRAND.name,
-  description: `${BRAND.name} — upload meeting transcripts and ask questions. ${BRAND.tagline}`,
+  description: `${BRAND.name}. Upload meeting transcripts and ask questions. ${BRAND.tagline}`,
 };
 
 export default function RootLayout({

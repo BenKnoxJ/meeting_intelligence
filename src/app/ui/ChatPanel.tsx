@@ -214,7 +214,7 @@ function MeetingBrief({ meeting }: { meeting: MeetingRow }) {
         items={meeting.action_items}
         render={(a) => (
           <>
-            <span className="font-medium">{a.owner}</span> — {a.item}
+            <span className="font-medium">{a.owner}</span>: {a.item}
             {a.due && <span className="text-foreground-muted"> · {a.due}</span>}
           </>
         )}
