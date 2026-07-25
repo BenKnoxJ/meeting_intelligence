@@ -68,6 +68,8 @@ export async function POST(req: Request) {
         try {
           controller.enqueue(encoder.encode(JSON.stringify(obj) + "\n"));
         } catch {
+          // cancel() is the usual way this is noticed; the catch is the
+          // backstop for a close we were not told about.
           open = false;
         }
       };
@@ -94,14 +96,30 @@ export async function POST(req: Request) {
               truncated: result.truncated,
               scoped: meetingId !== undefined,
               streamed: true,
+              // The work happened and was paid for either way; this says
+              // whether anyone was still there to read it.
+              delivered: open,
             }),
           );
         }
       } catch (err) {
-        // A reader that has already gone is not a failure worth logging.
-        if (open) {
-          // Model/API errors can carry request details; they go to the server
-          // log only, never into the response body.
+        if (aborter.signal.aborted) {
+          // We cancelled this ourselves because the reader left. Worth
+          // counting, but it is not a failure and should not read as one.
+          console.log(
+            JSON.stringify({
+              at: "ask",
+              ms: Date.now() - started,
+              scoped: meetingId !== undefined,
+              streamed: true,
+              abandoned: true,
+            }),
+          );
+        } else {
+          // Always logged: a failure is still a failure when nobody is
+          // listening, and silence here would hide it. Model/API errors can
+          // carry request details, so they go to the server log only, never
+          // into the response body.
           console.error("answer failed:", err);
           line({ t: "error", message: "The answer service had a problem. Try again." });
         }

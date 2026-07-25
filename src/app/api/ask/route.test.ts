@@ -138,7 +138,7 @@ describe("POST /api/ask", () => {
     }
   });
 
-  it("stops quietly when the reader goes away mid-answer", async () => {
+  it("does not crash when the reader goes away mid-answer", async () => {
     const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
     holder.streamAnswer = async function* () {
       yield { type: "text", text: "first" };
@@ -152,10 +152,37 @@ describe("POST /api/ask", () => {
     // The tab closed, the user navigated away, the connection dropped.
     await reader.cancel();
 
-    // Give the generator a turn to run against the closed controller.
+    // Writing to a closed controller used to throw here, and again in the
+    // catch, and again in the finally.
     await new Promise((r) => setTimeout(r, 10));
-    expect(quiet).not.toHaveBeenCalled();
+    const crashed = quiet.mock.calls.some((c) => String(c[1]).includes("Invalid state"));
+    expect(crashed).toBe(false);
     quiet.mockRestore();
+  });
+
+  it("counts an abandoned question without calling it a failure", async () => {
+    const errors = vi.spyOn(console, "error").mockImplementation(() => {});
+    const logs = vi.spyOn(console, "log").mockImplementation(() => {});
+    holder.streamAnswer = async function* (...args: unknown[]) {
+      const { signal } = args[1] as { signal?: AbortSignal };
+      yield { type: "text", text: "first" };
+      await new Promise((r) => setTimeout(r, 5));
+      // The SDK rejects with an abort error once the signal fires.
+      if (signal?.aborted) throw new Error("Request was aborted.");
+      yield { type: "done", answer: anAnswer };
+    };
+
+    const res = await POST(ask({ question: "q" }));
+    const reader = res.body!.getReader();
+    await reader.read();
+    await reader.cancel();
+
+    await new Promise((r) => setTimeout(r, 30));
+    expect(errors).not.toHaveBeenCalled();
+    const abandoned = logs.mock.calls.some((c) => String(c[0]).includes('"abandoned":true'));
+    expect(abandoned).toBe(true);
+    errors.mockRestore();
+    logs.mockRestore();
   });
 
   it("rejects a body that is not JSON", async () => {
