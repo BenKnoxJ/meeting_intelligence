@@ -1,0 +1,5 @@
+# ADR 022 - Streaming the answer
+
+Decision: Answers stream to the browser as they are written. One JSON object per line: the text in pieces, then a final object with the citations, token counts and the truncated flag. Validation errors still come back as ordinary status codes. A failure part way through arrives as an error line. A part written answer is never saved to the browser chat. The non-streaming answerQuestion is unchanged.
+
+Reason: This is a nice to have. The answers were already right, they just all arrived at once. Watching it write feels better and it only took an hour. Validation runs before any streaming starts, so those errors still get a status code. After that the status is already sent, so a failure has to travel as a line instead. Part written answers stay out of the saved chat so a refresh doesn't restore half a sentence. I kept the old path because the eval set uses it and I didn't want 18 questions running through new code today. Citations need the finished text, so they come at the end. Plain lines of JSON because EventSource can't send a POST body.

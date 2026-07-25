@@ -5,7 +5,8 @@ What changed and when. The reasoning behind decisions lives in [docs/decisions](
 ## Unreleased
 
 ### Added
-- Decision records 019 and 020, covering observability and the prompt injection stance
+- Answers stream in as they are written instead of arriving all at once. A nice to have rather than something the product needed, the answers were already right
+- Decision records 019, 020 and 022
 
 ### Removed
 - pino, which went in with the scaffold and was never used

@@ -82,29 +82,60 @@ function extractCitations(answer: string, chunks: RetrievedChunk[]): Citation[] 
     });
 }
 
+interface ModelRequest {
+  model: string;
+  max_tokens: number;
+  temperature?: number;
+  system: string;
+  messages: Array<{ role: "user"; content: string }>;
+}
+
+interface ModelResponse {
+  content: Array<{ type: string; text?: string }>;
+  stop_reason?: string | null;
+  usage: { input_tokens: number; output_tokens: number };
+}
+
+// The subset of the SDK's stream we use: the deltas, then the finished
+// message for citations, usage and the truncation flag.
+export interface AnswerStream
+  extends AsyncIterable<{ type: string; delta?: { type: string; text?: string } }> {
+  finalMessage(): Promise<ModelResponse>;
+}
+
 export interface AnswerClient {
   messages: {
-    create(req: {
-      model: string;
-      max_tokens: number;
-      temperature?: number;
-      system: string;
-      messages: Array<{ role: "user"; content: string }>;
-    }): Promise<{
-      content: Array<{ type: string; text?: string }>;
-      stop_reason?: string | null;
-      usage: { input_tokens: number; output_tokens: number };
-    }>;
+    create(req: ModelRequest): Promise<ModelResponse>;
+    // Optional so existing non-streaming test doubles still satisfy the type.
+    stream?(req: ModelRequest, opts?: { signal?: AbortSignal }): AnswerStream;
   };
 }
 
+export type AnswerEvent = { type: "text"; text: string } | { type: "done"; answer: Answer };
+
 let defaultClient: Anthropic | null = null;
 
-export async function answerQuestion(
+const EMPTY_RETRIEVAL: Answer = {
+  answer: REFUSAL,
+  citations: [],
+  retrieved: [],
+  usage: { inputTokens: 0, outputTokens: 0 },
+  truncated: false,
+};
+
+interface AnswerDeps {
+  search?: typeof searchChunks;
+  client?: AnswerClient;
+  now?: () => Date;
+}
+
+// Everything both the streaming and non-streaming paths do before the model
+// call. Shared so the two cannot drift apart on escaping or the prompt shape.
+async function prepare(
   question: string,
-  opts: { meetingId?: number; history?: HistoryTurn[] } = {},
-  deps: { search?: typeof searchChunks; client?: AnswerClient; now?: () => Date } = {},
-): Promise<Answer> {
+  opts: { meetingId?: number; history?: HistoryTurn[] },
+  deps: AnswerDeps,
+): Promise<{ chunks: RetrievedChunk[]; system: string; content: string } | null> {
   const search = deps.search ?? searchChunks;
   // A follow-up like "who owns that?" has no searchable words of its own,
   // so the previous question rides along into retrieval.
@@ -115,17 +146,8 @@ export async function answerQuestion(
   // Rank-based retrieval returns candidates whenever the database has any,
   // so this guard fires only on an empty corpus or an over-narrow filter.
   // Off-topic refusal is carried by the rules above plus the model itself.
-  if (!chunks.length) {
-    return {
-      answer: REFUSAL,
-      citations: [],
-      retrieved: [],
-      usage: { inputTokens: 0, outputTokens: 0 },
-      truncated: false,
-    };
-  }
+  if (!chunks.length) return null;
 
-  const client = deps.client ?? (defaultClient ??= new Anthropic());
   const sources = chunks.map((chunk, i) => sourceBlock(chunk, i + 1)).join("\n");
 
   // Recent turns give follow-up questions their referents; the rules keep
@@ -136,7 +158,26 @@ export async function answerQuestion(
     .join("\n");
   const conversation = history ? `Conversation so far:\n${history}\n\n` : "";
   const today = DAY((deps.now ?? (() => new Date()))());
-  const system = `You answer questions about the user's meetings. Today is ${today}.\n\n${RULES}`;
+
+  return {
+    chunks,
+    system: `You answer questions about the user's meetings. Today is ${today}.\n\n${RULES}`,
+    // The question and history are escaped like source text, so neither can
+    // forge or close a source block.
+    content: `${conversation}${sources}\n\nQuestion: ${escapeText(question)}`,
+  };
+}
+
+export async function answerQuestion(
+  question: string,
+  opts: { meetingId?: number; history?: HistoryTurn[] } = {},
+  deps: AnswerDeps = {},
+): Promise<Answer> {
+  const prepared = await prepare(question, opts, deps);
+  if (!prepared) return EMPTY_RETRIEVAL;
+  const { chunks, system, content } = prepared;
+
+  const client = deps.client ?? (defaultClient ??= new Anthropic());
 
   const response = await client.messages.create({
     model: process.env.GENERATION_MODEL ?? "claude-haiku-4-5",
@@ -145,9 +186,7 @@ export async function answerQuestion(
     // parameter, so a config-driven model swap must revisit this line.
     temperature: 0,
     system,
-    // The question and history are escaped like source text, so neither can
-    // forge or close a source block.
-    messages: [{ role: "user", content: `${conversation}${sources}\n\nQuestion: ${escapeText(question)}` }],
+    messages: [{ role: "user", content }],
   });
 
   const answer = response.content
@@ -164,5 +203,63 @@ export async function answerQuestion(
     },
     // The output cap cutting an answer short is detectable, not silent.
     truncated: response.stop_reason === "max_tokens",
+  };
+}
+
+// Same answer as answerQuestion, delivered as it is written. Citations can
+// only be worked out once the text is finished, so they ride in the final
+// event rather than arriving with the words they belong to.
+export async function* streamAnswer(
+  question: string,
+  opts: { meetingId?: number; history?: HistoryTurn[]; signal?: AbortSignal } = {},
+  deps: AnswerDeps = {},
+): AsyncGenerator<AnswerEvent> {
+  const prepared = await prepare(question, opts, deps);
+  if (!prepared) {
+    yield { type: "text", text: REFUSAL };
+    yield { type: "done", answer: EMPTY_RETRIEVAL };
+    return;
+  }
+  const { chunks, system, content } = prepared;
+
+  const client = deps.client ?? (defaultClient ??= new Anthropic());
+  if (!client.messages.stream) throw new Error("this client cannot stream");
+
+  // A reader that goes away takes the model call with it, so an abandoned
+  // question stops costing tokens the moment nobody is listening.
+  const stream = client.messages.stream(
+    {
+      model: process.env.GENERATION_MODEL ?? "claude-haiku-4-5",
+      max_tokens: 1000,
+      temperature: 0,
+      system,
+      messages: [{ role: "user", content }],
+    },
+    { signal: opts.signal },
+  );
+
+  let answer = "";
+  for await (const event of stream) {
+    if (event.type === "content_block_delta" && event.delta?.type === "text_delta") {
+      const text = event.delta.text ?? "";
+      if (!text) continue;
+      answer += text;
+      yield { type: "text", text };
+    }
+  }
+
+  const final = await stream.finalMessage();
+  yield {
+    type: "done",
+    answer: {
+      answer,
+      citations: extractCitations(answer, chunks),
+      retrieved: chunks,
+      usage: {
+        inputTokens: final.usage.input_tokens,
+        outputTokens: final.usage.output_tokens,
+      },
+      truncated: final.stop_reason === "max_tokens",
+    },
   };
 }

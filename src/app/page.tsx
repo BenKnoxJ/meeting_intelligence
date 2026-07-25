@@ -49,10 +49,15 @@ export default function Home() {
       skipSave.current = false;
       return;
     }
+    // An answer still arriving would rewrite the same saved chat on every
+    // word, so the write waits until it has finished.
+    if (exchanges.some((x) => x.streaming)) return;
     try {
       localStorage.setItem(
         "meeting-intelligence-chat",
-        JSON.stringify(exchanges.filter((x) => x.answer !== undefined || x.error).slice(-50)),
+        JSON.stringify(
+          exchanges.filter((x) => !x.streaming && (x.answer !== undefined || x.error)).slice(-50),
+        ),
       );
     } catch {
       // storage full or blocked: the chat still works, it just won't persist
@@ -80,9 +85,15 @@ export default function Home() {
     void loadMeetings();
   }, [loadMeetings]);
 
+  const replaceLast = useCallback((exchange: Exchange) => {
+    setExchanges((prev) => prev.map((x, i) => (i === prev.length - 1 ? exchange : x)));
+  }, []);
+
   async function ask(question: string) {
     setBusy(true);
-    setExchanges((prev) => [...prev, { question }]);
+    // No answer field yet: the thinking indicator holds until the first word
+    // arrives, rather than flashing an empty answer box.
+    setExchanges((prev) => [...prev, { question, streaming: true }]);
     try {
       const res = await fetch("/api/ask", {
         method: "POST",
@@ -96,24 +107,71 @@ export default function Home() {
             .map((x) => ({ question: x.question, answer: x.answer })),
         }),
       });
-      const body = await res.json().catch(() => null);
-      setExchanges((prev) =>
-        prev.map((x, i) =>
-          i === prev.length - 1
-          ? res.ok && body
-            ? { question, ...body }
-            : { question, error: body?.error ?? "The answer service had a problem. Try again." }
-          : x,
-        ),
-      );
+      // The request is checked before any streaming starts, so a rejected
+      // question still arrives as an ordinary status code and JSON body.
+      if (!res.ok || !res.body) {
+        const body = await res.json().catch(() => null);
+        replaceLast({
+          question,
+          error: body?.error ?? "The answer service had a problem. Try again.",
+        });
+        return;
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = "";
+      let answer = "";
+      let finished = false;
+
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buffer += decoder.decode(value, { stream: true });
+        // A chunk can split a line anywhere, so the tail is held back until
+        // the newline that completes it arrives.
+        const lines = buffer.split("\n");
+        buffer = lines.pop() ?? "";
+        for (const raw of lines) {
+          if (!raw.trim()) continue;
+          let event: { t?: string; v?: string; message?: string } & Partial<Exchange>;
+          try {
+            event = JSON.parse(raw);
+          } catch {
+            continue;
+          }
+          if (event.t === "text") {
+            answer += event.v ?? "";
+            replaceLast({ question, answer, streaming: true });
+          } else if (event.t === "done") {
+            finished = true;
+            replaceLast({
+              question,
+              answer: event.answer ?? answer,
+              citations: event.citations,
+              retrieved: event.retrieved,
+              truncated: event.truncated,
+            });
+          } else if (event.t === "error") {
+            finished = true;
+            replaceLast({
+              question,
+              error: event.message ?? "The answer service had a problem. Try again.",
+            });
+          }
+        }
+      }
+
+      // The stream ended without a closing event: the connection dropped
+      // part-way. Say so rather than leaving half an answer on screen.
+      if (!finished) {
+        replaceLast({ question, error: "The answer stopped part way through. Try again." });
+      }
     } catch {
-      setExchanges((prev) =>
-        prev.map((x, i) =>
-          i === prev.length - 1
-            ? { question, error: "The question could not be sent. Check the connection and try again." }
-            : x,
-        ),
-      );
+      replaceLast({
+        question,
+        error: "The question could not be sent. Check the connection and try again.",
+      });
     } finally {
       setBusy(false);
     }

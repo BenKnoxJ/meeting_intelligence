@@ -1,5 +1,11 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { answerQuestion, type AnswerClient } from "./answer";
+import {
+  answerQuestion,
+  streamAnswer,
+  type Answer,
+  type AnswerClient,
+  type AnswerEvent,
+} from "./answer";
 import type { RetrievedChunk } from "../retrieval/search";
 
 beforeEach(() => {
@@ -266,5 +272,122 @@ describe("answerQuestion", () => {
     const { search, calls } = fakeSearch([chunk(1)]);
     await answerQuestion("q", { meetingId: 5 }, { search, client });
     expect(calls[0]).toEqual({ question: "q", opts: { meetingId: 5 } });
+  });
+});
+
+function fakeStreamingModel(
+  deltas: string[],
+  opts: { stopReason?: string; failAfter?: number } = {},
+) {
+  const calls: CreateRequest[] = [];
+  const text = deltas.join("");
+  const client: AnswerClient = {
+    messages: {
+      create: async () => {
+        throw new Error("the streaming path must not call create");
+      },
+      stream: (req) => {
+        calls.push(req as CreateRequest);
+        return {
+          async *[Symbol.asyncIterator]() {
+            for (const [i, delta] of deltas.entries()) {
+              if (opts.failAfter !== undefined && i === opts.failAfter) {
+                throw new Error("model connection dropped");
+              }
+              // A real stream interleaves other event types; only text
+              // deltas should reach the caller.
+              yield { type: "message_delta" };
+              yield { type: "content_block_delta", delta: { type: "text_delta", text: delta } };
+            }
+          },
+          finalMessage: async () => ({
+            content: [{ type: "text", text }],
+            stop_reason: opts.stopReason ?? "end_turn",
+            usage: { input_tokens: 321, output_tokens: 45 },
+          }),
+        };
+      },
+    },
+  };
+  return { client, calls };
+}
+
+async function collect(stream: AsyncGenerator<AnswerEvent>) {
+  const text: string[] = [];
+  let done: Answer | undefined;
+  for await (const event of stream) {
+    if (event.type === "text") text.push(event.text);
+    else done = event.answer;
+  }
+  return { text, done };
+}
+
+describe("streamAnswer", () => {
+  it("yields the answer in pieces, then the finished result", async () => {
+    const { client } = fakeStreamingModel(["The dashboard ", "was chosen. [1]"]);
+    const { search } = fakeSearch([chunk(1)]);
+
+    const { text, done } = await collect(streamAnswer("q", {}, { search, client }));
+
+    expect(text).toEqual(["The dashboard ", "was chosen. [1]"]);
+    expect(done?.answer).toBe("The dashboard was chosen. [1]");
+  });
+
+  it("works out citations only once the text is complete", async () => {
+    // Split so the citation marker straddles two deltas: a partial "[1" is
+    // not a citation, so nothing can be resolved until the end.
+    const { client } = fakeStreamingModel(["The dashboard was chosen. [", "1]"]);
+    const { search } = fakeSearch([chunk(1), chunk(2)]);
+
+    const { done } = await collect(streamAnswer("q", {}, { search, client }));
+
+    expect(done?.citations.map((c) => c.source)).toEqual([1]);
+  });
+
+  it("reports usage and truncation from the finished message", async () => {
+    const { client } = fakeStreamingModel(["cut off mid"], { stopReason: "max_tokens" });
+    const { search } = fakeSearch([chunk(1)]);
+
+    const { done } = await collect(streamAnswer("q", {}, { search, client }));
+
+    expect(done?.truncated).toBe(true);
+    expect(done?.usage).toEqual({ inputTokens: 321, outputTokens: 45 });
+  });
+
+  it("refuses without calling the model when retrieval finds nothing", async () => {
+    const { client, calls } = fakeStreamingModel(["never used"]);
+    const { search } = fakeSearch([]);
+
+    const { text, done } = await collect(streamAnswer("q", {}, { search, client }));
+
+    expect(text).toEqual(["I could not find anything about that in your meetings."]);
+    expect(done?.citations).toEqual([]);
+    expect(calls).toHaveLength(0);
+  });
+
+  it("sends the same prompt as the non-streaming path", async () => {
+    const { client: streaming, calls: streamCalls } = fakeStreamingModel(["a"]);
+    const { client: plain, calls: plainCalls } = fakeModel("a");
+    const chunks = [chunk(1), chunk(2)];
+    const history = [{ question: "earlier", answer: "reply" }];
+    const now = () => new Date("2026-07-24T12:00:00Z");
+
+    await collect(
+      streamAnswer("q", { history }, { search: fakeSearch(chunks).search, client: streaming, now }),
+    );
+    await answerQuestion("q", { history }, { search: fakeSearch(chunks).search, client: plain, now });
+
+    expect(streamCalls[0].system).toBe(plainCalls[0].system);
+    expect(streamCalls[0].messages[0].content).toBe(plainCalls[0].messages[0].content);
+    expect(streamCalls[0].temperature).toBe(0);
+  });
+
+  it("lets a mid-stream failure surface instead of returning half an answer", async () => {
+    const { client } = fakeStreamingModel(["first ", "second"], { failAfter: 1 });
+    const { search } = fakeSearch([chunk(1)]);
+
+    await expect(collect(streamAnswer("q", {}, { search, client }))).rejects.toThrow(
+      "model connection dropped",
+    );
   });
 });

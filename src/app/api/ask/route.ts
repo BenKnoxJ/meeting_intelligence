@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { answerQuestion } from "../../../lib/llm/answer";
+import { streamAnswer } from "../../../lib/llm/answer";
 import { MAX_QUESTION_CHARS } from "../../../lib/limits";
 
 export async function POST(req: Request) {
@@ -48,29 +48,103 @@ export async function POST(req: Request) {
     history = rawHistory as Array<{ question: string; answer: string }>;
   }
 
-  try {
-    const started = Date.now();
-    const result = await answerQuestion(question, { meetingId, history });
-    console.log(
-      JSON.stringify({
-        at: "ask",
-        ms: Date.now() - started,
-        chunks: result.retrieved.length,
-        citations: result.citations.length,
-        tokens_in: result.usage.inputTokens,
-        tokens_out: result.usage.outputTokens,
-        truncated: result.truncated,
-        scoped: meetingId !== undefined,
-      }),
-    );
-    return NextResponse.json(result);
-  } catch (err) {
-    // Model/API errors can carry request details; they go to the server log
-    // only, never into the response body.
-    console.error("answer failed:", err);
-    return NextResponse.json(
-      { error: "The answer service had a problem. Try again." },
-      { status: 502 },
-    );
-  }
+  // One JSON object per line: {"t":"text","v":"..."} many times, then one
+  // {"t":"done",...} or {"t":"error",...}. Everything above this point can
+  // still fail with a real status code; once the first byte is written the
+  // status is fixed, so a failure mid-answer has to travel as a line.
+  const started = Date.now();
+  const encoder = new TextEncoder();
+  // A reader that goes away mid-answer (navigation, a closed tab, a dropped
+  // connection) closes the stream underneath us. Writing to it after that
+  // throws, so every write is guarded and the first failure stops the rest.
+  let open = true;
+  // Cancelling aborts the model call, so an abandoned question stops
+  // costing tokens rather than generating an answer nobody will read.
+  const aborter = new AbortController();
+  const stream = new ReadableStream<Uint8Array>({
+    async start(controller) {
+      const line = (obj: unknown) => {
+        if (!open) return;
+        try {
+          controller.enqueue(encoder.encode(JSON.stringify(obj) + "\n"));
+        } catch {
+          // cancel() is the usual way this is noticed; the catch is the
+          // backstop for a close we were not told about.
+          open = false;
+        }
+      };
+      try {
+        for await (const event of streamAnswer(question, {
+          meetingId,
+          history,
+          signal: aborter.signal,
+        })) {
+          if (event.type === "text") {
+            line({ t: "text", v: event.text });
+            continue;
+          }
+          const result = event.answer;
+          line({ t: "done", ...result });
+          console.log(
+            JSON.stringify({
+              at: "ask",
+              ms: Date.now() - started,
+              chunks: result.retrieved.length,
+              citations: result.citations.length,
+              tokens_in: result.usage.inputTokens,
+              tokens_out: result.usage.outputTokens,
+              truncated: result.truncated,
+              scoped: meetingId !== undefined,
+              streamed: true,
+              // The work happened and was paid for either way; this says
+              // whether anyone was still there to read it.
+              delivered: open,
+            }),
+          );
+        }
+      } catch (err) {
+        if (aborter.signal.aborted) {
+          // We cancelled this ourselves because the reader left. Worth
+          // counting, but it is not a failure and should not read as one.
+          console.log(
+            JSON.stringify({
+              at: "ask",
+              ms: Date.now() - started,
+              scoped: meetingId !== undefined,
+              streamed: true,
+              abandoned: true,
+            }),
+          );
+        } else {
+          // Always logged: a failure is still a failure when nobody is
+          // listening, and silence here would hide it. Model/API errors can
+          // carry request details, so they go to the server log only, never
+          // into the response body.
+          console.error("answer failed:", err);
+          line({ t: "error", message: "The answer service had a problem. Try again." });
+        }
+      } finally {
+        if (open) {
+          try {
+            controller.close();
+          } catch {
+            // already closed by the reader going away
+          }
+        }
+      }
+    },
+    cancel() {
+      open = false;
+      aborter.abort();
+    },
+  });
+
+  return new Response(stream, {
+    headers: {
+      "content-type": "application/x-ndjson; charset=utf-8",
+      "cache-control": "no-store",
+      // Proxies that buffer would defeat the point of streaming at all.
+      "x-accel-buffering": "no",
+    },
+  });
 }
