@@ -23,4 +23,6 @@ COPY --from=build /app/src/lib/db/schema.sql ./schema.sql
 COPY --from=build /app/node_modules/postgres ./node_modules/postgres
 COPY --from=build /app/scripts/migrate-on-boot.mjs ./migrate-on-boot.mjs
 EXPOSE 3000
-CMD ["sh", "-c", "node migrate-on-boot.mjs && exec node server.js"]
+# PORT is forced here so a stray PORT in a user's .env cannot make the app
+# bind somewhere the compose port mapping does not point.
+CMD ["sh", "-c", "node migrate-on-boot.mjs && PORT=3000 exec node server.js"]

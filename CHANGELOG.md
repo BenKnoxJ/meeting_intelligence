@@ -5,6 +5,7 @@ What changed and when. The reasoning behind decisions lives in [docs/decisions](
 ## Unreleased
 
 ### Added
+- The demo pack ships inside the repo as a database dump, restored automatically on the first boot of a fresh volume. docker compose up now opens with ten meetings and their briefs, no API keys spent. The container also pins its own port so a stray PORT in .env cannot break the compose mapping
 - Every chunk gets one sentence of context written at ingest, so a fragment can be found by a question that never uses its words. This fixed a real case where the model cited a delivery rate that was not in the sources: the chunk holding the true figure never named the vendor, so retrieval could not find it and the model filled the gap. Citations still quote only what was said
 - A repair command, npm run backfill:contexts, fills in contexts that failed during ingest
 - Meetings can be deleted from the app

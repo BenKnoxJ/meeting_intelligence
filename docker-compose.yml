@@ -9,6 +9,11 @@ services:
       - "${DB_PORT:-5432}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+      # The demo pack, pre-embedded and pre-contextualised, restored by
+      # Postgres automatically on the first boot of an empty volume. The app
+      # arrives with ten meetings and no API spend. Delete meetings in the
+      # app, or wipe the volume, to start clean.
+      - ./db/seed-data.sql.gz:/docker-entrypoint-initdb.d/seed-data.sql.gz:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U meeting_intelligence"]
       interval: 3s
