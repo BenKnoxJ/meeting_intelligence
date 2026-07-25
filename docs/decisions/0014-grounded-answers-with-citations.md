@@ -7,3 +7,5 @@ Reason: Retrieval always returns the closest chunks it can find, even for a ques
 Update: this is the answer step as I first built it. The three rules became six as the app grew. A tone rule went in with the interface. A rule about the conversation history went in with chat memory in ADR 016. It's there to help the model understand the question, never to answer from. A rule that it never asks a clarifying question came out of the go-live audit. Chat memory also means the line above about one question at a time is no longer true. The rules as they stand are in src/lib/llm/answer.ts.
 
 Update: the rules went from six to seven with ADR 023, which lets the model reason from the sources instead of only reporting them, and adds the extracted meeting record alongside the numbered sources.
+
+Update: the model sometimes wrote a citation as a raw source tag like [source id="1"], or cited the notes, which are deliberately not citable. An independent audit caught one in a demo screenshot. Both forms are now repaired or removed before the answer reaches anyone, including mid stream, and the cite rule spells out bare numbers only.

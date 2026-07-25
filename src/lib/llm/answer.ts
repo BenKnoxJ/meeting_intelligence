@@ -26,7 +26,7 @@ const REFUSAL = "I could not find anything about that in your meetings.";
 // cannot write to; the sources go in the user turn inside tags.
 const RULES = `Rules:
 - Answer using only the numbered sources and the meeting notes provided. Do not use outside knowledge.
-- Cite the source number in square brackets immediately after each claim, like [2]. One number per bracket. The meeting notes are not numbered and are not cited.
+- Cite the source number in square brackets immediately after each claim, like [2]. One number per bracket, and never any other form: no source tags, no attributes, no [notes]. The meeting notes are not numbered and are not cited.
 - Think about what the sources mean. You can summarise, compare, weigh things up and reach a conclusion from them. Questions asking for a view, like whether a meeting went well or what stood out, are fair to answer that way as long as the facts behind the view are there.
 - If the facts you would need are not in the sources or the notes, say you could not find it in the meetings. Do not guess and do not invent detail.
 - The conversation history is only there to help you understand what the question refers to. Never answer from it, answer from the sources.\n- Never ask the user a clarifying question. Interpret the question using the conversation, and if it still cannot be answered from the sources, say you could not find it.
@@ -75,6 +75,52 @@ function sourceBlock(chunk: RetrievedChunk, id: number): string {
   const date = chunk.heldAt ? DAY(new Date(chunk.heldAt)) : "unknown";
   const attrs = `id="${id}" meeting="${escapeAttr(chunk.meetingTitle)}" date="${escapeAttr(date)}" time="${clock(chunk.startSeconds)}-${clock(chunk.endSeconds)}" speakers="${escapeAttr(chunk.speakers.join(", "))}"`;
   return `<source ${attrs}>\n${escapeText(chunk.content)}\n</source>`;
+}
+
+// The model sees sources as <source id="1"> blocks, and under pressure it
+// sometimes echoes that shape into the answer as [source id="1"], or cites
+// the notes as [notes], neither of which the citation grammar knows. Repair
+// what can be repaired and drop what cannot: a leaked source tag becomes the
+// bare number the rule asked for, and a notes tag disappears, because notes
+// are deliberately not citable. If the model ever quotes transcript prose
+// that happens to contain these exact shapes, it gets rewritten too; that
+// tradeoff is accepted, dropping is the safer failure mode.
+export function sanitiseCitations(text: string): string {
+  return text
+    .replace(/\[source\s+id\s*=\s*"?(\d+)"?[^\]]*\]/gi, "[$1]")
+    .replace(/\s*\[source[^\]]*\]/gi, "")
+    .replace(/\s*\[notes\]/gi, "");
+}
+
+// Streamed text arrives in arbitrary slices, so a leaked token can be cut
+// mid-bracket across two deltas. The filter holds back an unfinished bracket
+// until it closes (or grows too long to be a token), sanitises what it
+// releases, and flushes the remainder at the end of the stream.
+export function createStreamSanitiser() {
+  let carry = "";
+  const HOLD_LIMIT = 40;
+  return {
+    push(text: string): string {
+      const buffer = carry + text;
+      const open = buffer.lastIndexOf("[");
+      const unclosed = open !== -1 && buffer.indexOf("]", open) === -1;
+      if (unclosed && buffer.length - open <= HOLD_LIMIT) {
+        // Hold the whitespace before the bracket too: if the token turns out
+        // to be one that gets dropped, its leading space must go with it.
+        let start = open;
+        while (start > 0 && /\s/.test(buffer[start - 1])) start--;
+        carry = buffer.slice(start);
+        return sanitiseCitations(buffer.slice(0, start));
+      }
+      carry = "";
+      return sanitiseCitations(buffer);
+    },
+    flush(): string {
+      const rest = sanitiseCitations(carry);
+      carry = "";
+      return rest;
+    },
+  };
 }
 
 // Tolerates [1], [1, 3] and [1][3]; out-of-range numbers are dropped and
@@ -225,9 +271,11 @@ export async function answerQuestion(
     messages: [{ role: "user", content }],
   });
 
-  const answer = response.content
-    .map((block) => (block.type === "text" && "text" in block ? (block.text ?? "") : ""))
-    .join("");
+  const answer = sanitiseCitations(
+    response.content
+      .map((block) => (block.type === "text" && "text" in block ? (block.text ?? "") : ""))
+      .join(""),
+  );
 
   return {
     answer,
@@ -275,13 +323,19 @@ export async function* streamAnswer(
   );
 
   let answer = "";
+  const sanitiser = createStreamSanitiser();
   for await (const event of stream) {
     if (event.type === "content_block_delta" && event.delta?.type === "text_delta") {
-      const text = event.delta.text ?? "";
+      const text = sanitiser.push(event.delta.text ?? "");
       if (!text) continue;
       answer += text;
       yield { type: "text", text };
     }
+  }
+  const tail = sanitiser.flush();
+  if (tail) {
+    answer += tail;
+    yield { type: "text", text: tail };
   }
 
   const final = await stream.finalMessage();
