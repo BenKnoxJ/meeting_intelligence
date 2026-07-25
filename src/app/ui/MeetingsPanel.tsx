@@ -97,6 +97,13 @@ export function MeetingsPanel({
         )}
       </div>
 
+      <button
+        onClick={() => setAdding(true)}
+        className="rounded-lg bg-accent p-3 text-sm font-medium text-accent-contrast shadow-sm transition-opacity hover:opacity-90"
+      >
+        Add a meeting
+      </button>
+
       {meetings.length > 0 && (
         <input
           value={query}
@@ -160,12 +167,6 @@ export function MeetingsPanel({
             e.target.value = "";
           }}
         />
-        <button
-          onClick={() => setAdding(true)}
-          className="rounded-lg bg-accent p-3 text-sm font-medium text-accent-contrast shadow-sm transition-opacity hover:opacity-90"
-        >
-          Add a meeting
-        </button>
         {adding && (
           <div
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
