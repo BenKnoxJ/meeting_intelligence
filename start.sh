@@ -35,15 +35,15 @@ for attempt in 1 2 3 4 5 6 7 8 9 10; do
     persist DB_PORT "$DB"
     echo ""
     echo "Meeting Intelligence is running: http://localhost:$APP"
-    echo "Nine demo meetings are preloaded. Stop it later with: docker compose down"
+    echo "A fresh database starts with nine demo meetings. Stop the app later with: docker compose down"
     exit 0
   fi
   case "$out" in
     *"port is already allocated"*|*"address already in use"*|*"bind: An attempt was made"*)
-      if printf '%s' "$out" | grep -q ":$APP"; then
+      if printf '%s' "$out" | grep -qE ":$APP([^0-9]|$)"; then
         echo "Port $APP is taken, trying $((APP + 1))"
         APP=$((APP + 1))
-      elif printf '%s' "$out" | grep -q ":$DB"; then
+      elif printf '%s' "$out" | grep -qE ":$DB([^0-9]|$)"; then
         echo "Port $DB is taken, trying $((DB + 1))"
         DB=$((DB + 1))
       else

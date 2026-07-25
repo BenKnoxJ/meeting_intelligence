@@ -78,6 +78,10 @@ erDiagram
     chunks {
         int id PK
         int meeting_id FK
+        int chunk_index
+        text_array speakers
+        int start_seconds
+        int end_seconds
         text content
         text context
         tsvector content_tsv
