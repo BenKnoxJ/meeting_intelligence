@@ -54,9 +54,20 @@ export async function POST(req: Request) {
   // status is fixed, so a failure mid-answer has to travel as a line.
   const started = Date.now();
   const encoder = new TextEncoder();
+  // A reader that goes away mid-answer (navigation, a closed tab, a dropped
+  // connection) closes the stream underneath us. Writing to it after that
+  // throws, so every write is guarded and the first failure stops the rest.
+  let open = true;
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
-      const line = (obj: unknown) => controller.enqueue(encoder.encode(JSON.stringify(obj) + "\n"));
+      const line = (obj: unknown) => {
+        if (!open) return;
+        try {
+          controller.enqueue(encoder.encode(JSON.stringify(obj) + "\n"));
+        } catch {
+          open = false;
+        }
+      };
       try {
         for await (const event of streamAnswer(question, { meetingId, history })) {
           if (event.type === "text") {
@@ -80,13 +91,25 @@ export async function POST(req: Request) {
           );
         }
       } catch (err) {
-        // Model/API errors can carry request details; they go to the server
-        // log only, never into the response body.
-        console.error("answer failed:", err);
-        line({ t: "error", message: "The answer service had a problem. Try again." });
+        // A reader that has already gone is not a failure worth logging.
+        if (open) {
+          // Model/API errors can carry request details; they go to the server
+          // log only, never into the response body.
+          console.error("answer failed:", err);
+          line({ t: "error", message: "The answer service had a problem. Try again." });
+        }
       } finally {
-        controller.close();
+        if (open) {
+          try {
+            controller.close();
+          } catch {
+            // already closed by the reader going away
+          }
+        }
       }
+    },
+    cancel() {
+      open = false;
     },
   });
 

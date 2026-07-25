@@ -130,6 +130,26 @@ describe("POST /api/ask", () => {
     }
   });
 
+  it("stops quietly when the reader goes away mid-answer", async () => {
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    holder.streamAnswer = async function* () {
+      yield { type: "text", text: "first" };
+      yield { type: "text", text: "second" };
+      yield { type: "done", answer: anAnswer };
+    };
+
+    const res = await POST(ask({ question: "q" }));
+    const reader = res.body!.getReader();
+    await reader.read();
+    // The tab closed, the user navigated away, the connection dropped.
+    await reader.cancel();
+
+    // Give the generator a turn to run against the closed controller.
+    await new Promise((r) => setTimeout(r, 10));
+    expect(quiet).not.toHaveBeenCalled();
+    quiet.mockRestore();
+  });
+
   it("rejects a body that is not JSON", async () => {
     const res = await POST(new Request("http://test", { method: "POST", body: "not json" }));
     expect(res.status).toBe(400);
