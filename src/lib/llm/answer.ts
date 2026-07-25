@@ -107,7 +107,7 @@ export interface AnswerClient {
   messages: {
     create(req: ModelRequest): Promise<ModelResponse>;
     // Optional so existing non-streaming test doubles still satisfy the type.
-    stream?(req: ModelRequest): AnswerStream;
+    stream?(req: ModelRequest, opts?: { signal?: AbortSignal }): AnswerStream;
   };
 }
 
@@ -211,7 +211,7 @@ export async function answerQuestion(
 // event rather than arriving with the words they belong to.
 export async function* streamAnswer(
   question: string,
-  opts: { meetingId?: number; history?: HistoryTurn[] } = {},
+  opts: { meetingId?: number; history?: HistoryTurn[]; signal?: AbortSignal } = {},
   deps: AnswerDeps = {},
 ): AsyncGenerator<AnswerEvent> {
   const prepared = await prepare(question, opts, deps);
@@ -225,13 +225,18 @@ export async function* streamAnswer(
   const client = deps.client ?? (defaultClient ??= new Anthropic());
   if (!client.messages.stream) throw new Error("this client cannot stream");
 
-  const stream = client.messages.stream({
-    model: process.env.GENERATION_MODEL ?? "claude-haiku-4-5",
-    max_tokens: 1000,
-    temperature: 0,
-    system,
-    messages: [{ role: "user", content }],
-  });
+  // A reader that goes away takes the model call with it, so an abandoned
+  // question stops costing tokens the moment nobody is listening.
+  const stream = client.messages.stream(
+    {
+      model: process.env.GENERATION_MODEL ?? "claude-haiku-4-5",
+      max_tokens: 1000,
+      temperature: 0,
+      system,
+      messages: [{ role: "user", content }],
+    },
+    { signal: opts.signal },
+  );
 
   let answer = "";
   for await (const event of stream) {

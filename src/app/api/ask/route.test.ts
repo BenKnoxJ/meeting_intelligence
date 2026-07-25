@@ -81,14 +81,18 @@ describe("POST /api/ask", () => {
       { t: "text", v: "board. [1]" },
     ]);
     expect(events.at(-1)).toEqual({ t: "done", ...anAnswer });
-    expect(seen).toEqual([["what was decided?", { meetingId: 3, history: undefined }]]);
+    expect(seen).toEqual([
+      ["what was decided?", { meetingId: 3, history: undefined, signal: expect.any(AbortSignal) }],
+    ]);
   });
 
   it("asks across all meetings when no filter is given", async () => {
     const seen: unknown[][] = [];
     holder.streamAnswer = (...args) => (seen.push(args), streamOf(anAnswer)());
     await lines(await POST(ask({ question: "q" })));
-    expect(seen).toEqual([["q", { meetingId: undefined, history: undefined }]]);
+    expect(seen).toEqual([
+      ["q", { meetingId: undefined, history: undefined, signal: expect.any(AbortSignal) }],
+    ]);
   });
 
   it("rejects a blank question", async () => {
@@ -116,7 +120,11 @@ describe("POST /api/ask", () => {
     holder.streamAnswer = (...args) => (seen.push(args), streamOf(anAnswer)());
     const history = [{ question: "a?", answer: "b." }];
     await lines(await POST(ask({ question: "q", history })));
-    expect(seen[0][1]).toEqual({ meetingId: undefined, history });
+    expect(seen[0][1]).toEqual({
+      meetingId: undefined,
+      history,
+      signal: expect.any(AbortSignal),
+    });
 
     for (const bad of [
       [{ question: 1, answer: "x" }],

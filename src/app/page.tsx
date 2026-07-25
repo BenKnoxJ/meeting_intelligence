@@ -49,6 +49,9 @@ export default function Home() {
       skipSave.current = false;
       return;
     }
+    // An answer still arriving would rewrite the same saved chat on every
+    // word, so the write waits until it has finished.
+    if (exchanges.some((x) => x.streaming)) return;
     try {
       localStorage.setItem(
         "meeting-intelligence-chat",
@@ -88,7 +91,9 @@ export default function Home() {
 
   async function ask(question: string) {
     setBusy(true);
-    setExchanges((prev) => [...prev, { question, answer: "", streaming: true }]);
+    // No answer field yet: the thinking indicator holds until the first word
+    // arrives, rather than flashing an empty answer box.
+    setExchanges((prev) => [...prev, { question, streaming: true }]);
     try {
       const res = await fetch("/api/ask", {
         method: "POST",
@@ -139,10 +144,14 @@ export default function Home() {
             answer += event.v ?? "";
             replaceLast({ question, answer, streaming: true });
           } else if (event.t === "done") {
-            const { t, ...result } = event;
-            void t;
             finished = true;
-            replaceLast({ question, ...result, answer: result.answer ?? answer });
+            replaceLast({
+              question,
+              answer: event.answer ?? answer,
+              citations: event.citations,
+              retrieved: event.retrieved,
+              truncated: event.truncated,
+            });
           } else if (event.t === "error") {
             finished = true;
             replaceLast({

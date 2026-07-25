@@ -58,6 +58,9 @@ export async function POST(req: Request) {
   // connection) closes the stream underneath us. Writing to it after that
   // throws, so every write is guarded and the first failure stops the rest.
   let open = true;
+  // Cancelling aborts the model call, so an abandoned question stops
+  // costing tokens rather than generating an answer nobody will read.
+  const aborter = new AbortController();
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       const line = (obj: unknown) => {
@@ -69,7 +72,11 @@ export async function POST(req: Request) {
         }
       };
       try {
-        for await (const event of streamAnswer(question, { meetingId, history })) {
+        for await (const event of streamAnswer(question, {
+          meetingId,
+          history,
+          signal: aborter.signal,
+        })) {
           if (event.type === "text") {
             line({ t: "text", v: event.text });
             continue;
@@ -110,6 +117,7 @@ export async function POST(req: Request) {
     },
     cancel() {
       open = false;
+      aborter.abort();
     },
   });
 
