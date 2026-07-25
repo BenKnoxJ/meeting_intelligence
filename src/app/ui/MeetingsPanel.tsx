@@ -155,7 +155,7 @@ export function MeetingsPanel({
         </ul>
       )}
 
-      <div className="mt-auto flex flex-col gap-2">
+      <div>
         <input
           ref={fileInput}
           type="file"
