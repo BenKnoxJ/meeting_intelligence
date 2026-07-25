@@ -85,6 +85,11 @@ export default function Home() {
     void loadMeetings();
   }, [loadMeetings]);
 
+  const onMeetingDeleted = useCallback((id: number) => {
+    setScope((prev) => (prev === id ? null : prev));
+    setMeetings((prev) => prev.filter((m) => m.id !== id));
+  }, []);
+
   const replaceLast = useCallback((exchange: Exchange) => {
     setExchanges((prev) => prev.map((x, i) => (i === prev.length - 1 ? exchange : x)));
   }, []);
@@ -202,6 +207,7 @@ export default function Home() {
           loadFailed={listFailed}
           onScope={setScope}
           onUploaded={loadMeetings}
+          onDeleted={onMeetingDeleted}
         />
         <ChatPanel
           exchanges={exchanges}
