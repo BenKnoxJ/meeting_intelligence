@@ -121,7 +121,7 @@ Every decision has its own record, written at the time I made it: [the full inde
 
 ## Engineering standards
 
-Followed: TypeScript everywhere with typecheck and lint in CI, and 179 tests on every push, including the hostile input paths and the injection defences. The schema migration runs on every container boot, so it has to be idempotent, and all database access is parameterised. Errors reach users as plain messages and reach the logs with the detail. Every PR went through a code review and a security review before I merged it, and the reviews are in the PR history.
+Followed: TypeScript everywhere with typecheck and lint in CI, and 181 tests on every push, including the hostile input paths and the injection defences. The schema migration runs on every container boot, so it has to be idempotent, and all database access is parameterised. Errors reach users as plain messages and reach the logs with the detail. Every PR went through a code review and a security review before I merged it, and the reviews are in the PR history.
 
 Skipped, on purpose: no authentication or rate limiting, it's a single user demo and they're the first things production would add. No component tests for the two UI panels, the logic underneath carries the coverage. No CD pipeline, deployment is compose up. And the seed isn't idempotent, run it twice and you get the meetings twice. I wrote that one down instead of fixing it.
 

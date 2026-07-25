@@ -540,6 +540,12 @@ describe("sanitiseCitations", () => {
     expect(sanitiseCitations("as discussed [source] before")).toBe("as discussed before");
   });
 
+  it("drops a notes token butted against a real citation without eating it", () => {
+    expect(sanitiseCitations("the register was updated[notes][3] on time")).toBe(
+      "the register was updated[3] on time",
+    );
+  });
+
   it("leaves well formed citations and ordinary brackets alone", () => {
     const text = "The dashboard was chosen [1], then revisited [1, 3]. See [2][3]. A list [a].";
     expect(sanitiseCitations(text)).toBe(text);
@@ -564,6 +570,12 @@ describe("createStreamSanitiser", () => {
     const s = createStreamSanitiser();
     const long = "[" + "x".repeat(60);
     expect(s.push(long)).toBe(long);
+  });
+
+  it("repairs a closed token and holds an open one from the same push", () => {
+    const s = createStreamSanitiser();
+    expect(s.push('[source id="1"] more text [unclosed')).toBe("[1] more text");
+    expect(s.flush()).toBe(" [unclosed");
   });
 
   it("flushes a trailing partial token at the end of the stream", () => {

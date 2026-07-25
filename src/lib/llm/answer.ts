@@ -82,7 +82,9 @@ function sourceBlock(chunk: RetrievedChunk, id: number): string {
 // the notes as [notes], neither of which the citation grammar knows. Repair
 // what can be repaired and drop what cannot: a leaked source tag becomes the
 // bare number the rule asked for, and a notes tag disappears, because notes
-// are deliberately not citable.
+// are deliberately not citable. If the model ever quotes transcript prose
+// that happens to contain these exact shapes, it gets rewritten too; that
+// tradeoff is accepted, dropping is the safer failure mode.
 export function sanitiseCitations(text: string): string {
   return text
     .replace(/\[source\s+id\s*=\s*"?(\d+)"?[^\]]*\]/gi, "[$1]")
