@@ -29,6 +29,7 @@ What changed and when. The reasoning behind decisions lives in [docs/decisions](
 - pino, which went in with the scaffold and was never used (#15)
 
 ### Fixed
+- The model sometimes wrote a citation as a raw source tag, or cited the notes, neither of which the citation chips understand. Both forms are now repaired or removed before the answer reaches anyone, including mid stream, and the prompt rule spells out bare numbers only (#22)
 - Docker quick start: the image build referenced a deleted folder, and the schema was never applied; the image now applies the schema on boot and the compose path is proven (#14)
 - Fictional demo domains moved to reserved .example addresses after one turned out to be a real company's live domain (#14)
 - Pasted transcripts with wrapped lines no longer lose the wrapped text (#14)

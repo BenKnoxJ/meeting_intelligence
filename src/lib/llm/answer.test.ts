@@ -1,6 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
   answerQuestion,
+  createStreamSanitiser,
+  sanitiseCitations,
   streamAnswer,
   type Answer,
   type AnswerClient,
@@ -516,5 +518,75 @@ describe("meeting notes in the prompt", () => {
     expect(calls[0].system).toContain("summarise, compare, weigh things up");
     expect(calls[0].system).toContain("not numbered and are not cited");
     expect(calls[0].system).toContain("Do not guess and do not invent detail");
+  });
+});
+
+describe("sanitiseCitations", () => {
+  it("repairs a leaked source tag into the bare citation it should have been", () => {
+    expect(sanitiseCitations('in the programme plan [source id="1"].')).toBe(
+      "in the programme plan [1].",
+    );
+    expect(sanitiseCitations("agreed [source id=2] earlier")).toBe("agreed [2] earlier");
+    expect(sanitiseCitations('noted [SOURCE ID="3"] then')).toBe("noted [3] then");
+  });
+
+  it("drops citations of the notes, which are deliberately not citable", () => {
+    expect(sanitiseCitations("updating the risk register by 17 July [notes].")).toBe(
+      "updating the risk register by 17 July.",
+    );
+  });
+
+  it("drops a source tag it cannot repair", () => {
+    expect(sanitiseCitations("as discussed [source] before")).toBe("as discussed before");
+  });
+
+  it("leaves well formed citations and ordinary brackets alone", () => {
+    const text = "The dashboard was chosen [1], then revisited [1, 3]. See [2][3]. A list [a].";
+    expect(sanitiseCitations(text)).toBe(text);
+  });
+});
+
+describe("createStreamSanitiser", () => {
+  it("repairs a leaked token split across deltas", () => {
+    const s = createStreamSanitiser();
+    const out = [s.push("committed [sou"), s.push('rce id="1"] to it'), s.flush()].join("");
+    expect(out).toBe("committed [1] to it");
+  });
+
+  it("holds an unfinished bracket back and releases it once closed", () => {
+    const s = createStreamSanitiser();
+    expect(s.push("The dashboard was chosen. [")).toBe("The dashboard was chosen.");
+    expect(s.push("1]")).toBe(" [1]");
+    expect(s.flush()).toBe("");
+  });
+
+  it("gives up holding a bracket that grows too long to be a token", () => {
+    const s = createStreamSanitiser();
+    const long = "[" + "x".repeat(60);
+    expect(s.push(long)).toBe(long);
+  });
+
+  it("flushes a trailing partial token at the end of the stream", () => {
+    const s = createStreamSanitiser();
+    expect(s.push("by 17 July [not")).toBe("by 17 July");
+    expect(s.flush()).toBe(" [not");
+  });
+});
+
+describe("streamAnswer sanitising", () => {
+  it("never lets a leaked source tag reach the reader, even split across deltas", async () => {
+    const { client } = fakeStreamingModel([
+      "Maya committed to the plan [sou",
+      'rce id="1"]. She also updated the register [not',
+      "es].",
+    ]);
+    const { search } = fakeSearch([chunk(1)]);
+
+    const { text, done } = await collect(streamAnswer("q", {}, { search, client }));
+
+    const joined = text.join("");
+    expect(joined).toBe("Maya committed to the plan [1]. She also updated the register.");
+    expect(done?.answer).toBe(joined);
+    expect(done?.citations.map((c) => c.source)).toEqual([1]);
   });
 });
