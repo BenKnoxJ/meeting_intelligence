@@ -16,6 +16,8 @@ cd meeting_intelligence
 
 The script needs Docker Desktop running and nothing else. It sets up `.env` on first run, finds a free port if 3000 is taken on your machine, and prints the address to open when the app is up. You arrive with nine demo meetings already loaded, no API keys needed to look around. Add the two keys to `.env` when you want to ask questions or upload.
 
+Reviewers: the two demo keys come with the submission email, already spend capped, and they expire on 2 August 2026. Paste them into `.env` and you're fully working with nothing to sign up for.
+
 The full walkthrough, including downloading a transcript from Teams and trying the app on your own meeting, is in [docs/getting-started.md](./docs/getting-started.md).
 
 On Windows, run `./start.sh` from Git Bash (installed with Git). If you would rather not run a script, `cp .env.example .env` then `docker compose up -d --build` starts the same app on port 3000, as long as ports 3000 and 5432 are free on your machine.

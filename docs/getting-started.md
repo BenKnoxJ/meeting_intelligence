@@ -45,7 +45,7 @@ Click any meeting. You should see its brief: a summary, the decisions, and the a
 
 ## Step 4. Add your keys and ask something
 
-Asking questions calls both APIs, so now you need the keys:
+Asking questions calls both APIs, so now you need the keys. If this came to you as a submission, the two demo keys are in the email that delivered it, spend capped and live until 2 August 2026, paste them in and skip the sign ups. Otherwise create your own:
 
 - Anthropic: [console.anthropic.com](https://console.anthropic.com), API keys, create one
 - Voyage: [dashboard.voyageai.com](https://dashboard.voyageai.com), API keys, create one
