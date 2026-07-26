@@ -2,6 +2,8 @@
 
 Before calling this finished I ran a full audit of the final code from four angles: does the pipeline actually work end to end, is it safe to publish, do the docs tell the truth, and does it cover what the assignment asked for. This page records what was checked, what was found, and what was done about it.
 
+Note: this audit is from 25 July, when there were 18 decision records. Five more landed the same day, 019 to 023, after this was written.
+
 ## What was checked
 
 - Every pipeline stage re-read and probed with hostile input: parsing, chunking, format normalisation, embeddings, extraction, ingestion, retrieval, answering, the API routes and the interface.
