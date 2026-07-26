@@ -2,7 +2,7 @@
 
 A conversational assistant for your meetings. Upload speaker-labelled transcripts, then ask about what was discussed, what was decided, and who owns which action item. Every answer comes from the transcripts and cites its sources.
 
-Built for the Newpage Solutions AI FDE assignment. Technical decisions and their trade-offs are recorded as ADRs in [docs/decisions](./docs/decisions).
+Technical decisions and their trade-offs are recorded as ADRs in [docs/decisions](./docs/decisions).
 
 ---
 
