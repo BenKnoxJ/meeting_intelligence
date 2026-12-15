@@ -16,7 +16,7 @@ cd meeting_intelligence
 
 The script needs Docker Desktop running and nothing else. It sets up `.env` on first run, finds a free port if 3000 is taken on your machine, and prints the address to open when the app is up. You arrive with nine demo meetings already loaded, no API keys needed to look around. Add the two keys to `.env` when you want to ask questions or upload.
 
-Reviewers: the two demo keys come with the submission email, already spend capped, and they expire on 2 August 2026. Paste them into `.env` and you're fully working with nothing to sign up for.
+Asking questions needs two API keys, one from Anthropic and one from Voyage. Paste them into `.env`; the steps to create them are in the walkthrough below.
 
 The full walkthrough, including downloading a transcript from Teams and trying the app on your own meeting, is in [docs/getting-started.md](./docs/getting-started.md).
 
@@ -139,9 +139,9 @@ Then the product side. Meetings should arrive on their own instead of by upload:
 
 Claude Code was the coding tool. The planning, the brain and the orchestration came from me: every step had a stop point where I reviewed what was proposed, made the call, and wrote the decision record before we built on top of it. Repeatable and maintainable comes from decisions before code: the ADRs and the eval mean the reasoning and the quality bar survive me.
 
-I run my own review agents and I trust them to hold the quality bar. Critic does the code review, it reads the full diff against a checklist of correctness, test coverage and consistency with the rest of the codebase. Sentinel does the security review after it, with a fixed coverage list it has to complete every time: the OWASP surfaces, secrets, dependencies and trust boundaries. Nothing merges until both pass, and I merge personally.
+I run my own review agents and I trust them to hold the quality bar. One does the code review, it reads the full diff against a checklist of correctness, test coverage and consistency with the rest of the codebase. The other does the security review after it, with a fixed coverage list it has to complete every time: the OWASP surfaces, secrets, dependencies and trust boundaries. Nothing merges until both pass, and I merge personally.
 
-They've proved their worth. Critic caught a race in the delete control where deleting one meeting could delete another, and blocked a made up figure from being written into the eval's accepted answers. Sentinel found that a line break inside a speaker name could fake another person's turn, which became a defence and a test, and it refused to run a review out of order because the process says code review comes first.
+They've proved their worth. The code reviewer caught a race in the delete control where deleting one meeting could delete another, and blocked a made up figure from being written into the eval's accepted answers. The security reviewer found that a line break inside a speaker name could fake another person's turn, which became a defence and a test, and it refused to run a review out of order because the process says code review comes first.
 
 I also ran more than one model across this. Day to day work ran on Opus 4.8 and Opus 5, and I ran Fable 5 audits over the top to pick up anything we missed. One of those audits is what traced the 99.8 percent citation back to a retrieval miss, which became contextual retrieval.
 
@@ -149,7 +149,7 @@ My do's and don'ts. Do: make it prove claims against the code, give it stop poin
 
 ## What I'd do differently with more time
 
-- Voice to text, the assignment's optional bonus. It needs diarization to get speaker attributed transcripts, which means a second vendor, and I kept the vendor count at two on purpose. I've run a Whisper and diarization pipeline in production before, so I know the shape of the work.
+- Voice to text. It needs diarization to get speaker attributed transcripts, which means a second vendor, and I kept the vendor count at two on purpose. I've run a Whisper and diarization pipeline in production before, so I know the shape of the work.
 - A reranker on top of retrieval, the natural next step after contextual retrieval.
 - Duplicate detection on ingest, and an idempotent seed.
 - Streaming the brief extraction so uploads feel faster.
